@@ -263,6 +263,57 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
   nav,#toTop,#progress,.filters,.pager,.chips,.toggle{display:none!important}
   section{padding-top:24px}
 }
+
+/* ===== 图表改版：图表卡片 ===== */
+.chart-card{border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 12px;background:#fff;margin:16px 0}
+.chart-card h4{margin:0 0 4px;font-size:18px}
+.chart-take{color:#2b3641;font-size:14.5px;line-height:1.7;margin:0 0 8px}
+.chart-take strong{color:var(--green2)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 8px;background:#fff}
+.mini-card h4{margin:0 0 2px;font-size:15.5px}
+.mini-card .small{margin:0}
+#evalMatrix{height:318px}
+#scatterChart{height:480px}
+#layerDonut{height:318px}
+#stageBars{height:340px}
+#rivalStageChart{height:392px}
+#rivalRouteChart{height:404px}
+#rivalTimeline{height:404px}
+#routeHeat{height:512px}
+#paramParallel{height:440px}
+#paramCatChart{height:512px}
+#patRouteChart,#papRouteChart{height:470px}
+#patYearChart,#papYearChart{height:330px}
+#coverageChart{height:470px}
+#gradeChart{height:236px}
+.mini-chart{height:218px}
+.stackbar{display:flex;height:20px;border-radius:6px;overflow:hidden;background:#edf1ee;margin:10px 0 6px}
+.stackbar span{display:block;height:100%}
+.stack-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mut)}
+.fallback-note{font-size:13.5px;color:var(--mut)}
+.fb-table{font-size:13.5px}
+.cov-detail{border:1px solid var(--line);border-radius:12px;padding:2px 16px;margin-bottom:8px;background:#fff}
+.cov-detail summary{font-size:15px;color:var(--ink)}
+@media(max-width:1020px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .chart-card{padding:14px 12px 8px}
+  #evalMatrix{height:352px}
+  #scatterChart{height:430px}
+  #layerDonut{height:300px}
+  #stageBars{height:330px}
+  #rivalStageChart{height:420px}
+  #rivalRouteChart{height:380px}
+  #rivalTimeline{height:400px}
+  #routeHeat{height:500px}
+  #paramParallel{height:420px}
+  #paramCatChart{height:360px}
+  #patRouteChart,#papRouteChart{height:440px}
+  #coverageChart{height:500px}
+  .mini-chart{height:200px}
+}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
+@media print{.mini-card,.chart-card{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -297,6 +348,9 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
 <h3 class="sec-h" id="evalTitle">三大产品路线评估：一眼看清谁第一、CO<sub>2</sub>路线在哪</h3>
 <p class="sub">每产品10条路线，五项排名。成本为综合生产成本，<strong>不含建设投资/折旧</strong>（个别含资本回收或售价代理，逐行明示）。<strong>带△的第一名是模型估算、非实测</strong>，限定与数字同屏。展开全表看逐条数据与来源（共98条）。</p>
 <div class="legend-box"><span class="lg-group"><span class="lg-title">产品</span><span class="tag tagCnt">碳纳米管</span><span class="tag tagGra">石墨烯</span><span class="tag tagBlk">纳米炭黑</span></span><span class="lg-group"><span class="lg-title">五项排名</span><span class="rank-label rank-industrialized">最产业化</span><span class="rank-label rank-greenest">最环保</span><span class="rank-label rank-lowestEnergy">最节能</span><span class="rank-label rank-lowestCost">最低生产成本</span><span class="rank-label rank-highestQuality">最高质量</span></span><span class="lg-group"><span class="lg-title">标记</span><span class="marker mk-ok">● 确认</span><span class="marker mk-multi">◐ 多源一致</span><span class="marker mk-self">○ 单源自述</span><span class="marker mk-model">△ 模型估算</span><span class="marker mk-doubt">✕ 存疑</span><span class="marker mk-none">— 缺失</span></span></div>
+<div class="chart-card"><h4>五项第一矩阵：谁第一、CO<sub>2</sub>路线在哪</h4>
+<p class="chart-take">绿格 = A层 CO<sub>2</sub>直接路线夺冠：<strong>熔融碳酸盐电解（ELVD）三产品环保项全第一（◐，带绿电等条件）</strong>；其余第一多为传统路线，且节能/成本第一多带△模型限定。点格看理由与 CO<sub>2</sub> 路线位置。</p>
+<div id="evalMatrix" class="echart" role="img" aria-label="三大产品五项排名第一矩阵，熔融碳酸盐电解在三产品环保项均第一"></div></div>
 <div class="eval-grid" id="evalBoard"></div>
 <div id="evalTables" style="margin-top:16px"></div>
 <div class="note" style="margin-top:16px"><strong>跨产品结论：</strong>熔融碳酸盐电解（ELVD）在三产品环保项均第一（◐；条件：绿电、CO<sub>2</sub>来源分开标注、废液回用），是领碳核心卖点。但产业化差传统路线2–3个数量级，能耗、成本非最低，石墨烯/炭黑规格证据缺失——不能只报第一。成本对标决定结论：19,700–50,000元/吨对橡胶级炭黑（6,499–9,388元/吨）必输；对导电炭黑售价带（20,000–45,000元/吨，售价代理○、两源冲突✕）与MWCNT成本（100,100–286,000元/吨△）才有竞争力。节能/成本第一多为模型△且口径取巧（甲烷热解不含原料化学能、闪蒸非全成本、回收炭黑非等质），各卡已同屏标注。</div>
@@ -313,12 +367,22 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
 
 <h3 class="sec-h">全球分布与产业化阶段</h3>
 <div class="grid2">
-<div class="card"><h3>单位数按国家/地区（前12）</h3><div id="countryBars" class="echart" role="img" aria-label="单位数按国家和地区分布图，中国146家最多"></div><p class="small">中国最多：产业密度 + 中文渠道扫得更深。分布是收录覆盖，不等于全球份额。</p></div>
-<div class="card"><h3>377个三产品相关单位的阶段构成</h3><div id="stageBars" class="echart" role="img" aria-label="377个单位的产业化阶段构成图"></div><p class="small">「商业化」176家多为C层传统厂商；A/B层以中试、示范、实验室为主。逐家见<a href="#players">全球玩家</a>。</p></div>
+<div class="chart-card" style="margin:0"><h4>单位数按国家/地区（前12，按层级堆叠）</h4>
+<p class="chart-take">中国146家最多（A层18家）；分布是<strong>收录覆盖</strong>，不等于全球份额。</p>
+<div id="countryBars" class="echart" role="img" aria-label="单位数按国家和地区分布图，中国146家最多"></div></div>
+<div class="chart-card" style="margin:0"><h4>层级构成：CO<sub>2</sub>路线只是少数</h4>
+<p class="chart-take">377个单位里 <strong>A层35 · B层8</strong>，其余334个是传统对照——量产与成本标杆都在C层。</p>
+<div id="layerDonut" class="echart" role="img" aria-label="层级构成环形图，A层35个、B层8个、C层334个"></div></div>
 </div>
+<div class="chart-card"><h4>377个单位的阶段构成（按层级堆叠）</h4>
+<p class="chart-take">「商业化」176家中175家是C层；<strong>A层无一商业化</strong>，以实验室10、研究8、中试7为主。逐家见<a href="#players">全球玩家</a>。</p>
+<div id="stageBars" class="echart" role="img" aria-label="377个单位的产业化阶段构成图，按层级堆叠"></div></div>
 
 <h3 class="sec-h">12条三产品路线成本与能耗对比（对数轴）</h3>
 <p class="sub">每吨明示规格产品，区间越靠左越低。点开行看口径、驱动、缺口与来源。售价≠成本，售价代理处已明示。</p>
+<div class="chart-card"><h4>能耗 × 成本散点：越靠左下越省（对数轴）</h4>
+<p class="chart-take">三产品30条路线中<strong>12条同时有能耗与成本区间</strong>入图（缺一项不画）。点大小 = 产业化阶段，颜色 = 产品，形状 = 层级（●A层 ◆B层 ■C层），十字 = 区间。熔融碳酸盐电解（ELVD）三产品同值、点略错开显示；闪蒸/甲烷热解靠左下但带非全成本、氢分摊等限定，点开看口径。</p>
+<div id="scatterChart" class="echart" role="img" aria-label="三产品路线能耗成本散点图，对数轴，点大小表示产业化阶段"></div></div>
 <div class="toggle" role="group" aria-label="成本能耗切换">
 <button id="btnEnergy" class="on" type="button">能耗（度/吨）</button>
 <button id="btnCost" type="button">成本（元/吨）</button>
@@ -336,6 +400,18 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
 <div class="legend-box"><span class="lg-group"><span class="lg-title">层级</span><span class="tag tagA">A层 CO<sub>2</sub>直接</span><span class="tag tagB">B层 CO<sub>2</sub>间接</span><span class="tag tagC">C层 传统对照</span></span><span class="lg-group"><span class="lg-title">阶段</span><span class="tag stage-com">商业化</span><span class="tag stage-demo">示范</span><span class="tag stage-pilot">中试</span><span class="tag stage-lab">实验室/研究</span><span class="tag stage-closed">已停业/关闭</span></span><span class="lg-group"><span class="lg-title">证据等级</span><span class="tag gradeA">A</span><span class="tag gradeB">B</span><span class="tag gradeC">C</span><span class="tag gradeD">D</span><span class="tag gradeE">E</span> A最强 → E最弱</span><span class="lg-note"><strong class="claim">自述</strong>=公司宣称，未独立验证；<strong class="verified">已核实</strong>=有年报/监管/第三方依据。自述≠事实。</span></div>
 <h3 class="sec-h">领碳时代自身定位（公开口径）</h3>
 <div id="ownCard"></div>
+<h3 class="sec-h">直接竞对全景：阶段与产能证据</h3>
+<div class="chart-card"><h4>谁在哪个阶段、产能有多少是核实过的</h4>
+<p class="chart-take">领碳与7家直接竞对全在中试/示范，<strong>无一商业化</strong>；只有 UP Catalyst 有已核实产能数字（2.5吨/年，2024），其余为自述或无公开数字。点开看自述/已核实原文。</p>
+<div id="rivalStageChart" class="echart" role="img" aria-label="直接竞对阶段与产能证据图"></div></div>
+<div class="grid2">
+<div class="chart-card" style="margin:0"><h4>A/B层单位按路线分布</h4>
+<p class="chart-take">CO<sub>2</sub>直接路线里<strong>熔融碳酸盐电解（ELVD）14家最多</strong>，是直接竞对的主战场；水溶液电化学暂无单位收录。</p>
+<div id="rivalRouteChart" class="echart" role="img" aria-label="A层B层单位按技术路线分布图"></div></div>
+<div class="chart-card" style="margin:0"><h4>竞对事件时间线（有日期才画）</h4>
+<p class="chart-take">成立、融资、产能、状态四类事件；<strong>空心 = 未来目标/宣布</strong>（如UP 2027年目标、C2CNT宣布的DAC工厂）。悬停看口径。</p>
+<div id="rivalTimeline" class="echart" role="img" aria-label="直接竞对事件时间线图"></div></div>
+</div>
 <h3 class="sec-h">直接竞对深卡（A层企业）</h3>
 <div class="grid2" id="rivalCards"></div>
 <h3 class="sec-h">间接路线对照组（B层三产品相关8家）</h3>
@@ -353,12 +429,31 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
 <span class="lg-group"><span class="lg-title">论文</span><span class="tag pap-journal">正式发表</span><span class="tag pap-arxiv">预印本</span><span class="tag pap-seed">种子概要</span></span><span class="lg-group"><span class="lg-title">参数类别</span><span class="tag pc-temp">温度</span><span class="tag pc-elec">电解质·催化剂</span><span class="tag pc-curr">电流·电压</span><span class="tag pc-yield">产率·效率</span><span class="tag pc-spec">纯度·规格</span><span class="tag pc-energy">能耗·成本</span><span class="tag pc-other">其他</span></span></div>
 <h3 class="sec-h">技术路线树与参数（17条 · 参数150条）</h3>
 <p class="sub">点开每条路线的「参数表」：温度、电解质/催化剂、电流/电压、产率、纯度/规格、能耗/成本，逐条带标记与来源。参数多取自论文摘要与专利实施例，△为模型区间、非实测；内部全量164条，本站呈现150条。</p>
+<div class="grid2">
+<div class="chart-card" style="margin:0"><h4>17条路线研究强度（单位/专利/论文/参数）</h4>
+<p class="chart-take">颜色按每列最大值归一。熔融碳酸盐电解（ELVD）专利21件、论文27篇居A层首位；<strong>数量多≠成熟</strong>，阶段见下方路线卡。</p>
+<div id="routeHeat" class="echart" role="img" aria-label="17条技术路线单位专利论文参数数量热力图"></div></div>
+<div class="chart-card" style="margin:0"><h4>150条路线参数按类别</h4>
+<p class="chart-take">温度类最多（39条）；<strong>能耗·成本仅21条</strong>，是参数短板——多数路线只有实验室条件、没有吨级账。</p>
+<div id="paramCatChart" class="echart" role="img" aria-label="150条路线参数按类别分布图"></div></div>
+</div>
+<div class="chart-card"><h4>路线参数平行坐标：温度 × 能耗 × 成本 × 阶段</h4>
+<p class="chart-take">12条成本模型路线，每条线一条路线（颜色 = 层级）。熔融碳酸盐电解（ELVD）约750°C、能耗成本居中低段，但阶段只到中试；闪蒸温度最高、能耗成本最低（非全成本）。<strong>缺失处断线、不补造</strong>；纯度跨产品不可比，不入轴，见下方参数表。可拖动轴上刷选筛选。</p>
+<div id="paramParallel" class="echart" role="img" aria-label="12条路线温度能耗成本阶段平行坐标图"></div></div>
 <div class="chips" id="routeChips" role="group" aria-label="路线层级筛选"></div>
 <div id="routeTree"></div>
 <div id="routePager"></div>
 
 <h3 class="sec-h">专利库（145件，三产品筛选）</h3>
 <p class="sub">内部全量161件，本站呈现三产品相关145件（核心118、相邻27）。本批新增103件逐件打开 Google Patents 核实；熔盐电解本批仅2件（碳酸盐1、氯盐1），是短板。缺字段标「—」。</p>
+<div class="grid2">
+<div class="chart-card" style="margin:0"><h4>专利按路线（145件）</h4>
+<p class="chart-take">烃类CVD 22件、熔融碳酸盐电解（ELVD）21件、镁热还原19件居前；颜色 = 层级，悬停看核心/相邻拆分。</p>
+<div id="patRouteChart" class="echart" role="img" aria-label="专利按技术路线分布图"></div></div>
+<div class="chart-card" style="margin:0"><h4>专利按公开年份（按层级堆叠）</h4>
+<p class="chart-take">2013–2014与2019、2022年为公开高峰；<strong>21件无公开日期不入图</strong>。</p>
+<div id="patYearChart" class="echart" role="img" aria-label="专利按公开年份分布图"></div></div>
+</div>
 <div class="filters">
 <input type="search" id="patQ" placeholder="模糊搜索专利号、标题、权利人（可只输一部分）…" aria-label="搜索专利">
 <select id="patCat" aria-label="专利分类"><option value="">全部分类</option><option value="core">核心路线</option><option value="adjacent">相邻</option></select>
@@ -370,6 +465,14 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
 
 <h3 class="sec-h">论文库（226篇，三产品筛选）</h3>
 <p class="sub">内部全量268篇，本站呈现三产品相关226篇（正式发表/其他197、预印本25、种子概要4）。预印本未经同行评审；知网/万方无免费接口，中文核心刊仍是缺口。</p>
+<div class="grid2">
+<div class="chart-card" style="margin:0"><h4>论文按路线（226篇）</h4>
+<p class="chart-take">石墨剥离31篇、CO<sub>2</sub>甲烷化→热解与烃类CVD各30篇、熔融碳酸盐电解（ELVD）27篇；悬停看预印本数。</p>
+<div id="papRouteChart" class="echart" role="img" aria-label="论文按技术路线分布图"></div></div>
+<div class="chart-card" style="margin:0"><h4>论文按年份（按层级堆叠）</h4>
+<p class="chart-take">2024年后收录陡增（2026年52篇），含渠道扩收影响，<strong>不等于领域增速</strong>；预印本未经同行评审。</p>
+<div id="papYearChart" class="echart" role="img" aria-label="论文按年份分布图"></div></div>
+</div>
 <div class="filters">
 <input type="search" id="papQ" placeholder="模糊搜索标题、作者、期刊、单位（可只输一部分）…" aria-label="搜索论文">
 <select id="papType" aria-label="论文类型"><option value="">全部类型</option><option value="preprint">预印本（未经同行评审）</option><option value="seed">种子概要</option><option value="journal">正式发表/其他</option></select>
@@ -393,7 +496,14 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
 <select id="uGrade" aria-label="证据等级"><option value="">全部证据等级</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
 <span class="small count" id="uCount" aria-live="polite"></span>
 </div>
-<div class="pgrid" id="uGrid"></div>
+<p class="small" id="filterChartNote" aria-live="polite"></p>
+<div class="grid4">
+<div class="mini-card"><h4>按层级</h4><div id="fLayerChart" class="echart mini-chart" role="img" aria-label="筛选结果按层级分布"></div></div>
+<div class="mini-card"><h4>按产品（可重复计）</h4><div id="fProductChart" class="echart mini-chart" role="img" aria-label="筛选结果按产品分布"></div></div>
+<div class="mini-card"><h4>按国家/地区（前7）</h4><div id="fCountryChart" class="echart mini-chart" role="img" aria-label="筛选结果按国家地区分布"></div></div>
+<div class="mini-card"><h4>按阶段</h4><div id="fStageChart" class="echart mini-chart" role="img" aria-label="筛选结果按阶段分布"></div></div>
+</div>
+<div class="pgrid" id="uGrid" style="margin-top:16px"></div>
 <div id="uPager"></div>
 </section>
 
@@ -402,11 +512,16 @@ footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 48px;colo
 <p class="sub">名单怎么来、扫到哪、还缺什么。更新：<strong>2026-12-20</strong>。内部全量463个单位、161件专利、268篇论文、164条路线参数、20条路线；本站只呈现三产品粉体相关者（377/145/226/150/17）。各轴未饱和（连续两轮零新增才算饱和），<strong>不代表全球全部</strong>。</p>
 <div class="legend-box"><span class="lg-group"><span class="lg-title">证据等级</span><span class="tag gradeA">A</span><span class="tag gradeB">B</span><span class="tag gradeC">C</span><span class="tag gradeD">D</span><span class="tag gradeE">E</span> A最强 → E最弱</span><span class="lg-group"><span class="lg-title">标记</span><span class="marker mk-ok">● 确认</span><span class="marker mk-multi">◐ 多源一致</span><span class="marker mk-self">○ 单源自述</span><span class="marker mk-model">△ 模型估算</span><span class="marker mk-doubt">✕ 存疑</span><span class="marker mk-none">— 缺失</span></span></div>
 <h3 class="sec-h">覆盖轴：已筛 / 收录 / 排除</h3>
+<div class="chart-card"><h4>每条覆盖轴的收录率（堆叠条 = 100%）</h4>
+<p class="chart-take">条内为收录/排除件数，条右为已筛总数；<strong>各轴均未饱和</strong>，不代表全球全部。悬停看状态与口径，明细在图下折叠。</p>
+<div id="coverageChart" class="echart" role="img" aria-label="覆盖轴已筛收录排除堆叠条图"></div></div>
 <div id="coverageList"></div>
 <h3 class="sec-h">证据等级与自述/已核实</h3>
 <div class="grid2">
 <div class="card"><h3>证据等级（大意）</h3>
-<p><span class="tag gradeA">A</span> 一手/正式来源（专利、正式论文、年报）；<span class="tag gradeB">B</span> 可靠二手或多源一致；<span class="tag gradeC">C</span> 单源/自述为主；<span class="tag gradeD">D</span> 弱来源、待核；<span class="tag gradeE">E</span> 名录长尾，存续未核实（多为2016年石墨烯名录）。等级低≠不存在，引用前复查原页。</p></div>
+<p><span class="tag gradeA">A</span> 一手/正式来源（专利、正式论文、年报）；<span class="tag gradeB">B</span> 可靠二手或多源一致；<span class="tag gradeC">C</span> 单源/自述为主；<span class="tag gradeD">D</span> 弱来源、待核；<span class="tag gradeE">E</span> 名录长尾，存续未核实（多为2016年石墨烯名录）。等级低≠不存在，引用前复查原页。</p>
+<div id="gradeChart" class="echart" role="img" aria-label="377个单位证据等级分布图"></div>
+<p class="small">377个单位的证据等级分布：C级139个最多，A级60个；引用关键数字前打开原页复核。</p></div>
 <div class="card"><h3>自述 vs 已核实</h3>
 <p><strong class="claim">自述</strong>=公司/媒体宣称，未独立验证；<strong class="verified">已核实</strong>=有年报、监管、第三方依据。规划产能归自述，不算现有产能。</p></div>
 </div>
@@ -671,7 +786,16 @@ document.getElementById('productLines').innerHTML=lines.map(function(l){
   var n=DATA.units.filter(function(u){return prodMatch(u,l.key)}).length;
   var a=DATA.units.filter(function(u){return u.layer==='A'&&prodMatch(u,l.key)}).length;
   var pc=l.key==='碳纳米管'?'prod-cnt':l.key==='石墨烯'?'prod-gra':'prod-blk';
-  return '<div class="card '+pc+'"><h3>'+l.name+'</h3><p>'+l.desc+'</p><p class="small">相关单位 '+n+' 家，A层 '+a+' 家。</p><p><span class="tag tagGrey">'+l.stage+'</span></p></div>';
+  var nb=DATA.units.filter(function(u){return u.layer==='B'&&prodMatch(u,l.key)}).length;
+  var nc=n-a-nb;
+  var stack='<div class="stackbar" role="img" aria-label="层级构成 A层'+a+' B层'+nb+' C层'+nc+'">'
+    +'<span style="width:'+(n?a/n*100:0)+'%;background:#087a5b"></span>'
+    +'<span style="width:'+(n?nb/n*100:0)+'%;background:#d97706"></span>'
+    +'<span style="width:'+(n?nc/n*100:0)+'%;background:#64748b"></span></div>'
+    +'<div class="stack-legend"><span><span class="dot" style="background:#087a5b"></span>A层 '+a+'</span>'
+    +'<span><span class="dot" style="background:#d97706"></span>B层 '+nb+'</span>'
+    +'<span><span class="dot" style="background:#64748b"></span>C层 '+nc+'</span></div>';
+  return '<div class="card '+pc+'"><h3>'+l.name+'</h3><p>'+l.desc+'</p><p class="small">相关单位 '+n+' 家（一家多产品重复计）。</p>'+stack+'<p><span class="tag tagGrey">'+l.stage+'</span></p></div>';
 }).join('');
 
 
@@ -714,17 +838,7 @@ function bars(el,items,color){
   }).join('');
 }
 var cc={};DATA.units.forEach(function(u){cc[u.country]=(cc[u.country]||0)+1});
-renderBarChart('countryBars',
-  Object.keys(cc).map(function(k){return[k,cc[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,12),
-  function(){return '#475569'},
-  function(name,v){return '<b>'+esc(name)+'</b>：'+v+' 个单位<br><span style="color:#46525e">收录覆盖，不等于全球份额</span>'});
-renderBarChart('stageBars',
-  DATA.overview.byStage.map(function(s){return[s.stage,s.count]}),
-  function(name){
-    return {'商业化':'#059669','示范':'#0891b2','中试':'#d97706','实验室':'#7c3aed',
-      '研究':'#a78bfa','仅专利':'#94a3b8','已停业':'#dc2626','其他':'#64748b'}[name]||'#64748b';
-  },
-  function(name,v){return '<b>'+esc(name)+'</b>：'+v+' 家（占377个的 '+(v/377*100).toFixed(1)+'%）<br><span style="color:#46525e">收录时点判断；「商业化」多为C层传统厂商</span>'});
+/* 国家/阶段图由下方图表改版代码渲染（堆叠版） */
 
 /* cost chart */
 var mode='energy';
@@ -1008,6 +1122,7 @@ function renderUnits(){
     list=pool.sort(function(a,b){return a.layer<b.layer?-1:a.layer>b.layer?1:a.name.localeCompare(b.name,'zh')});
   }
   document.getElementById('uCount').textContent='共 '+list.length+' 个单位';
+  if(window.__chartsReady&&typeof updateFilterCharts==='function')updateFilterCharts(list);
   document.getElementById('uGrid').innerHTML=pagerSlice('units',list).map(function(u){return unitCard(u)}).join('')||'<p class="small">无匹配单位，试试放宽筛选。</p>';
   document.getElementById('uPager').innerHTML=pagerHTML('units',list.length);
 }
@@ -1020,11 +1135,9 @@ renderUnits();
 
 /* coverage + assumptions + changes */
 document.getElementById('coverageList').innerHTML=DATA.coverage.map(function(a){
-  var total=Math.max(a.screened,a.included+a.excluded,1);
-  return '<div class="route"><strong>'+esc(a.axis)+'</strong> <span class="tag '+(String(a.status).indexOf('未饱和')>=0?'stage-pilot':'tagGrey')+'">'+esc(a.status)+'</span>'
-    +'<div class="bar-row" style="grid-template-columns:64px 1fr 120px"><span>收录</span><div class="bar-track"><div class="bar-fill" style="width:'+(a.included/total*100)+'%"></div></div><span class="num">'+a.included+'</span></div>'
-    +'<div class="bar-row" style="grid-template-columns:64px 1fr 120px"><span>排除</span><div class="bar-track"><div class="bar-fill slate" style="width:'+(a.excluded/total*100)+'%"></div></div><span class="num">'+a.excluded+'</span></div>'
-    +'<p class="small">已筛 '+(a.screened||'未计数')+' · 最近扫掠 '+esc(a.lastSwept)+'。'+esc(a.note)+'</p></div>';
+  return '<div class="cov-detail"><details><summary><strong>'+esc(a.axis)+'</strong> <span class="tag '+(String(a.status).indexOf('未饱和')>=0?'stage-pilot':'tagGrey')+'">'+esc(a.status)+'</span>'
+    +' <span class="small">已筛 '+(a.screened?fmt(a.screened):'未计数')+' · 收录 '+fmt(a.included)+' · 排除 '+fmt(a.excluded)+'</span></summary>'
+    +'<div class="detail"><p>最近扫掠 '+esc(a.lastSwept)+'。'+esc(a.note)+'</p></div></details></div>';
 }).join('');
 var asm=DATA.cost.assumptions;
 document.getElementById('assumptions').innerHTML='<dl class="kv" style="grid-template-columns:110px 1fr">'
@@ -1032,6 +1145,936 @@ document.getElementById('assumptions').innerHTML='<dl class="kv" style="grid-tem
 document.getElementById('changes').innerHTML=DATA.changes.slice(0,6).map(function(c){
   return '<div><span class="tag tagGrey">'+esc(c.date)+'</span> <strong>'+esc(c.title)+'</strong><p class="small" style="margin:4px 0">'+esc(c.detail)+'</p></div>';
 }).join('');
+
+
+/* ===== 图表改版：矩阵 / 散点 / 分布 / 竞对 / 研究 / 筛选联动 / 覆盖 =====
+   数字全部取自 DATA / EVAL 或卡片原文；缺失不画点。CDN 不可达时降级为条形/表格。 */
+var PROD_COLOR={'碳纳米管':'#1d4ed8','石墨烯':'#7c3aed','纳米炭黑':'#1f2937'};
+var RANK_COLOR={industrialized:'#1e3a8a',greenest:'#15803d',lowestEnergy:'#c2410c',lowestCost:'#be185d',highestQuality:'#7e22ce'};
+var STAGE_ORDER=['商业化','示范','中试','实验室','研究','仅专利','已停业','其他'];
+var STAGE_COLOR={'商业化':'#059669','示范':'#0891b2','中试':'#d97706','实验室':'#7c3aed','研究':'#a78bfa','仅专利':'#94a3b8','已停业':'#dc2626','其他':'#64748b'};
+var GRADE_COLOR={A:'#065f46',B:'#34d399',C:'#f59e0b',D:'#ea580c',E:'#dc2626'};
+var ROUTE_SHORT={
+ 'molten-carbonate':'熔融碳酸盐电解（ELVD）','molten-carbonate-electrolysis':'熔融碳酸盐电解（ELVD）',
+ 'molten-salt-chloride':'熔盐氯化物电解','aqueous-electrochem':'水溶液电化学','photoelectrochemical':'光电化学',
+ 'plasma-co2':'等离子体裂解CO2','catalytic-conversion':'热催化转化','magnesiothermic':'镁热还原','cvd-co2':'改良CVD（烟气）',
+ 'mechano-chemical':'机械化学剥离','co2-methanation-pyrolysis':'CO2甲烷化→热解','cvd-hydrocarbon':'烃类CVD',
+ 'arc-laser':'电弧/激光','pyrolysis-waste':'塑料/生物质热解','graphene-exfoliation':'石墨剥离','graphene-hummers':'Hummers氧化还原',
+ 'flash-joule':'闪蒸焦耳加热','carbon-black-furnace':'炉法炭黑','floating-catalyst-cvd':'浮动催化CVD','super-growth-cvd':'超生长CVD',
+ 'arc-discharge':'电弧放电','laser-ablation':'激光烧蚀','hipco':'HiPCO','methane-pyrolysis-cnt':'甲烷热解',
+ 'liquid-exfoliation':'液相剥离','electrochemical-exfoliation':'电化学剥离','thermal-plasma-expansion':'热/等离子体膨胀剥离',
+ 'methane-plasma':'甲烷等离子体','gas-channel-black':'气黑法','thermal-black':'热裂法','acetylene-black':'乙炔黑',
+ 'methane-plasma-pyrolysis':'甲烷等离子体热解','methane-catalytic-molten':'甲烷催化/熔融金属热解','tire-pyrolysis-rcb':'废轮胎回收炭黑'};
+function routeShort(slug,name){return ROUTE_SHORT[slug]||shortName(name||slug||'路线未明')}
+function stageBucket(st){
+  st=String(st||'');
+  if(/停业|关闭/.test(st))return '已停业';
+  if(/商业化/.test(st))return '商业化';
+  if(/中试/.test(st))return '中试';
+  if(/示范/.test(st))return '示范';
+  if(/实验室/.test(st))return '实验室';
+  if(/研究/.test(st))return '研究';
+  if(/仅专利/.test(st))return '仅专利';
+  return '其他';
+}
+var TT={confine:true,extraCssText:'max-width:340px;white-space:normal;line-height:1.65;font-size:13.5px'};
+function initC(id){
+  var el=document.getElementById(id);
+  if(!el||!window.echarts)return null;
+  var inst=echarts.getInstanceByDom(el);
+  if(!inst){inst=echarts.init(el);charts.push(inst)}
+  return inst;
+}
+function isNarrowEl(id){var el=document.getElementById(id);return !el||el.clientWidth<560}
+function fbBars(id,items){
+  var el=document.getElementById(id);if(!el)return;
+  var max=1;items.forEach(function(i){if(i[1]>max)max=i[1]});
+  el.style.height='auto';
+  el.innerHTML=items.map(function(i){
+    return '<div class="bar-row"><span>'+esc(i[0])+'</span><div class="bar-track"><div class="bar-fill" style="width:'
+      +Math.max(1.5,i[1]/max*100)+'%;background:'+(i[2]||'#087a5b')+'"></div></div><span class="num">'+i[1]+'</span></div>';
+  }).join('')+'<p class="fallback-note">图表库未加载，已降级为条形显示，数字不变。</p>';
+}
+function fbTable(id,heads,rows){
+  var el=document.getElementById(id);if(!el)return;
+  el.style.height='auto';
+  el.innerHTML='<div class="table-scroll"><table class="fb-table"><thead><tr>'
+    +heads.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'
+    +rows.map(function(r){return '<tr>'+r.map(function(c,i){
+        return '<td data-label="'+esc(heads[i]||'')+'">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')
+    +'</tbody></table></div><p class="fallback-note">图表库未加载，已降级为表格显示，数字不变。</p>';
+}
+var RENDERERS=[];
+function regChart(fn){RENDERERS.push(fn);fn()}
+function renderAllNewCharts(){RENDERERS.forEach(function(fn){try{fn()}catch(e){}})}
+
+/* --- 1. 五项排名热力矩阵 --- */
+function renderEvalMatrix(){
+  var prods=EVAL.products.map(function(p){return p.product});
+  var cells=[],rows=[];
+  EVAL.products.forEach(function(p,y){
+    var row=[p.product];
+    RANK_DEFS.forEach(function(d,x){
+      var rk=p.rankings[d[0]];
+      var route=null;p.routes.forEach(function(r){if(r.slug===rk.route)route=r});
+      var layer=route?route.layer:'C';
+      var label=routeShort(rk.route,route?route.name:rk.route);
+      cells.push({value:[x,y,layer==='A'?1:layer==='B'?2:3],product:p.product,rank:d[1],rankKey:d[0],
+        routeName:route?route.name:rk.route,label:label,marker:rk.marker||'',layer:layer,
+        reason:(SHORT_TEXT[p.product]||{})[d[0]]?(SHORT_TEXT[p.product][d[0]][0]):firstSentence(rk.reason),
+        pos:(SHORT_TEXT[p.product]||{})[d[0]]?(SHORT_TEXT[p.product][d[0]][1]):firstSentence(rk.co2RoutePosition),
+        itemStyle:{borderColor:layer==='A'?'#087a5b':'#ffffff',borderWidth:layer==='A'?3:2}});
+      row.push(label+' '+(rk.marker||'')+'（'+layer+'层）');
+    });
+    rows.push(row);
+  });
+  var ch=initC('evalMatrix');
+  if(!ch){fbTable('evalMatrix',['产品'].concat(RANK_DEFS.map(function(d){return d[1]+'第一'})),rows);return}
+  var narrow=isNarrowEl('evalMatrix');
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:6,top:44,bottom:8,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var d=p.data;
+      return '<b>'+esc(d.product)+' · '+esc(d.rank)+'第一</b><br>'+esc(d.routeName)+' '+esc(d.marker)+'（'+d.layer+'层）'
+        +'<br>'+esc(d.reason)+'<br><span style="color:#0a5c46"><b>CO2路线位置：</b></span>'+esc(d.pos)
+        +'<br><span style="color:#46525e">△模型估算、非实测；全文见下方评估卡。</span>';
+    }},TT),
+    xAxis:{type:'category',position:'top',data:RANK_DEFS.map(function(d){return d[1]}),
+      axisTick:{show:false},axisLine:{show:false},splitArea:{show:false},
+      axisLabel:{fontSize:narrow?12.5:14.5,fontWeight:800,margin:12,
+        formatter:function(v,i){return '{r'+i+'|'+v+'}'},
+        rich:{r0:{color:RANK_COLOR.industrialized,fontWeight:800,fontSize:14},r1:{color:RANK_COLOR.greenest,fontWeight:800,fontSize:14},
+          r2:{color:RANK_COLOR.lowestEnergy,fontWeight:800,fontSize:14},r3:{color:RANK_COLOR.lowestCost,fontWeight:800,fontSize:14},
+          r4:{color:RANK_COLOR.highestQuality,fontWeight:800,fontSize:14}}}},
+    yAxis:{type:'category',inverse:true,data:prods,axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:narrow?13:15,fontWeight:800,margin:10,
+        formatter:function(v){return '{'+(v==='碳纳米管'?'cnt':v==='石墨烯'?'gra':'blk')+'|'+v+'}'},
+        rich:{cnt:{color:PROD_COLOR['碳纳米管'],fontWeight:800,fontSize:15},gra:{color:PROD_COLOR['石墨烯'],fontWeight:800,fontSize:15},
+          blk:{color:PROD_COLOR['纳米炭黑'],fontWeight:800,fontSize:15}}}},
+    visualMap:{show:false,min:1,max:3,pieces:[{value:1,color:'#cdeeda'},{value:2,color:'#fdeeda'},{value:3,color:'#e8edf2'}]},
+    series:[{type:'heatmap',data:cells,
+      label:{show:true,color:'#101418',fontSize:narrow?11.5:13,lineHeight:17,
+        formatter:function(p){var lb=p.data.label;if(narrow)lb=lb.replace('熔融碳酸盐电解（ELVD）','熔融碳酸盐\n电解（ELVD）').replace('废轮胎回收炭黑','废轮胎\n回收炭黑');return lb+'\n'+p.data.marker+' '+p.data.layer+'层'}},
+      emphasis:{itemStyle:{shadowBlur:8,shadowColor:'rgba(16,20,24,.35)'}}}]
+  },true);
+}
+
+/* --- 2. 能耗-成本散点（区间十字） --- */
+function stageScore(stage){
+  var s=String(stage||'');
+  if(/完全成熟|成熟商业化|成熟产业/.test(s))return 5;
+  if(/首个商业/.test(s))return 4;
+  if(/早期商业化\/示范|早期商业\/示范/.test(s))return 3.5;
+  if(/中试\/早期商业/.test(s))return 3;
+  if(/中试\/示范/.test(s))return 2.5;
+  if(/试验/.test(s))return 2;
+  if(/商业化/.test(s))return 4.2;
+  return 1.5;
+}
+function renderScatter(){
+  var pts=[],rows=[];
+  EVAL.products.forEach(function(p){
+    p.routes.forEach(function(r){
+      var e=r.energy,c=r.cost;
+      if(e.kwhLow==null||c.rmbLow==null)return;
+      var eHi=e.kwhHigh==null?e.kwhLow:e.kwhHigh, cHi=c.rmbHigh==null?c.rmbLow:c.rmbHigh;
+      pts.push({product:p.product,route:r,eLo:e.kwhLow,eHi:eHi,cLo:c.rmbLow,cHi:cHi,
+        x:Math.sqrt(e.kwhLow*eHi),y:Math.sqrt(c.rmbLow*cHi),score:stageScore(r.stage)});
+      rows.push([p.product,routeShort(r.slug,r.name)+'（'+r.layer+'层）',
+        fmt(e.kwhLow)+'–'+fmt(eHi)+' 度/吨',fmt(c.rmbLow)+'–'+fmt(cHi)+' 元/吨',trunc(r.stage,26)]);
+    });
+  });
+  var ch=initC('scatterChart');
+  if(!ch){fbTable('scatterChart',['产品','路线','能耗','成本','阶段'],rows);return}
+  var narrow=isNarrowEl('scatterChart');
+  var offset={'碳纳米管':[-9,-9],'石墨烯':[9,9],'纳米炭黑':[0,-13]};
+  var series=[{type:'custom',coordinateSystem:'cartesian2d',z:1,silent:true,
+    data:pts.map(function(d){return{value:[d.eLo,d.eHi,d.cLo,d.cHi],color:PROD_COLOR[d.product]}}),
+    renderItem:function(params,api){
+      var eLo=api.value(0),eHi=api.value(1),cLo=api.value(2),cHi=api.value(3);
+      var cy=api.coord([Math.sqrt(eLo*eHi),Math.sqrt(cLo*cHi)])[1];
+      var cx=api.coord([Math.sqrt(eLo*eHi),Math.sqrt(cLo*cHi)])[0];
+      var col=PROD_COLOR[pts[params.dataIndex].product];
+      return{type:'group',children:[
+        {type:'line',shape:{x1:api.coord([eLo,cLo])[0],y1:cy,x2:api.coord([eHi,cLo])[0],y2:cy},
+         style:{stroke:col,lineWidth:2,opacity:.45}},
+        {type:'line',shape:{x1:cx,y1:api.coord([eLo,cLo])[1],x2:cx,y2:api.coord([eLo,cHi])[1]},
+         style:{stroke:col,lineWidth:2,opacity:.45}}]};
+    }}];
+  ['碳纳米管','石墨烯','纳米炭黑'].forEach(function(prod){
+    series.push({name:prod,type:'scatter',z:3,
+      data:pts.filter(function(d){return d.product===prod}).map(function(d){
+        return{value:[d.x,d.y],d:d,
+          symbol:d.route.layer==='A'?'circle':d.route.layer==='B'?'diamond':'rect',
+          symbolSize:11+d.score*3.8,
+          symbolOffset:d.route.slug.indexOf('molten-carbonate')===0?offset[prod]:[0,0],
+          itemStyle:{color:PROD_COLOR[prod],borderColor:'#fff',borderWidth:1.5,opacity:.92}};
+      }),
+      label:{show:!narrow,position:'right',distance:6,fontSize:12,color:'#101418',
+        formatter:function(p){return routeShort(p.data.d.route.slug,p.data.d.route.name)}},
+      labelLayout:{hideOverlap:true}});
+  });
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:8,right:narrow?14:110,top:42,bottom:52,containLabel:true},
+    legend:{top:2,right:4,textStyle:{fontSize:13.5,fontFamily:FONT},itemWidth:16,itemHeight:11},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var d=p.data.d;if(!d)return '';
+      var r=d.route;
+      return '<b>'+esc(d.product)+' · '+esc(r.name)+'</b>（'+r.layer+'层）'
+        +'<br>阶段：'+esc(trunc(r.stage,80))
+        +'<br>能耗：<b>'+fmt(d.eLo)+'–'+fmt(d.eHi)+' 度/吨</b> '+esc(r.energy.marker||'')
+        +'<br><span style="color:#46525e">口径：'+esc(trunc(r.energy.basis,110))+'</span>'
+        +'<br>成本：<b>'+fmt(d.cLo)+'–'+fmt(d.cHi)+' 元/吨</b> '+esc(r.cost.marker||'')
+        +'<br><span style="color:#46525e">口径：'+esc(trunc(r.cost.basis,110))+'</span>'
+        +'<br><span style="color:#46525e">点为区间几何中心，十字为区间；规格与边界不统一，不可直接排名。来源见下方全表。</span>';
+    }},TT),
+    xAxis:{type:'log',name:'能耗（度/吨，对数轴）→',nameLocation:'middle',nameGap:30,
+      nameTextStyle:{fontSize:13.5,color:'#2b3641',fontFamily:FONT},
+      splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5,formatter:function(v){return fmt(v)}}},
+    yAxis:{type:'log',name:'成本（元/吨）',nameTextStyle:{fontSize:13.5,color:'#2b3641',fontFamily:FONT},
+      splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5,formatter:function(v){return fmt(v)}}},
+    dataZoom:[{type:'inside',xAxisIndex:0,yAxisIndex:0,filterMode:'none'}],
+    series:series
+  },true);
+}
+
+/* --- 3. 国家分布（按层级堆叠） --- */
+function renderCountry(){
+  var top=Object.keys(cc).map(function(k){return[k,cc[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,12);
+  var ch=initC('countryBars');
+  if(!ch){fbBars('countryBars',top.map(function(t){return[t[0],t[1],'#475569']}));return}
+  var names=top.map(function(t){return t[0]}).reverse();
+  var totals={};top.forEach(function(t){totals[t[0]]=t[1]});
+  function seg(layer){
+    return names.map(function(n){
+      return DATA.units.filter(function(u){return u.country===n&&u.layer===layer}).length;
+    });
+  }
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:16,top:34,bottom:6,containLabel:true},
+    legend:{top:0,right:0,textStyle:{fontSize:13,fontFamily:FONT},itemWidth:15,itemHeight:10},
+    tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},formatter:function(ps){
+      var name=ps[0].name;
+      return '<b>'+esc(name)+'</b>：共 '+totals[name]+' 个单位<br>'
+        +ps.filter(function(p){return p.value>0}).map(function(p){
+          return p.marker+esc(p.seriesName)+'：'+p.value}).join('<br>')
+        +'<br><span style="color:#46525e">收录覆盖，不等于全球份额</span>';
+    }},TT),
+    xAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5}},
+    yAxis:{type:'category',data:names,axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{color:'#101418',fontSize:14,margin:10,
+        formatter:function(v){return v+' '+totals[v]}}},
+    series:['A','B','C'].map(function(L){
+      return{name:L+'层',type:'bar',stack:'total',barWidth:17,
+        itemStyle:{color:LAYER_COLOR[L],borderRadius:L==='C'?[0,5,5,0]:0},
+        label:{show:true,color:'#fff',fontSize:11.5,fontWeight:700,
+          formatter:function(p){return p.value>=7?p.value:''}},
+        data:seg(L)};
+    })
+  },true);
+}
+
+/* --- 4. 层级环形图 --- */
+function renderLayerDonut(){
+  var data=DATA.overview.byLayer.map(function(d){
+    return{value:d.count,name:d.layer+'层',layer:d.layer,
+      itemStyle:{color:LAYER_COLOR[d.layer]}};
+  });
+  var ch=initC('layerDonut');
+  if(!ch){fbBars('layerDonut',data.map(function(d){return[d.name,d.value,LAYER_COLOR[d.layer]]}));return}
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    title:{text:'377',subtext:'三产品相关单位',left:'center',top:'36%',
+      textStyle:{fontSize:34,color:'#0a5c46',fontFamily:FONT},
+      subtextStyle:{fontSize:13.5,color:'#46525e',fontFamily:FONT}},
+    legend:{bottom:0,textStyle:{fontSize:13.5,fontFamily:FONT},itemWidth:15,itemHeight:10},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var desc={A:'CO2直接路线',B:'CO2间接路线',C:'传统对照路线'}[p.data.layer];
+      return '<b>'+esc(p.name)+'（'+desc+'）</b>：'+p.value+' 个（'+p.percent+'%）'
+        +'<br><span style="color:#46525e">本站377个三产品相关单位；内部全量463个。</span>';
+    }},TT),
+    series:[{type:'pie',radius:['46%','70%'],center:['50%','46%'],data:data,
+      label:{fontSize:14,fontWeight:700,color:'#101418',
+        formatter:function(p){return p.name+' '+p.value}},
+      labelLine:{length:12,length2:8},
+      itemStyle:{borderColor:'#fff',borderWidth:2}}]
+  },true);
+}
+
+/* --- 5. 阶段构成（按层级堆叠柱） --- */
+function renderStageStack(){
+  var totals={};STAGE_ORDER.forEach(function(s){totals[s]=0});
+  DATA.units.forEach(function(u){totals[stageBucket(u.stage)]++});
+  var ch=initC('stageBars');
+  if(!ch){fbBars('stageBars',STAGE_ORDER.map(function(s){return[s,totals[s],STAGE_COLOR[s]]}));return}
+  var narrow=isNarrowEl('stageBars');
+  var series=['A','B','C'].map(function(L){
+    return{name:L+'层',type:'bar',stack:'total',barWidth:narrow?26:40,
+      itemStyle:{color:LAYER_COLOR[L],borderRadius:L==='C'?[5,5,0,0]:0},
+      label:{show:true,color:'#fff',fontSize:11.5,fontWeight:700,
+        formatter:function(p){return p.value>=8?p.value:''}},
+      data:STAGE_ORDER.map(function(s){
+        return DATA.units.filter(function(u){return u.layer===L&&stageBucket(u.stage)===s}).length;
+      })};
+  });
+  series.push({name:'合计',type:'scatter',symbolSize:0.1,silent:true,
+    data:STAGE_ORDER.map(function(s,i){return[i,totals[s]]}),
+    label:{show:true,position:'top',fontSize:14,fontWeight:800,color:'#101418',
+      formatter:function(p){return totals[STAGE_ORDER[p.data[0]]]}}});
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:10,top:40,bottom:6,containLabel:true},
+    legend:{top:0,right:0,data:['A层','B层','C层'],
+      textStyle:{fontSize:13,fontFamily:FONT},itemWidth:15,itemHeight:10},
+    tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},formatter:function(ps){
+      var s=ps[0].name;
+      return '<b>'+esc(s)+'</b>：共 '+totals[s]+' 家（占377个的 '+(totals[s]/377*100).toFixed(1)+'%）<br>'
+        +ps.filter(function(p){return p.seriesName!=='合计'&&p.value>0}).map(function(p){
+          return p.marker+esc(p.seriesName)+'：'+p.value}).join('<br>')
+        +'<br><span style="color:#46525e">收录时点判断；复合阶段按靠前阶段计（如中试→示范计中试）。</span>';
+    }},TT),
+    xAxis:{type:'category',data:STAGE_ORDER,axisTick:{show:false},
+      axisLabel:{fontSize:narrow?12:14,color:'#101418',interval:0,
+        formatter:function(v){return narrow&&v.length>2?v.slice(0,2)+'\n'+v.slice(2):v}}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5}},
+    series:series
+  },true);
+}
+
+/* --- 6. 直接竞对：阶段 × 产能证据 --- */
+var RIVAL_CHART=[
+ {slug:'lingtan-shidai',short:'领碳时代（自身）',x:2,ev:'claim',cap:'自述 100吨/年中试',capShort:'自述100吨/年'},
+ {slug:'jiangsu-green-carbon',short:'江苏绿碳',x:3,ev:'claim',cap:'自述 百吨级系统；规划万吨级',capShort:'自述百吨级'},
+ {slug:'up-catalyst',short:'UP Catalyst',x:2.45,ev:'verified',cap:'已核实 2.5吨/年（2024）；自述2027年1,620吨',capShort:'已核实2.5吨/年'},
+ {slug:'c2cnt',short:'C2CNT',x:3,ev:'claim',cap:'自述 100吨CO2/年/模块（非产品产能）',capShort:'自述100吨CO2/年'},
+ {slug:'bergen-carbon',short:'Bergen Carbon',x:2,ev:'none',cap:'无公开产能数字',capShort:'无产能数字'},
+ {slug:'skynano',short:'SkyNano → AETC',x:2,ev:'none',cap:'无公开产能数字',capShort:'无产能数字'},
+ {slug:'solid-carbon',short:'Solid Carbon',x:2,ev:'none',cap:'无公开产能数字',capShort:'无产能数字'},
+ {slug:'jiangyin-luojia',short:'江阴珞珈绿碳',x:2,ev:'none',cap:'无吨级中试数字',capShort:'无吨级数字'}];
+function renderRivalStage(){
+  var rows=RIVAL_CHART.map(function(d){
+    var u=bySlug[d.slug];
+    return[d.short,u?u.stage:'—',d.cap];
+  });
+  var ch=initC('rivalStageChart');
+  if(!ch){fbTable('rivalStageChart',['公司','阶段','产能证据'],rows);return}
+  var narrow=isNarrowEl('rivalStageChart');
+  var names=RIVAL_CHART.map(function(d){return d.short}).reverse();
+  var data=RIVAL_CHART.map(function(d,i){
+    var y=RIVAL_CHART.length-1-i;
+    var style=d.ev==='verified'
+      ?{color:'#087a5b',borderColor:'#065f46',borderWidth:2}
+      :d.ev==='claim'
+        ?{color:'#fff',borderColor:'#b45309',borderWidth:2.5}
+        :{color:'#e8edf2',borderColor:'#94a3b8',borderWidth:1.5};
+    return{value:[d.x,y],d:d,symbolSize:d.ev==='none'?17:21,itemStyle:style,
+      label:{show:true,position:'right',distance:10,fontSize:narrow?11.5:13,
+        color:d.ev==='none'?'#64748b':'#101418',fontWeight:d.ev==='none'?400:700,
+        formatter:function(){return narrow?d.capShort:d.cap}}};
+  });
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:narrow?118:300,top:16,bottom:34,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var d=p.data.d,u=bySlug[d.slug]||{};
+      return '<b>'+esc(u.name||d.short)+'</b>（'+esc(u.country||'')+' · '+esc(u.stage||'')+' · 证据'+esc(u.evidenceGrade||'')+'）'
+        +'<br><span style="color:#7c2d12"><b>产能自述：</b></span>'+esc(trunc(u.scaleClaim||'—未公布/缺失',150))
+        +'<br><span style="color:#065f46"><b>已核实：</b></span>'+esc(trunc(u.scaleVerified||'—无第三方核实记录',150))
+        +'<br>状态：'+esc(trunc(u.status||'—',90))
+        +'<br><span style="color:#46525e">实心=有已核实产能数字；空心=只有自述；灰=无公开产能数字。全文见下方深卡。</span>';
+    }},TT),
+    xAxis:{type:'value',min:0.6,max:4.4,interval:1,
+      splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{fontSize:13.5,color:'#101418',fontWeight:700,
+        formatter:function(v){return{1:'实验室',2:'中试',3:'示范',4:'商业化'}[v]||''}}},
+    yAxis:{type:'category',data:names,axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:narrow?12.5:14,color:'#101418',margin:10,
+        formatter:function(v){return v==='领碳时代（自身）'?'{own|'+v+'}':v},
+        rich:{own:{color:'#0a5c46',fontWeight:800}}}},
+    series:[{type:'scatter',data:data,
+      markLine:{silent:true,symbol:'none',lineStyle:{color:'#d9dee3',type:'dashed'},
+        label:{show:false},data:[{xAxis:2},{xAxis:3},{xAxis:4}]}}]
+  },true);
+}
+
+/* --- 7. 竞对路线分布（A/B层单位） --- */
+function renderRivalRoute(){
+  var routes=DATA.routes.filter(function(r){return r.category!=='C'})
+    .slice().sort(function(a,b){return a.unitCount-b.unitCount});
+  var ch=initC('rivalRouteChart');
+  if(!ch){fbBars('rivalRouteChart',routes.slice().reverse().map(function(r){
+    return[routeShort(r.slug,r.name),r.unitCount,LAYER_COLOR[r.category]]}));return}
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:44,top:12,bottom:6,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var r=p.data.route;
+      return '<b>'+esc(r.name)+'</b>（'+r.category+'层）'
+        +'<br>单位 '+r.unitCount+' · 专利 '+r.patentCount+' · 论文 '+(r.paperCount||0)
+        +' · 参数 '+(r.params||[]).length+'条'
+        +'<br>产品：'+esc(r.products)
+        +'<br><span style="color:#46525e">直接竞对深卡中6家走熔融碳酸盐电解（ELVD）、1家走热催化转化。</span>';
+    }},TT),
+    xAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5}},
+    yAxis:{type:'category',data:routes.map(function(r){return routeShort(r.slug,r.name)}),
+      axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:13,color:'#101418',margin:10,
+        formatter:function(v,i){return '{'+routes[i].category+'|'+v+'}'},
+        rich:{A:{color:'#065f46'},B:{color:'#92400e'}}}},
+    series:[{type:'bar',barWidth:18,
+      data:routes.map(function(r){
+        return{value:r.unitCount,route:r,
+          itemStyle:{color:LAYER_COLOR[r.category],borderRadius:[0,5,5,0]}};
+      }),
+      label:{show:true,position:'right',fontSize:13.5,fontWeight:700,color:'#101418',
+        formatter:function(p){return p.value+' 家'}}}]
+  },true);
+}
+
+/* --- 8. 竞对事件时间线（仅原文有日期者） --- */
+var TIMELINE_COMPANIES=['领碳时代（自身）','江苏绿碳','UP Catalyst','C2CNT','Bergen Carbon','SkyNano','Solid Carbon','江阴珞珈绿碳'];
+var TIMELINE_EVENTS=[
+ ['领碳时代（自身）',2018,'成立','成立（2018）','公开口径'],
+ ['江苏绿碳',2017.35,'成立','成立','公开口径'],
+ ['江苏绿碳',2021,'产能','百吨级系统建成','自述，未复核'],
+ ['江苏绿碳',2023,'融资','A轮2,000万元','已核实（36氪）'],
+ ['江苏绿碳',2024,'产能','广州4,000吨浆料线','自述'],
+ ['江苏绿碳',2025.38,'状态','协鑫持股80%','已核实'],
+ ['UP Catalyst',2022,'产能','Gen-2 1.5kg/天','已核实'],
+ ['UP Catalyst',2024,'产能','集装箱反应器2.5吨/年','已核实'],
+ ['UP Catalyst',2024.97,'融资','EIB 1,800万欧元','已核实'],
+ ['UP Catalyst',2025.2,'状态','欧盟战略项目','已核实'],
+ ['UP Catalyst',2027,'目标','目标1,620吨/年','自述（未来）'],
+ ['C2CNT',2019,'融资','Capital Power入股','已核实'],
+ ['C2CNT',2022,'状态','XPRIZE Top-60','已核实'],
+ ['C2CNT',2022.45,'目标','宣布1,000吨/年DAC','自述，无建成证据'],
+ ['Bergen Carbon',2025.75,'状态','三季报：工艺稳定','公司财报'],
+ ['Bergen Carbon',2025.88,'融资','Innovation Norway资助','已核实'],
+ ['SkyNano',2017,'成立','成立','公开口径'],
+ ['SkyNano',2023,'融资','非稀释资金1,600万美元','已核实'],
+ ['SkyNano',2024.2,'产能','Louisville设施启用','已核实'],
+ ['SkyNano',2025.7,'融资','空军合同125万美元','已核实'],
+ ['SkyNano',2026.9,'状态','计划年底前 winding down','公开口径'],
+ ['Solid Carbon',2009,'成立','成立','公开口径'],
+ ['Solid Carbon',2023,'状态','轮胎厂商验收测试','已核实（约2023）'],
+ ['江阴珞珈绿碳',2023,'状态','腾讯碳寻TOP30','公开口径']];
+var EVENT_COLOR={'成立':'#475569','融资':'#b45309','产能':'#087a5b','状态':'#7c3aed','目标':'#b42318'};
+function renderTimeline(){
+  var ch=initC('rivalTimeline');
+  if(!ch){
+    fbTable('rivalTimeline',['年份','公司','事件','口径'],
+      TIMELINE_EVENTS.slice().sort(function(a,b){return a[1]-b[1]}).map(function(e){
+        return[String(Math.floor(e[1])),e[0],e[3],e[4]]}));
+    return;
+  }
+  var narrow=isNarrowEl('rivalTimeline');
+  var data=TIMELINE_EVENTS.map(function(e,i){
+    var y=TIMELINE_COMPANIES.length-1-TIMELINE_COMPANIES.indexOf(e[0]);
+    var future=e[2]==='目标';
+    return{value:[e[1],y],ev:e,symbolSize:13,
+      itemStyle:future
+        ?{color:'#fff',borderColor:EVENT_COLOR[e[2]],borderWidth:2.5}
+        :{color:EVENT_COLOR[e[2]],borderColor:'#fff',borderWidth:1.5},
+      label:{show:!narrow,position:i%2?'bottom':'top',distance:5,fontSize:11.5,color:'#2b3641',
+        formatter:function(){return e[3]}}};
+  });
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:16,top:26,bottom:30,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var e=p.data.ev;
+      return '<b>'+esc(e[0])+' · '+Math.floor(e[1])+'</b><br>'+esc(e[3])
+        +'<br>类型：'+esc(e[2])+' · 口径：'+esc(e[4])
+        +'<br><span style="color:#46525e">仅收录卡片原文有明确日期的事件；空心=未来目标/宣布。</span>';
+    }},TT),
+    xAxis:{type:'value',min:2008,max:2028,interval:4,
+      splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5,formatter:function(v){return v}}},
+    yAxis:{type:'category',data:TIMELINE_COMPANIES.slice().reverse(),
+      axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:narrow?12:13.5,color:'#101418',margin:10}},
+    series:[{type:'scatter',data:data,labelLayout:{hideOverlap:true},
+      markLine:{silent:true,symbol:'none',
+        lineStyle:{color:'#087a5b',type:'dashed',width:1.5},
+        label:{show:true,formatter:'2026-12 快照',color:'#0a5c46',fontSize:12,position:'insideEndTop'},
+        data:[{xAxis:2026.97}]}}]
+  },true);
+}
+
+/* --- 9. 路线研究强度热力图 + 参数类别 --- */
+function mixColor(ratio){
+  var a=[238,244,241],b=[8,122,91];
+  var c=a.map(function(v,i){return Math.round(v+(b[i]-v)*Math.pow(ratio,0.65))});
+  return 'rgb('+c.join(',')+')';
+}
+function renderRouteHeat(){
+  var routes=DATA.routes.slice().sort(function(a,b){
+    if(a.category!==b.category)return a.category<b.category?-1:1;
+    return (b.patentCount+(b.paperCount||0))-(a.patentCount+(a.paperCount||0));
+  });
+  var cols=['单位','专利','论文','参数'];
+  function vals(r){return[r.unitCount,r.patentCount,r.paperCount||0,(r.params||[]).length]}
+  var maxs=[0,0,0,0];
+  routes.forEach(function(r){vals(r).forEach(function(v,i){if(v>maxs[i])maxs[i]=v})});
+  var ch=initC('routeHeat');
+  if(!ch){
+    fbTable('routeHeat',['路线'].concat(cols),routes.map(function(r){
+      return[routeShort(r.slug,r.name)+'（'+r.category+'层）'].concat(vals(r).map(String))}));
+    return;
+  }
+  var narrow=isNarrowEl('routeHeat');
+  var cells=[];
+  routes.forEach(function(r,y){
+    vals(r).forEach(function(v,x){
+      var ratio=maxs[x]?v/maxs[x]:0;
+      cells.push({value:[x,y,ratio],route:r,col:cols[x],count:v,
+        itemStyle:{color:mixColor(ratio),borderColor:'#fff',borderWidth:2},
+        label:{color:ratio>0.55?'#fff':'#101418'}});
+    });
+  });
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:8,top:40,bottom:8,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var r=p.data.route;
+      return '<b>'+esc(r.name)+'</b>（'+r.category+'层）'
+        +'<br>单位 '+r.unitCount+' · 专利 '+r.patentCount+' · 论文 '+(r.paperCount||0)
+        +' · 参数 '+(r.params||[]).length+'条'
+        +'<br>产品：'+esc(r.products)
+        +'<br><span style="color:#46525e">颜色按每列最大值归一；数量多≠技术成熟，见阶段注与参数表。</span>';
+    }},TT),
+    xAxis:{type:'category',position:'top',data:cols,axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:14,fontWeight:800,color:'#101418',margin:12}},
+    yAxis:{type:'category',inverse:true,
+      data:routes.map(function(r){return routeShort(r.slug,r.name)}),
+      axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:narrow?11.5:13,margin:10,
+        formatter:function(v,i){return '{'+routes[i].category+'|'+v+'}'},
+        rich:{A:{color:'#065f46',fontWeight:700},B:{color:'#92400e',fontWeight:700},C:{color:'#334155'}}}},
+    visualMap:{show:false,min:0,max:1,inRange:{color:['#eef4f1','#087a5b']}},
+    series:[{type:'heatmap',data:cells,
+      label:{show:true,fontSize:13.5,fontWeight:700,
+        formatter:function(p){return p.data.count}},
+      emphasis:{itemStyle:{shadowBlur:8,shadowColor:'rgba(16,20,24,.35)'}}}]
+  },true);
+}
+function renderParamCat(){
+  var defs=[['温度','#dc2626'],['其他','#64748b'],['能耗·成本','#ea580c'],
+    ['电解质·催化剂','#087a5b'],['纯度·规格','#7c3aed'],['电流·电压','#d97706'],['产率·效率','#1d4ed8']];
+  var counts={};defs.forEach(function(d){counts[d[0]]=0});
+  DATA.routes.forEach(function(r){
+    (r.params||[]).forEach(function(p){
+      var k=paramCat(p.param);
+      var name=k<6?PARAM_CATS[k][0]:'其他';
+      counts[name]=(counts[name]||0)+1;
+    });
+  });
+  var items=defs.map(function(d){return[d[0],counts[d[0]],d[1]]})
+    .sort(function(a,b){return a[1]-b[1]});
+  var ch=initC('paramCatChart');
+  if(!ch){fbBars('paramCatChart',items.slice().reverse());return}
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:52,top:12,bottom:6,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      return '<b>'+esc(p.name)+'</b>：'+p.value+' 条（占150条的 '+(p.value/150*100).toFixed(1)+'%）'
+        +'<br><span style="color:#46525e">一条参数按首要类别计一次；逐条值、标记与来源见路线参数表。</span>';
+    }},TT),
+    xAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5}},
+    yAxis:{type:'category',data:items.map(function(i){return i[0]}),
+      axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:13.5,color:'#101418',margin:10}},
+    series:[{type:'bar',barWidth:22,
+      data:items.map(function(i){
+        return{value:i[1],itemStyle:{color:i[2],borderRadius:[0,5,5,0]}}}),
+      label:{show:true,position:'right',fontSize:13.5,fontWeight:700,color:'#101418',
+        formatter:function(p){return p.value+' 条'}}}]
+  },true);
+}
+
+
+/* --- 9b. 路线参数平行坐标（温度/能耗/成本/阶段，缺失断线） --- */
+var TEMP_MAP=[
+ ['熔融碳酸盐电解',750,'约700–800°C'],
+ ['熔盐氯化物',750,'多数研究750°C（范围约450–850°C）'],
+ ['水溶液',22,'室温约20–25°C'],
+ ['等离子体裂解',null,'非热等离子体气相近室温至数千K，无单一温度'],
+ ['催化转化',550,'实验550°C（420–600°C）'],
+ ['镁热还原',710,'镁熔体680–740°C'],
+ ['甲烷化',1050,'熔锡热解930–1175°C'],
+ ['烃类CVD',750,'约600–900°C'],
+ ['石墨烯剥离',null,'常温-温和加热，无单一温度'],
+ ['Hummers',25,'氧化约0–50°C'],
+ ['炉法炭黑',1550,'反应区1,200–1,900°C'],
+ ['闪蒸焦耳',3000,'瞬时约3,000°C（毫秒-秒级）']];
+function renderParallel(){
+  var rows=DATA.cost.routes.map(function(r){
+    var t=null,tNote='—';
+    TEMP_MAP.forEach(function(m){if(r.routeName.indexOf(m[0])>=0){t=m[1];tNote=m[2]}});
+    var e=r.energyKwhPerTonne,c=r.costRmbPerTonne;
+    return{route:r,temp:t,tempNote:tNote,
+      energy:e.low==null?null:Math.round(Math.sqrt(e.low*e.high)),
+      cost:c.low==null?null:Math.round(Math.sqrt(c.low*c.high)),
+      score:stageScore(r.stage)};
+  });
+  var ch=initC('paramParallel');
+  if(!ch){
+    fbTable('paramParallel',['路线','温度','能耗（度/吨）','成本（元/吨）','阶段'],
+      rows.map(function(d){
+        var r=d.route,e=r.energyKwhPerTonne,c=r.costRmbPerTonne;
+        return[shortName(r.routeName)+'（'+r.layer+'层）',d.tempNote,
+          e.low==null?'—缺失':fmt(e.low)+'–'+fmt(e.high),
+          c.low==null?'—缺失':fmt(c.low)+'–'+fmt(c.high),trunc(r.stage,24)];
+      }));
+    return;
+  }
+  var narrow=isNarrowEl('paramParallel');
+  var series=['A','B','C'].map(function(L){
+    return{name:L+'层',type:'parallel',smooth:true,
+      lineStyle:{width:2.5,opacity:.75,color:LAYER_COLOR[L]},
+      emphasis:{lineStyle:{width:4.5,opacity:1}},
+      data:rows.filter(function(d){return d.route.layer===L}).map(function(d){
+        return{value:[d.temp,d.energy,d.cost,d.score],d:d,
+          name:shortName(d.route.routeName)};
+      })};
+  });
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    legend:{top:0,right:0,textStyle:{fontSize:13,fontFamily:FONT},itemWidth:18,itemHeight:10},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      var d=p.data.d,r=d.route,e=r.energyKwhPerTonne,c=r.costRmbPerTonne;
+      return '<b>'+esc(r.routeName)+'</b>（'+r.layer+'层）'
+        +'<br>温度：'+esc(d.tempNote)
+        +'<br>能耗：'+(e.low==null?'—缺失':fmt(e.low)+'–'+fmt(e.high)+' 度/吨 '+esc(e.marker||''))
+        +'<br>成本：'+(c.low==null?'—缺失':fmt(c.low)+'–'+fmt(c.high)+' 元/吨 '+esc(c.marker||''))
+        +'<br>阶段：'+esc(trunc(r.stage,80))
+        +'<br><span style="color:#46525e">轴上点为区间中点/几何中心；缺失处断线。纯度跨产品不可比，不入轴，见参数表。</span>';
+    }},TT),
+    parallelAxis:[
+      {dim:0,name:'反应温度（°C）',min:0,max:3200,
+       nameTextStyle:{fontSize:13.5,fontWeight:700,color:'#101418',fontFamily:FONT},
+       axisLabel:{fontSize:12,color:'#46525e'}},
+      {dim:1,name:'能耗（度/吨）',type:'log',min:1000,max:400000,
+       nameTextStyle:{fontSize:13.5,fontWeight:700,color:'#101418',fontFamily:FONT},
+       axisLabel:{fontSize:12,color:'#46525e',formatter:function(v){return fmt(v)}}},
+      {dim:2,name:'成本（元/吨）',type:'log',min:1000,max:2000000,
+       nameTextStyle:{fontSize:13.5,fontWeight:700,color:'#101418',fontFamily:FONT},
+       axisLabel:{fontSize:12,color:'#46525e',formatter:function(v){return fmt(v)}}},
+      {dim:3,name:'产业化阶段',min:1,max:5,interval:1,
+       nameTextStyle:{fontSize:13.5,fontWeight:700,color:'#101418',fontFamily:FONT},
+       axisLabel:{fontSize:12,color:'#46525e',
+         formatter:function(v){return{1:'实验室',2:'试验',3:'中试',4:'示范/早期商业',5:'成熟量产'}[v]||''}}}],
+    parallel:{left:narrow?52:76,right:narrow?64:110,top:56,bottom:36,
+      parallelAxisDefault:{axisLine:{lineStyle:{color:'#b9c2cb'}},
+        axisTick:{lineStyle:{color:'#b9c2cb'}},splitLine:{show:false}}},
+    series:series
+  },true);
+}
+
+/* --- 10. 专利 / 论文：按路线 + 按年份 --- */
+function routeCountChart(id,list,countFn,tipFn){
+  var routes=DATA.routes.map(function(r){
+    return{route:r,n:countFn(r)};
+  }).sort(function(a,b){return a.n-b.n});
+  var blank=list.filter(function(x){return !x.routeSlug}).length;
+  var ch=initC(id);
+  if(!ch){
+    fbBars(id,routes.slice().reverse().map(function(d){
+      return[routeShort(d.route.slug,d.route.name),d.n,LAYER_COLOR[d.route.category]]})
+      .concat(blank?[['路线未明',blank,'#94a3b8']]:[]));
+    return;
+  }
+  var names=routes.map(function(d){return routeShort(d.route.slug,d.route.name)})
+    .concat(blank?['路线未明']:[]);
+  var data=routes.map(function(d){
+    return{value:d.n,route:d.route,
+      itemStyle:{color:LAYER_COLOR[d.route.category],borderRadius:[0,5,5,0]}};
+  }).concat(blank?[{value:blank,route:null,
+    itemStyle:{color:'#94a3b8',borderRadius:[0,5,5,0]}}]:[]);
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:42,top:12,bottom:6,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){return tipFn(p)}},TT),
+    xAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5}},
+    yAxis:{type:'category',data:names,axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:12.5,color:'#101418',margin:10,
+        formatter:function(v,i){
+          var d=routes[i];
+          return d?'{'+d.route.category+'|'+v+'}':v;
+        },
+        rich:{A:{color:'#065f46',fontWeight:700},B:{color:'#92400e',fontWeight:700},C:{color:'#334155'}}}},
+    series:[{type:'bar',barWidth:16,data:data,
+      label:{show:true,position:'right',fontSize:13,fontWeight:700,color:'#101418'}}]
+  },true);
+}
+function renderPatRoute(){
+  routeCountChart('patRouteChart',DATA.patents,
+    function(r){return r.patentCount},
+    function(p){
+      if(!p.data.route)return '<b>路线未明</b>：'+p.value+' 件';
+      var r=p.data.route;
+      var core=DATA.patents.filter(function(x){return x.routeSlug===r.slug&&x.category==='core'}).length;
+      return '<b>'+esc(r.name)+'</b>（'+r.category+'层）<br>专利 '+p.value+' 件（核心 '+core+' · 相邻 '+(p.value-core)+'）'
+        +'<br><span style="color:#46525e">本站145件三产品筛选；内部全量161件。</span>';
+    });
+}
+function renderPapRoute(){
+  routeCountChart('papRouteChart',DATA.papers,
+    function(r){return r.paperCount||0},
+    function(p){
+      if(!p.data.route)return '<b>路线未明</b>：'+p.value+' 篇';
+      var r=p.data.route;
+      var pre=DATA.papers.filter(function(x){return x.routeSlug===r.slug&&papType(x)==='preprint'}).length;
+      return '<b>'+esc(r.name)+'</b>（'+r.category+'层）<br>论文 '+p.value+' 篇（预印本 '+pre+' 篇，未经同行评审）'
+        +'<br><span style="color:#46525e">本站226篇三产品筛选；内部全量268篇。</span>';
+    });
+}
+function yearStackChart(id,years,yearOf,list,unit,noteFn){
+  var ch=initC(id);
+  var totals=years.map(function(y){
+    return list.filter(function(x){return yearOf(x)===y}).length;
+  });
+  if(!ch){
+    fbBars(id,years.map(function(y,i){return[y,totals[i],'#475569']})
+      .filter(function(i){return i[1]>0}));
+    return;
+  }
+  var narrow=isNarrowEl(id);
+  var layers=['A','B','C','未明'];
+  var series=layers.map(function(L){
+    return{name:L==='未明'?'路线未明':L+'层',type:'bar',stack:'total',
+      barWidth:narrow?14:22,
+      itemStyle:{color:L==='未明'?'#94a3b8':LAYER_COLOR[L],
+        borderRadius:L==='未明'?[4,4,0,0]:0},
+      data:years.map(function(y){
+        return list.filter(function(x){
+          return yearOf(x)===y&&(routeLayer[x.routeSlug]||'未明')===L;
+        }).length;
+      })};
+  });
+  series.push({name:'合计',type:'scatter',symbolSize:0.1,silent:true,
+    data:years.map(function(y,i){return[i,totals[i]]}),
+    label:{show:true,position:'top',fontSize:12,fontWeight:800,color:'#101418',
+      formatter:function(p){return totals[p.data[0]]>0?totals[p.data[0]]:''}}});
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:10,top:40,bottom:6,containLabel:true},
+    legend:{top:0,right:0,data:['A层','B层','C层','路线未明'],
+      textStyle:{fontSize:13,fontFamily:FONT},itemWidth:15,itemHeight:10},
+    tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},formatter:function(ps){
+      var y=ps[0].name,idx=years.indexOf(y);
+      return '<b>'+esc(y)+'</b>：共 '+totals[idx]+' '+unit+'<br>'
+        +ps.filter(function(p){return p.seriesName!=='合计'&&p.value>0}).map(function(p){
+          return p.marker+esc(p.seriesName)+'：'+p.value}).join('<br>')
+        +(noteFn?'<br><span style="color:#46525e">'+esc(noteFn(y))+'</span>':'');
+    }},TT),
+    xAxis:{type:'category',data:years,axisTick:{show:false},
+      axisLabel:{fontSize:narrow?11:12.5,color:'#101418',interval:0,
+        rotate:narrow?38:0}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12.5}},
+    series:series
+  },true);
+}
+function renderPatYear(){
+  var years=['≤2011'];
+  for(var y=2012;y<=2024;y++)years.push(String(y));
+  yearStackChart('patYearChart',years,
+    function(p){
+      if(!p.published)return '';
+      var y=String(p.published).slice(0,4);
+      return y<='2011'?'≤2011':y;
+    },DATA.patents,'件',
+    function(){return '按公开年份；21件无公开日期不入图。'});
+}
+function renderPapYear(){
+  var years=[];
+  for(var y=2010;y<=2026;y++)years.push(String(y));
+  yearStackChart('papYearChart',years,
+    function(p){return String(p.year).slice(0,4)},DATA.papers,'篇',
+    function(y){
+      var pre=DATA.papers.filter(function(p){
+        return String(p.year).slice(0,4)===y&&papType(p)==='preprint'}).length;
+      return '其中预印本 '+pre+' 篇（未经同行评审）；收录口径影响近年数量。';
+    });
+}
+
+/* --- 11. 全球玩家筛选联动小图 --- */
+var lastUnitList=null;
+function miniBar(id,items,horizontal){
+  var ch=initC(id);
+  if(!ch){fbBars(id,items);return}
+  var narrow=isNarrowEl(id);
+  ch.setOption({
+    textStyle:{fontFamily:FONT},animationDuration:350,
+    grid:{left:4,right:horizontal?36:8,top:14,bottom:4,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      return '<b>'+esc(p.name)+'</b>：'+p.value+' 个单位';
+    }},TT),
+    xAxis:horizontal
+      ?{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+        axisLabel:{color:'#46525e',fontSize:11.5}}
+      :{type:'category',data:items.map(function(i){return i[0]}),axisTick:{show:false},
+        axisLabel:{fontSize:narrow?11:12,color:'#101418',interval:0,
+          formatter:function(v){return v.length>3?v.slice(0,2)+'\n'+v.slice(2):v}}},
+    yAxis:horizontal
+      ?{type:'category',inverse:true,data:items.map(function(i){return i[0]}),
+        axisTick:{show:false},axisLine:{show:false},
+        axisLabel:{fontSize:12.5,color:'#101418',margin:8}}
+      :{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+        axisLabel:{color:'#46525e',fontSize:11.5}},
+    series:[{type:'bar',barWidth:horizontal?15:22,
+      data:items.map(function(i){
+        return{value:i[1],name:i[0],
+          itemStyle:{color:i[2],borderRadius:horizontal?[0,4,4,0]:[4,4,0,0]}};}),
+      label:{show:true,position:horizontal?'right':'top',fontSize:12.5,
+        fontWeight:700,color:'#101418',
+        formatter:function(p){return p.value>0?p.value:''}}}]
+  },true);
+}
+function drawFilterCharts(list){
+  var layerItems=['A','B','C'].map(function(L){
+    return[L+'层',list.filter(function(u){return u.layer===L}).length,LAYER_COLOR[L]];
+  });
+  var prodItems=[['碳纳米管','碳纳米管'],['石墨烯','石墨烯'],['纳米炭黑','炭黑']].map(function(d){
+    return[d[0],list.filter(function(u){return prodMatch(u,d[1])}).length,PROD_COLOR[d[0]]];
+  });
+  var ccount={};list.forEach(function(u){ccount[u.country]=(ccount[u.country]||0)+1});
+  var countryItems=Object.keys(ccount).map(function(k){return[k,ccount[k],'#475569']})
+    .sort(function(a,b){return b[1]-a[1]}).slice(0,7);
+  if(!countryItems.length)countryItems=[['无匹配',0,'#94a3b8']];
+  var stageItems=STAGE_ORDER.map(function(s){
+    return[s,list.filter(function(u){return stageBucket(u.stage)===s}).length,STAGE_COLOR[s]];
+  });
+  miniBar('fLayerChart',layerItems,true);
+  miniBar('fProductChart',prodItems,true);
+  miniBar('fCountryChart',countryItems,true);
+  miniBar('fStageChart',stageItems,false);
+  var note=document.getElementById('filterChartNote');
+  if(note)note.textContent='当前筛选共 '+list.length+' 个单位，下图随筛选实时变化；产品可重复计（一家多产品）。';
+}
+function updateFilterCharts(list){
+  lastUnitList=list;
+  drawFilterCharts(list);
+}
+
+/* --- 12. 方法：覆盖进度 + 证据等级 --- */
+function renderCoverage(){
+  var axes=DATA.coverage.slice().reverse();
+  var ch=initC('coverageChart');
+  if(!ch){
+    fbTable('coverageChart',['覆盖轴','已筛','收录','排除','状态'],
+      DATA.coverage.map(function(a){
+        return[a.axis,a.screened?String(a.screened):'未计数',String(a.included),
+          String(a.excluded),a.status]}));
+    return;
+  }
+  var narrow=isNarrowEl('coverageChart');
+  function pct(a,v){
+    var total=a.included+a.excluded;
+    return total?Math.round(v/total*1000)/10:0;
+  }
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:6,right:narrow?64:96,top:36,bottom:28,containLabel:true},
+    legend:{top:0,right:0,textStyle:{fontSize:13,fontFamily:FONT},itemWidth:15,itemHeight:10},
+    tooltip:Object.assign({trigger:'axis',axisPointer:{type:'shadow'},formatter:function(ps){
+      var a=axes[ps[0].dataIndex];
+      return '<b>'+esc(a.axis)+'</b><br>已筛 '+(a.screened?fmt(a.screened):'未计数')
+        +' · 收录 '+fmt(a.included)+' · 排除 '+fmt(a.excluded)
+        +'<br>状态：'+esc(a.status)+' · 最近扫掠 '+esc(a.lastSwept)
+        +'<br><span style="color:#46525e">'+esc(trunc(a.note,170))+'</span>';
+    }},TT),
+    xAxis:{type:'value',min:0,max:100,
+      axisLabel:{color:'#46525e',fontSize:12.5,formatter:function(v){return v+'%'}},
+      splitLine:{lineStyle:{color:'#edf1ee'}}},
+    yAxis:{type:'category',data:axes.map(function(a){return a.axis}),
+      axisTick:{show:false},axisLine:{show:false},
+      axisLabel:{fontSize:narrow?11.5:13,color:'#101418',margin:10,
+        formatter:function(v){return trunc(v,narrow?13:24)}}},
+    series:[
+      {name:'收录',type:'bar',stack:'total',barWidth:19,
+       itemStyle:{color:'#087a5b',borderRadius:[5,0,0,5]},
+       label:{show:true,color:'#fff',fontSize:12,fontWeight:700,
+         formatter:function(p){
+           var a=axes[p.dataIndex];
+           return pct(a,a.included)>=9?'收录 '+fmt(a.included):'';
+         }},
+       data:axes.map(function(a){return pct(a,a.included)})},
+      {name:'排除',type:'bar',stack:'total',barWidth:19,
+       itemStyle:{color:'#94a3b8',borderRadius:[0,5,5,0]},
+       label:{show:true,color:'#fff',fontSize:12,fontWeight:700,
+         formatter:function(p){
+           var a=axes[p.dataIndex];
+           return pct(a,a.excluded)>=9?'排除 '+fmt(a.excluded):'';
+         }},
+       data:axes.map(function(a){return pct(a,a.excluded)})},
+      {name:'已筛',type:'scatter',symbolSize:0.1,silent:true,
+       data:axes.map(function(a,i){return[100,i]}),
+       label:{show:true,position:'right',distance:8,fontSize:12.5,color:'#2b3641',
+         formatter:function(p){
+           var a=axes[p.data[1]];
+           return a.screened?'已筛 '+fmt(a.screened):'已筛未计数';
+         }}}]
+  },true);
+}
+function renderGrade(){
+  var items=['A','B','C','D','E'].map(function(g){
+    return[g,DATA.units.filter(function(u){return u.evidenceGrade===g}).length,GRADE_COLOR[g]];
+  });
+  var ch=initC('gradeChart');
+  if(!ch){fbBars('gradeChart',items);return}
+  var meaning={A:'一手/正式来源',B:'可靠二手或多源一致',C:'单源/自述为主',D:'弱来源、待核',E:'名录长尾、存续未核实'};
+  ch.setOption({
+    textStyle:{fontFamily:FONT},
+    grid:{left:4,right:8,top:26,bottom:4,containLabel:true},
+    tooltip:Object.assign({trigger:'item',formatter:function(p){
+      return '<b>证据等级 '+esc(p.name)+'</b>（'+esc(meaning[p.name])+'）：'+p.value
+        +' 个单位（占377个的 '+(p.value/377*100).toFixed(1)+'%）';
+    }},TT),
+    xAxis:{type:'category',data:items.map(function(i){return i[0]}),axisTick:{show:false},
+      axisLabel:{fontSize:15,fontWeight:800,color:'#101418'}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'#edf1ee'}},
+      axisLabel:{color:'#46525e',fontSize:12}},
+    series:[{type:'bar',barWidth:34,
+      data:items.map(function(i){
+        return{value:i[1],name:i[0],
+          itemStyle:{color:i[2],borderRadius:[5,5,0,0]}};}),
+      label:{show:true,position:'top',fontSize:14,fontWeight:800,color:'#101418'}}]
+  },true);
+}
+
+regChart(renderEvalMatrix);
+regChart(renderScatter);
+regChart(renderCountry);
+regChart(renderLayerDonut);
+regChart(renderStageStack);
+regChart(renderRivalStage);
+regChart(renderRivalRoute);
+regChart(renderTimeline);
+regChart(renderRouteHeat);
+regChart(renderParamCat);
+regChart(renderParallel);
+regChart(renderPatRoute);
+regChart(renderPatYear);
+regChart(renderPapRoute);
+regChart(renderPapYear);
+regChart(renderCoverage);
+regChart(renderGrade);
+RENDERERS.push(function(){drawFilterCharts(lastUnitList||DATA.units)});
+window.__chartsReady=true;
+renderUnits();
+
 
 /* ===== 中西文间距（pangu）+ 阅读进度 + 顶部页签高亮 ===== */
 (function(){
@@ -1079,7 +2122,7 @@ document.getElementById('changes').innerHTML=DATA.changes.slice(0,6).map(functio
     rt=setTimeout(function(){
       charts.forEach(function(c){try{c.resize()}catch(e){}});
       var narrow=window.innerWidth<640;
-      if(narrow!==lastNarrow){lastNarrow=narrow;renderChart()}
+      if(narrow!==lastNarrow){lastNarrow=narrow;renderChart();if(typeof renderAllNewCharts==='function')renderAllNewCharts()}
     },160);
   });
 })();

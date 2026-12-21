@@ -449,6 +449,24 @@ footer .foot-nav button:hover{border-color:var(--accent);color:var(--accent-2)}
 .opp-card{border-top:5px solid var(--accent)}
 .internal-strip{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;background:var(--soft-3);
   border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;margin:var(--s4) 0;font-size:var(--fs-14)}
+/* ===== 统一标准模型：置信度色标 / 区间条 / 模型卡 ===== */
+.chip.conf{border:1px solid transparent}
+.chip.conf-高{background:#065f46;color:#fff}
+.chip.conf-中高{background:var(--accent-tint);color:var(--accent-2);border-color:var(--accent-line)}
+.chip.conf-中{background:#fef3c7;color:#92400e;border-color:#f0d48a}
+.chip.conf-中低{background:var(--amber-tint);color:var(--amber-2);border-color:#ecc9a3}
+.chip.conf-低{background:var(--red-tint);color:var(--red-2);border-color:#f0b8b2}
+.rangebar{position:relative;height:8px;background:#e6ecf1;border-radius:999px;margin:6px 0 2px;min-width:110px}
+.rangebar i{position:absolute;top:0;height:100%;border-radius:999px;opacity:.85}
+.anchor-line{display:block;font-size:var(--fs-12);color:var(--mut);line-height:1.55;margin-top:3px}
+.model-card{border:1.5px solid var(--accent-line);background:#fbfdfc;border-radius:var(--radius);
+  padding:var(--s4) var(--s5);margin:var(--s3) 0}
+.model-card h4{margin:0 0 4px;font-size:17px}
+.model-card .bd-legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:var(--fs-13);color:var(--ink-2);margin:4px 0 10px}
+.model-card .bd-legend .sw{display:inline-block;width:13px;height:13px;border-radius:3.5px;vertical-align:-2px;margin-right:5px}
+table.model-table td .num-main{font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.model-card{padding:var(--s3) var(--s4)}.rangebar{min-width:0}}
+
 </style>
 </head>
 <body>
@@ -487,6 +505,10 @@ var D={"units":[{"slug":"jiangsu-cnano","name":"江苏天奈科技股份有限�
 
 <script>
 "use strict";
+/* ===== 统一标准模型 v1（2026-12-21）：17条路线同一口径，△模型值与实测/文献锚点分开 ===== */
+var MODEL_META={"title":"17条纳米碳粉体路线统一标准模型 v1","date":"2026-12-21","functionalUnit":"1吨产品(规格档明示,不同规格不硬排名)","boundary":"原料进厂→产品出厂,含捕集压缩/反应电热/耗材补给/分离洗涤干燥后处理","costBasis":"综合生产成本不含建设投资折旧;电价0.56元/kWh基准(敏感性0.32/0.78),热价0.25元/kWh热当量","carbonBasis":"市电0.55、绿电0.02、化石热0.20 kgCO2e/kWh(假设量级,每周汇率/因子更新时同步)","method":"化学计量+法拉第定律+热力学下限+效率系数+实测锚点校准;区间表达不假精度;置信度高/中/低","answer":"能算:缺实测处用守恒模型给区间,读者可知范围与水平;模型值标△与实测●/文献◐分开,不可当实测引用"};
+var MODEL_ORDER=["molten-carbonate", "molten-salt-chloride", "aqueous-electrochem", "photoelectrochemical", "plasma-co2", "catalytic-conversion", "magnesiothermic", "cvd-co2", "mechano-chemical", "co2-methanation-pyrolysis", "cvd-hydrocarbon", "arc-laser", "pyrolysis-waste", "graphene-exfoliation", "graphene-hummers", "flash-joule", "carbon-black-furnace"];
+var MODEL={"molten-carbonate":{"slug":"molten-carbonate","name":"熔融碳酸盐电解（ELVD）","layer":"A","product":"碳纳米管（多壁，工业级）","env":"废气近零(O2副产);主要风险含盐废液与锂盐流失、催化剂金属残留;绿电+废液回用时环保最优档","quality":"多壁管为主,纯度90–98%可达(文献档),管径10–100nm;石墨烯/炭黑规格证据弱","scale":"中高:熔盐腐蚀/电极寿命/碳盐分离放大未验证","conf":"中","basis":"文献+模型;锚点UP Catalyst自述15–25MWh/t、成本模型19,700–50,000元/t","assumptions":"槽压1.2–2.2V、电流效率60–90%、含捕集压缩与洗涤干燥;电解质补耗与电极更换按模型档","rejected":"Licht $660/t与7.2MWh/t低于热力学下限且含氧抵扣,弃用;8,040kWh/t低端低于下限,全边界不可达","theoryMinKwhPerT":9121,"theoryNote":"CO2→C+O2 ΔG=394kJ/molC；法拉第下限8,926kWh/t·每伏槽压","elecKwhPerT":[11000,26000],"heatKwhPerT":[500,2000],"totalEnergyKwhPerT":[11500,28000],"feedKgPerKg":3.66,"feedNote":"CO2化学计量3.66kg/kgC，未转化循环量另计","costYuanPerT":[14985,42260],"costSensitivity":{"电价0.32元/kWh成本区间":[12345,36020],"电价0.78元/kWh成本区间":[17405,47980]},"costBreakdownYuanPerT":{"电费":[6160,14560],"热费":[125,500],"原料":[700,2200],"耗材":[3000,10000],"人工维护":[5000,15000]},"massFlowKgPerT":{"投入CO2":3660,"碳酸盐补耗":"50–500(模型,公开缺失)","催化剂":"10–100(模型)","洗涤水":"2000–10000(回收后净耗更低)","产出产品":1000,"副产O2":2660,"废液":"含盐洗涤液,回收则近零排放"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[6150,14700],"绿电":[320,920]},"carbonFootprintNetKgPerT":{"市电":[2490,11040],"绿电":[-3340,-2740],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"连续电解,单槽kg/h量级(中试),沉积速率受电流密度限制(0.1–1A/cm²)","marker":"△模型(锚点校准)","prodCat":"碳纳米管","short":"熔融碳酸盐电解（ELVD）"},"molten-salt-chloride":{"slug":"molten-salt-chloride","name":"氯化物熔盐电解","layer":"A","product":"碳纳米管/石墨烯（实验室档）","env":"氯腐蚀与含氯废盐为主要问题;无碳排放段","quality":"实验室CNT/石墨烯报道,规格一致性未验证","scale":"高:氯腐蚀/槽压/盐回收","conf":"低","basis":"文献能耗14,100–49,100kWh/t◐+模型成本","assumptions":"槽压2–3.5V、效率40–75%","rejected":"无吨级TEA宣传可采","theoryMinKwhPerT":9121,"theoryNote":"同CO2→C+O2;CaO捕集+氯化物熔盐,实际槽压更高","elecKwhPerT":[16000,45000],"heatKwhPerT":[1000,3000],"totalEnergyKwhPerT":[17000,48000],"feedKgPerKg":3.66,"feedNote":"CO2化学计量","costYuanPerT":[22910,73150],"costSensitivity":{"电价0.32元/kWh成本区间":[19070,62350],"电价0.78元/kWh成本区间":[26430,83050]},"costBreakdownYuanPerT":{"电费":[8960,25200],"热费":[250,750],"原料":[700,2200],"耗材":[5000,20000],"人工维护":[8000,25000]},"massFlowKgPerT":{"投入CO2":3660,"CaO/CaCl2补耗":"200–1000(模型)","产出产品":1000,"副产O2":2660,"废物":"含氯盐渣/腐蚀产物"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[9000,25350],"绿电":[520,1500]},"carbonFootprintNetKgPerT":{"市电":[5340,21690],"绿电":[-3140,-2160],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"批次克级,连续运行未验证","marker":"△模型(锚点校准)","prodCat":"多产品/未定型","short":"氯化物熔盐电解"},"aqueous-electrochem":{"slug":"aqueous-electrochem","name":"水溶液电化学还原","layer":"A","product":"石墨烯类碳（宣称档）","env":"常温温和,但电解液废液与低选择性副产物多","quality":"纳米石墨烯宣称,层数/纯度规格缺失","scale":"很高:电流密度与选择性双瓶颈","conf":"低","basis":"模型;文献能耗锚点22,300–71,500kWh/t△","assumptions":"法拉第效率10–40%、槽压2.5–4V","rejected":"论文5,220kWh/t低于热力学下限9,121,弃用","theoryMinKwhPerT":9121,"theoryNote":"同CO2→C+O2;常温水溶液副反应(HER)拉低法拉第效率","elecKwhPerT":[25000,80000],"heatKwhPerT":[0,500],"totalEnergyKwhPerT":[25000,80500],"feedKgPerKg":3.66,"feedNote":"CO2化学计量,实际单程转化低","costYuanPerT":[25700,84125],"costSensitivity":{"电价0.32元/kWh成本区间":[19700,64925],"电价0.78元/kWh成本区间":[31200,101725]},"costBreakdownYuanPerT":{"电费":[14000,44800],"热费":[0,125],"原料":[700,2200],"耗材":[3000,12000],"人工维护":[8000,25000]},"massFlowKgPerT":{"投入CO2":3660,"电解液补耗":"500–3000(模型)","产出产品":1000,"副产":"H2/CO/甲酸等副产物混合","废液":"含盐/有机电解液"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[13750,44100],"绿电":[500,1700]},"carbonFootprintNetKgPerT":{"市电":[10090,40440],"绿电":[-3160,-1960],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"毫安级电流密度,速率极低,kg/h需巨型电极面积","marker":"△模型(锚点校准)","prodCat":"石墨烯","short":"水溶液电化学"},"photoelectrochemical":{"slug":"photoelectrochemical","name":"光电化学还原","layer":"A","product":"纳米炭黑（宣称档）","env":"运行排放低,但光电极材料与占地为隐性负担","quality":"炭黑身份/粒径未核实","scale":"很高:效率/稳定性/面积","conf":"低","basis":"纯模型;无论文收录,仅专利+未具名初创宣称","assumptions":"外购电为辅助,光能不计价但设备/占地计入人工维护档","rejected":"250欧元/t炭黑低于电费与设备下限,弃用","theoryMinKwhPerT":9121,"theoryNote":"光能须补足ΔG;太阳能转换效率决定面积与时间","elecKwhPerT":[2000,10000],"heatKwhPerT":[0,500],"totalEnergyKwhPerT":[2000,10500],"feedKgPerKg":3.66,"feedNote":"CO2化学计量","costYuanPerT":[16820,67925],"costSensitivity":{"电价0.32元/kWh成本区间":[16340,65525],"电价0.78元/kWh成本区间":[17260,70125]},"costBreakdownYuanPerT":{"电费":[1120,5600],"热费":[0,125],"原料":[700,2200],"耗材":[5000,20000],"人工维护":[10000,40000]},"massFlowKgPerT":{"投入CO2":3660,"光电极耗材":"模型档,寿命未明","产出产品":1000,"副产O2":2660},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[1100,5600],"绿电":[40,300]},"carbonFootprintNetKgPerT":{"市电":[-2560,1940],"绿电":[-3620,-3360],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"受光照与量子效率限制,速率最低档","marker":"△模型(锚点校准)","prodCat":"纳米炭黑","short":"光电化学还原"},"plasma-co2":{"slug":"plasma-co2","name":"等离子体裂解CO2","layer":"A","product":"石墨烯/CNT（实验室档）","env":"无溶剂废液;分离能耗与电极损耗为主","quality":"石墨烯装饰CNT实验室报道,一致性弱","scale":"高:固碳选择性与气固分离","conf":"低","basis":"模型;锚点29,000–131,000kWh/t△","assumptions":"能量效率8–30%","rejected":"制CO中试数据不可冒充固碳产能","theoryMinKwhPerT":9121,"theoryNote":"CO2→C+O2;等离子体实际多停在CO,固碳需二次反应","elecKwhPerT":[30000,120000],"heatKwhPerT":[0,1000],"totalEnergyKwhPerT":[30000,121000],"feedKgPerKg":3.66,"feedNote":"CO2化学计量,单程转化率低循环量大","costYuanPerT":[32500,119650],"costSensitivity":{"电价0.32元/kWh成本区间":[25300,90850],"电价0.78元/kWh成本区间":[39100,146050]},"costBreakdownYuanPerT":{"电费":[16800,67200],"热费":[0,250],"原料":[700,2200],"耗材":[5000,20000],"人工维护":[10000,30000]},"massFlowKgPerT":{"投入CO2":3660,"产出产品":1000,"副产":"CO/O2混合气需分离","废气":"未转化CO2循环"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[16500,66200],"绿电":[600,2600]},"carbonFootprintNetKgPerT":{"市电":[12840,62540],"绿电":[-3060,-1060],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"气相连续,停留秒级,但固碳收率低","marker":"△模型(锚点校准)","prodCat":"多产品/未定型","short":"等离子体裂解CO2"},"catalytic-conversion":{"slug":"catalytic-conversion","name":"热催化转化（Bosch/干重整）","layer":"A","product":"碳纳米管（实验室档）","env":"副产水干净;氢源决定足迹,干重整半数碳来自甲烷须扣减固碳","quality":"实验室CNT,管径分布宽","scale":"中高:催化剂积碳失活与氢成本","conf":"中低","basis":"化学计量+模型;锚点9,300–11,100kWh/t为还原剂内含能下限","assumptions":"氢为绿氢电解口径;灰氢则成本降但足迹大增","rejected":"干重整固碳量不扣甲烷碳虚增约一倍","theoryMinKwhPerT":16650,"theoryNote":"Bosch:CO2+2H2→C+2H2O,净耗H2 333kg/t,绿氢电解约50kWh/kgH2折电当量","elecKwhPerT":[12000,22000],"heatKwhPerT":[2000,5000],"totalEnergyKwhPerT":[14000,27000],"feedKgPerKg":4.0,"feedNote":"CO2 3.66+H2 0.33 kg/kgC","costYuanPerT":[18220,48570],"costSensitivity":{"电价0.32元/kWh成本区间":[15340,43290],"电价0.78元/kWh成本区间":[20860,53410]},"costBreakdownYuanPerT":{"电费":[6720,12320],"热费":[500,1250],"原料":[3000,9000],"耗材":[2000,8000],"人工维护":[6000,18000]},"massFlowKgPerT":{"投入CO2":3660,"投入H2":333,"产出产品":1000,"副产水":3000,"废物":"失活催化剂"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[7000,13100],"绿电":[640,1440]},"carbonFootprintNetKgPerT":{"市电":[3340,9440],"绿电":[-3020,-2220],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"流化床连续,500分钟级实验验证","marker":"△模型(锚点校准)","prodCat":"碳纳米管","short":"热催化转化"},"magnesiothermic":{"slug":"magnesiothermic","name":"镁热还原","layer":"A","product":"石墨烯（少层/多孔）","env":"酸洗废液量大;镁再生段排放决定全程","quality":"少层/多孔石墨烯,缺陷多","scale":"高:镁闭环再生未打通","conf":"低","basis":"化学计量+模型;镁原料子项锚点64,800–267,000元/t(镁消耗口径)","assumptions":"镁闭环再生口径;镁一次性消耗则成本进锚点区间","rejected":"只报反应段放热不报镁再生,弃用","theoryMinKwhPerT":30000,"theoryNote":"2Mg+CO2→C+2MgO放热,但镁再生(电解MgCl2)约10kWh/kgMg×4,050kg","elecKwhPerT":[30000,70000],"heatKwhPerT":[500,2000],"totalEnergyKwhPerT":[30500,72000],"feedKgPerKg":7.7,"feedNote":"CO2 3.66+Mg 4.05 kg/kgC(镁循环,补耗另计)","costYuanPerT":[37925,109700],"costSensitivity":{"电价0.32元/kWh成本区间":[30725,92900],"电价0.78元/kWh成本区间":[44525,125100]},"costBreakdownYuanPerT":{"电费":[16800,39200],"热费":[125,500],"原料":[8000,30000],"耗材":[5000,15000],"人工维护":[8000,25000]},"massFlowKgPerT":{"投入CO2":3660,"镁循环量":4050,"产出产品":1000,"副产MgO":6700,"废物":"酸洗废液(除MgO)"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[16600,38900],"绿电":[700,1800]},"carbonFootprintNetKgPerT":{"市电":[12940,35240],"绿电":[-2960,-1860],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"批次燃烧/台架,分钟级反应但后处理长","marker":"△模型(锚点校准)","prodCat":"石墨烯","short":"镁热还原"},"cvd-co2":{"slug":"cvd-co2","name":"CO2直接CVD","layer":"A","product":"碳纳米管（实验室档）","env":"高温废气;粉体收率低","quality":"基底膜研究为主,粉体规格弱","scale":"高:转化率与粉体收集","conf":"低","basis":"纯模型;代表公司已倒闭","assumptions":"转化率5–20%","rejected":"薄膜数据不可换算粉体吨成本","theoryMinKwhPerT":9121,"theoryNote":"CO2碳源还原同下限,另加高温加热与低转化率惩罚","elecKwhPerT":[5000,20000],"heatKwhPerT":[15000,40000],"totalEnergyKwhPerT":[20000,60000],"feedKgPerKg":3.66,"feedNote":"CO2化学计量,实际过量通入","costYuanPerT":[22250,68400],"costSensitivity":{"电价0.32元/kWh成本区间":[21050,63600],"电价0.78元/kWh成本区间":[23350,72800]},"costBreakdownYuanPerT":{"电费":[2800,11200],"热费":[3750,10000],"原料":[700,2200],"耗材":[5000,15000],"人工维护":[10000,30000]},"massFlowKgPerT":{"投入CO2":3660,"还原气/载气":"模型档","产出产品":1000,"废气":"未转化CO2/CO"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[5750,19000],"绿电":[3100,8400]},"carbonFootprintNetKgPerT":{"市电":[2090,15340],"绿电":[-560,4740],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"批次小时级,克级","marker":"△模型(锚点校准)","prodCat":"碳纳米管","short":"CO2直接CVD"},"mechano-chemical":{"slug":"mechano-chemical","name":"机械化学剥离","layer":"B","product":"石墨烯（石墨纳米片）","env":"无化学废液;粉尘与能耗为主","quality":"纳米片厚、层数多,边功能化","scale":"中:设备成熟但产品档次低","conf":"低","basis":"模型;2篇论文+3件专利","assumptions":"石墨原料价5,000–15,000元/t","rejected":"产量计入CO2固碳不成立","theoryMinKwhPerT":100,"theoryNote":"剥离非化学转化,理论功耗低;实际球磨效率<1%","elecKwhPerT":[1000,5000],"heatKwhPerT":[0,300],"totalEnergyKwhPerT":[1000,5300],"feedKgPerKg":1.5,"feedNote":"石墨1.1–2.0kg/kg产品,CO2仅辅助介质","costYuanPerT":[11560,49875],"costSensitivity":{"电价0.32元/kWh成本区间":[11320,48675],"电价0.78元/kWh成本区间":[11780,50975]},"costBreakdownYuanPerT":{"电费":[560,2800],"热费":[0,75],"原料":[6000,30000],"耗材":[1000,5000],"人工维护":[4000,12000]},"massFlowKgPerT":{"投入石墨":1500,"产出产品":1000,"废物":"磨球磨损/粉尘","固碳":"0(碳来自石墨,不计固碳)"},"directCo2KgPerT":0,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[550,2810],"绿电":[20,160]},"carbonFootprintNetKgPerT":{"市电":[550,2810],"绿电":[20,160],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"球磨批次小时级","marker":"△模型(锚点校准)","prodCat":"石墨烯","short":"机械化学剥离"},"co2-methanation-pyrolysis":{"slug":"co2-methanation-pyrolysis","name":"CO2甲烷化—热解","layer":"B","product":"纳米炭黑/固体碳","env":"无废液;氢源与甲烷泄漏决定足迹","quality":"炭黑类固体碳,粒径/DBP规格缺失","scale":"中:两段工艺均有工业原型,集成未验证","conf":"中低","basis":"化学计量+模型;锚点成本12,000–38,000元/t可变成本","assumptions":"绿氢口径;副产氢内循环","rejected":"靠卖炭黑对标炉法价不成立,须氢/碳税价值","theoryMinKwhPerT":16650,"theoryNote":"净反应同Bosch:净耗H2 333kg/t;甲烷化+热解两段损失叠加","elecKwhPerT":[18000,35000],"heatKwhPerT":[2000,6000],"totalEnergyKwhPerT":[20000,41000],"feedKgPerKg":4.0,"feedNote":"CO2 3.66+净耗H2 0.33 kg/kgC","costYuanPerT":[19580,48100],"costSensitivity":{"电价0.32元/kWh成本区间":[15260,39700],"电价0.78元/kWh成本区间":[23540,55800]},"costBreakdownYuanPerT":{"电费":[10080,19600],"热费":[500,1500],"原料":[3000,9000],"耗材":[2000,6000],"人工维护":[4000,12000]},"massFlowKgPerT":{"投入CO2":3660,"净耗H2":333,"产出产品":1000,"副产水":3000,"循环H2":"热解产氢回甲烷化"},"directCo2KgPerT":0,"co2FixedKgPerT":3660,"carbonFootprintGrossKgPerT":{"市电":[10300,20450],"绿电":[760,1900]},"carbonFootprintNetKgPerT":{"市电":[6640,16790],"绿电":[-2900,-1760],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"连续设计,0.5kg/天试验→工业转移设计","marker":"△模型(锚点校准)","prodCat":"纳米炭黑","short":"CO2甲烷化—热解"},"cvd-hydrocarbon":{"slug":"cvd-hydrocarbon","name":"烃类CVD","layer":"C","product":"碳纳米管（多壁工业级;单壁更高档）","env":"烃类废气与催化剂金属废物;化石碳源","quality":"多壁纯度95–99%+;单壁TUBALL级为最高档,成本数倍","scale":"低(已量产):单壁爬坡中","conf":"高","basis":"实测产业锚点:LG 2,900t/年;能耗20,000–133,333、成本100,100–286,000元/t","assumptions":"多壁工业级口径;单壁成本取区间上端以上","rejected":"浆料吨数当粉体吨数须折算","theoryMinKwhPerT":3000,"theoryNote":"烃裂解吸热+加热;碳源自带化学能,外购能下限低","elecKwhPerT":[5000,25000],"heatKwhPerT":[10000,35000],"totalEnergyKwhPerT":[15000,60000],"feedKgPerKg":3.0,"feedNote":"烃类气体2–5kg/kgCNT(收率20–50%)","costYuanPerT":[37050,133375],"costSensitivity":{"电价0.32元/kWh成本区间":[35850,127375],"电价0.78元/kWh成本区间":[38150,138875]},"costBreakdownYuanPerT":{"电费":[2800,14000],"热费":[1250,4375],"原料":[8000,25000],"耗材":[10000,40000],"人工维护":[15000,50000]},"massFlowKgPerT":{"投入烃类":3000,"催化剂":"50–300","产出产品":1000,"废气":"H2/未反应烃/COx","废物":"含金属残渣"},"directCo2KgPerT":1500,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[5650,20150],"绿电":[3000,6900]},"carbonFootprintNetKgPerT":{"市电":[5650,20150],"绿电":[3000,6900],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"流化床连续,单厂千吨/年,停留分钟级","marker":"△模型(锚点校准)","prodCat":"碳纳米管","short":"烃类CVD"},"arc-laser":{"slug":"arc-laser","name":"电弧放电/激光烧蚀","layer":"C","product":"碳纳米管（单壁/双壁小众档）","env":"纯化酸废液;能耗极高","quality":"单壁结晶度高,纯化后纯度可达98%+","scale":"很高:本质难放大","conf":"中","basis":"文献量级+模型","assumptions":"含纯化后处理","rejected":"克级售价不可外推吨成本","theoryMinKwhPerT":15000,"theoryNote":"石墨升华约60MJ/kg量级,电弧效率低","elecKwhPerT":[50000,300000],"heatKwhPerT":[0,1000],"totalEnergyKwhPerT":[50000,301000],"feedKgPerKg":2.0,"feedNote":"石墨靶1.5–3kg/kg,收率低","costYuanPerT":[88000,388250],"costSensitivity":{"电价0.32元/kWh成本区间":[76000,316250],"电价0.78元/kWh成本区间":[99000,454250]},"costBreakdownYuanPerT":{"电费":[28000,168000],"热费":[0,250],"原料":[10000,40000],"耗材":[20000,80000],"人工维护":[30000,100000]},"massFlowKgPerT":{"投入石墨":2000,"产出产品":1000,"副产":"炭黑/无定形碳混合物需纯化","废物":"纯化酸废液"},"directCo2KgPerT":0,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[27500,165200],"绿电":[1000,6200]},"carbonFootprintNetKgPerT":{"市电":[27500,165200],"绿电":[1000,6200],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"克级批次,速率最低档","marker":"△模型(锚点校准)","prodCat":"碳纳米管","short":"电弧/激光"},"pyrolysis-waste":{"slug":"pyrolysis-waste","name":"废料热解","layer":"C","product":"纳米炭黑（回收炭黑rCB）","env":"废气净化与rCB灰分/多环芳烃为关键;废物利用加分","quality":"rCB灰分高、结构低,替代填充级;导电级难","scale":"低(rCB已商业);废料制CNT仍实验室","conf":"中高","basis":"商业厂量级+模型","assumptions":"原料含处置费抵扣可能为负成本","rejected":"rCB与原生炭黑等质对比不成立","theoryMinKwhPerT":500,"theoryNote":"热解自供热,外购能下限低;原料化学能内含","elecKwhPerT":[300,1500],"heatKwhPerT":[1000,4000],"totalEnergyKwhPerT":[1300,5500],"feedKgPerKg":3.0,"feedNote":"废轮胎2.5–3.5kg/kg rCB","costYuanPerT":[1218,9040],"costSensitivity":{"电价0.32元/kWh成本区间":[1146,8680],"电价0.78元/kWh成本区间":[1284,9370]},"costBreakdownYuanPerT":{"电费":[168,840],"热费":[50,200],"原料":[-1000,2000],"耗材":[500,2000],"人工维护":[1500,4000]},"massFlowKgPerT":{"投入废轮胎":3000,"产出rCB":1000,"副产":"热解油/气/钢丝","废气":"需净化的热解气"},"directCo2KgPerT":800,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[1005,1785],"绿电":[846,990]},"carbonFootprintNetKgPerT":{"市电":[1005,1785],"绿电":[846,990],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"连续回转窑,单厂万吨级","marker":"△模型(锚点校准)","prodCat":"纳米炭黑","short":"废料热解（rCB）"},"graphene-exfoliation":{"slug":"graphene-exfoliation","name":"石墨剥离","layer":"C","product":"石墨烯粉体（少层/GNP）","env":"溶剂与废水;干燥能耗大","quality":"层数分布宽,片径微米级,导电应用档","scale":"中低:名义产能大,合格产量核实缺","conf":"中","basis":"锚点能耗61,000–130,556、成本35,750–314,600元/t","assumptions":"液相剥离口径含干燥","rejected":"名义产能当实际产量","theoryMinKwhPerT":100,"theoryNote":"剥离理论功耗低;干燥与溶剂回收主导实际能耗","elecKwhPerT":[20000,80000],"heatKwhPerT":[10000,30000],"totalEnergyKwhPerT":[30000,110000],"feedKgPerKg":1.8,"feedNote":"石墨1.2–2.5kg/kg","costYuanPerT":[34700,142300],"costSensitivity":{"电价0.32元/kWh成本区间":[29900,123100],"电价0.78元/kWh成本区间":[39100,159900]},"costBreakdownYuanPerT":{"电费":[11200,44800],"热费":[2500,7500],"原料":[8000,35000],"耗材":[5000,25000],"人工维护":[8000,30000]},"massFlowKgPerT":{"投入石墨":1800,"溶剂循环":"大,回收率决定成本","产出产品":1000,"废液":"含溶剂/表面活性剂废水"},"directCo2KgPerT":0,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[13000,50000],"绿电":[2400,7600]},"carbonFootprintNetKgPerT":{"市电":[13000,50000],"绿电":[2400,7600],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"连续线名义千吨级,实际利用率低","marker":"△模型(锚点校准)","prodCat":"石墨烯","short":"石墨剥离"},"graphene-hummers":{"slug":"graphene-hummers","name":"Hummers氧化还原","layer":"C","product":"氧化石墨烯GO/还原石墨烯rGO","env":"强酸+含锰废水,环保最差档;无酸回收不可持续","quality":"GO分散性好,rGO缺陷多导电弱于剥离法","scale":"低(已量产):环保审批为约束","conf":"中","basis":"锚点能耗50,530–305,556、售价代理357,500–1,430,000元/t","assumptions":"含酸回收部分;售价代理高于制造成本","rejected":"实验室TEA与商业价矛盾弃用低端","theoryMinKwhPerT":500,"theoryNote":"氧化化学计量酸耗主导,非能量下限问题","elecKwhPerT":[10000,40000],"heatKwhPerT":[10000,40000],"totalEnergyKwhPerT":[20000,80000],"feedKgPerKg":1.5,"feedNote":"石墨约1–2kg/kgGO","costYuanPerT":[59100,227400],"costSensitivity":{"电价0.32元/kWh成本区间":[56700,217800],"电价0.78元/kWh成本区间":[61300,236200]},"costBreakdownYuanPerT":{"电费":[5600,22400],"热费":[2500,10000],"原料":[6000,25000],"耗材":[30000,120000],"人工维护":[15000,50000]},"massFlowKgPerT":{"投入石墨":1500,"浓硫酸":"20000–40000(循环回收决定成本)","高锰酸钾":"3000–6000","产出GO":1000,"废液":"含锰酸性废水量大"},"directCo2KgPerT":500,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[8000,30500],"绿电":[2700,9300]},"carbonFootprintNetKgPerT":{"市电":[8000,30500],"绿电":[2700,9300],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"批次天级(含洗涤),商业供应成熟","marker":"△模型(锚点校准)","prodCat":"石墨烯","short":"Hummers氧化还原"},"flash-joule":{"slug":"flash-joule","name":"闪蒸焦耳加热","layer":"C","product":"石墨烯（乱层闪蒸石墨烯）","env":"无溶剂;原料为废碳时加分,电耗低","quality":"乱层结构,缺陷与层数一致性待验证","scale":"中:电极/电容寿命与连续进料","conf":"中","basis":"锚点电耗2,000–5,000kWh/t○●;TEA 1,144–15,372元/t未含完整人工维护","assumptions":"全成本补人工维护档后高于公开TEA","rejected":"公开TEA非全成本,不可直接排名第一","theoryMinKwhPerT":800,"theoryNote":"加热碳料至~3000K显热约2.5MJ/kg量级,脉冲效率决定实际","elecKwhPerT":[2000,5000],"heatKwhPerT":[0,200],"totalEnergyKwhPerT":[2000,5200],"feedKgPerKg":1.0,"feedNote":"炭黑/废碳0.9–1.1kg/kg,收率90%+宣称","costYuanPerT":[8120,32850],"costSensitivity":{"电价0.32元/kWh成本区间":[7640,31650],"电价0.78元/kWh成本区间":[8560,33950]},"costBreakdownYuanPerT":{"电费":[1120,2800],"热费":[0,50],"原料":[3000,12000],"耗材":[1000,6000],"人工维护":[3000,12000]},"massFlowKgPerT":{"投入碳料":1000,"产出产品":1000,"废气":"少量挥发分"},"directCo2KgPerT":100,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[1200,2890],"绿电":[140,240]},"carbonFootprintNetKgPerT":{"市电":[1200,2890],"绿电":[140,240],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"脉冲毫秒级,公斤级自动化已演示,吨/日为目标","marker":"△模型(锚点校准)","prodCat":"石墨烯","short":"闪蒸焦耳加热"},"carbon-black-furnace":{"slug":"carbon-black-furnace","name":"油炉法炭黑","layer":"C","product":"纳米炭黑（橡胶级N330等）","env":"排放3.91tCO2e/t(ICBA LCA);绿电仅降外购电小部分,原料与过程排放主导","quality":"ASTM牌号完整,粒径10–100nm分档,导电级Ketjenblack为特种档","scale":"极低(巨头主流,全球约1,500万吨/年)","conf":"高","basis":"实测:LCA排放、成本6,499–9,388元/t","assumptions":"橡胶级口径;导电特种级成本数倍","rejected":"称绿电可碳中和不成立(外购电占能耗1.21%)","theoryMinKwhPerT":15000,"theoryNote":"原料油部分燃烧供热,总能耗含化学能18,333–26,389kWh/t实测档","elecKwhPerT":[200,500],"heatKwhPerT":[18000,26000],"totalEnergyKwhPerT":[18200,26500],"feedKgPerKg":2.0,"feedNote":"原料油1.8–2.2kg/kg炭黑,收率约50%","costYuanPerT":[5912,10280],"costSensitivity":{"电价0.32元/kWh成本区间":[5864,10160],"电价0.78元/kWh成本区间":[5956,10390]},"costBreakdownYuanPerT":{"电费":[112,280],"热费":[0,0],"原料":[5000,8000],"耗材":[300,800],"人工维护":[500,1200]},"massFlowKgPerT":{"投入原料油":2000,"产出炭黑":1000,"废气":"CO2/SOx/NOx尾气","副产":"尾气发电/蒸汽"},"directCo2KgPerT":3910,"co2FixedKgPerT":0,"carbonFootprintGrossKgPerT":{"市电":[4020,4185],"绿电":[3914,3920]},"carbonFootprintNetKgPerT":{"市电":[4020,4185],"绿电":[3914,3920],"口径":"净=毛排放-固碳3,660;仅当CO2来自空气/生物源或本将排放且产品长期固存时成立,化石烟气CO2为延迟排放"},"timeEfficiency":"连续,单厂十万吨级,停留毫秒-秒级","marker":"△模型(锚点校准)","prodCat":"纳米炭黑","short":"油炉法炭黑"}};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fmtN(n){return n==null?"—":Number(n).toLocaleString("zh-CN")}
 var LAYER_NAME={A:"A层 · CO2直接",B:"B层 · CO2间接",C:"C层 · 非CO2传统"};
@@ -606,13 +628,117 @@ function filterHead(countId,clearId){
    +'<button type="button" class="clear-btn" data-clear="'+clearId+'">清除筛选</button></div>';
 }
 
+
+/* ---- 统一标准模型呈现 helpers ---- */
+function mRange(a){return fmtN(a[0])+"–"+fmtN(a[1])}
+function confChip(c){
+  var tip={高:"有产业实测锚点，区间可当量级定案用",中高:"有商业量级锚点，区间较可信",中:"有文献/自述锚点校准，区间作量级参考",中低:"锚点为局部边界或相对值，区间只作量级参考",低:"纯模型或宣称档，区间宽，只看量级、不可当实测引用"}[c]||"";
+  return '<span class="chip conf conf-'+esc(c)+'" title="模型置信度'+esc(c)+'：'+esc(tip)+'">置信度 '+esc(c)+'</span>';
+}
+function rangeBar(a,color){
+  var lo=Math.log10(1000),hi=Math.log10(400000);
+  var l=Math.max(0,(Math.log10(Math.max(a[0],1000))-lo)/(hi-lo)*100);
+  var w=Math.max(2,(Math.log10(Math.max(a[1],1000))-lo)/(hi-lo)*100-l);
+  return '<div class="rangebar" role="img" aria-label="区间 '+mRange(a)+'（对数刻度1千–40万）"><i style="left:'+l.toFixed(1)+'%;width:'+w.toFixed(1)+'%;background:'+color+'"></i></div>';
+}
+function anchorShort(slug,kind){
+  var r=D.routes17.filter(function(x){return x.slug===slug})[0];
+  var ec=(r&&r.energyCostModel)||{};
+  var v=kind==="en"?ec.energyKwhPerTonne:ec.costRmbPerTonne;
+  if(v&&v.low!=null)return '<span class="anchor-line">锚点 '+mRange([v.low,v.high])+' '+esc(v.marker||"")+'（原口径，见档案）</span>';
+  return '<span class="anchor-line">锚点 —无吨级实测，上为模型区间△</span>';
+}
+function unifiedTableHTML(sortCost){
+  var slugs=MODEL_ORDER.slice();
+  if(sortCost)slugs.sort(function(a,b){
+    var ca=MODEL[a].costYuanPerT,cb=MODEL[b].costYuanPerT;
+    return Math.sqrt(ca[0]*ca[1])-Math.sqrt(cb[0]*cb[1]);});
+  var h='<div class="tbl-wrap"><table class="resp model-table"><thead><tr>'
+   +'<th>路线（产品档）</th><th class="num">理论最低<br>（度/吨）</th><th class="num">实际能耗△ 电+热<br>（度/吨）</th>'
+   +'<th class="num">投入产出比<br>（kg原料/kg产品）</th><th class="num">综合成本△<br>（元/吨）</th>'
+   +'<th class="num">碳足迹净△ 绿电<br>（kgCO₂e/吨）</th><th class="num">碳足迹净△ 市电<br>（kgCO₂e/吨）</th><th>置信度</th></tr></thead><tbody>';
+  slugs.forEach(function(s){
+    var m=MODEL[s],net=m.carbonFootprintNetKgPerT;
+    h+='<tr'+(s==="molten-carbonate"?' class="hl"':"")+'>'
+     +'<td data-label="路线"><b>'+esc(m.name)+'</b>'+(s==="molten-carbonate"?" "+tagUs():"")+'<div class="tiny">'+layerChip(m.layer)+' '+prodChip(m.prodCat)+' '+esc(m.product)+'</div></td>'
+     +'<td data-label="理论最低（度/吨）" class="num"><span class="num-main">'+fmtN(m.theoryMinKwhPerT)+'</span></td>'
+     +'<td data-label="实际能耗△（度/吨）" class="num"><span class="num-main">△ '+mRange(m.totalEnergyKwhPerT)+'</span>'
+     +'<span class="anchor-line">电 '+mRange(m.elecKwhPerT)+' · 热 '+mRange(m.heatKwhPerT)+'</span>'
+     +rangeBar(m.totalEnergyKwhPerT,LAYER_COLOR[m.layer])+anchorShort(s,"en")+'</td>'
+     +'<td data-label="投入产出比" class="num"><span class="num-main">'+m.feedKgPerKg+'</span><span class="anchor-line">'+esc(m.feedNote)+'</span></td>'
+     +'<td data-label="综合成本△（元/吨）" class="num"><span class="num-main">△ '+mRange(m.costYuanPerT)+'</span>'
+     +rangeBar(m.costYuanPerT,"#b45309")+anchorShort(s,"co")+'</td>'
+     +'<td data-label="碳足迹净△ 绿电" class="num"><span class="num-main">△ '+mRange(net["绿电"])+'</span>'
+     +(m.co2FixedKgPerT?'<span class="anchor-line">含固碳抵扣 −3,660（条件见口径页）</span>':'<span class="anchor-line">无固碳抵扣</span>')+'</td>'
+     +'<td data-label="碳足迹净△ 市电" class="num"><span class="num-main">△ '+mRange(net["市电"])+'</span></td>'
+     +'<td data-label="置信度">'+confChip(m.conf)+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+var BD_COLOR={"电费":"#d97706","热费":"#c2410c","原料":"#475569","耗材":"#7c3aed","人工维护":"#087a5b"};
+function breakdownHTML(m){
+  var keys=Object.keys(m.costBreakdownYuanPerT);
+  var mids=keys.map(function(k){var v=m.costBreakdownYuanPerT[k];return Math.max(0,(v[0]+v[1])/2)});
+  var tot=mids.reduce(function(a,b){return a+b},0)||1;
+  var h='<div class="stack" role="img" aria-label="成本五项拆分（区间中点占比）">'
+   +keys.map(function(k,i){var pc=mids[i]/tot*100;
+     return pc>0?'<div style="width:'+pc.toFixed(1)+'%;background:'+BD_COLOR[k]+'" title="'+k+' △'+mRange(m.costBreakdownYuanPerT[k])+' 元/吨（中点占比'+Math.round(pc)+'%）">'+(pc>=9?k+" "+Math.round(pc)+"%":"")+'</div>':""}).join("")
+   +'</div><div class="bd-legend">'
+   +keys.map(function(k){return '<span><span class="sw" style="background:'+BD_COLOR[k]+'"></span>'+k+' △<b>'+mRange(m.costBreakdownYuanPerT[k])+'</b> 元/吨</span>'}).join("")
+   +'</div>';
+  return h;
+}
+function modelCardHTML(slug){
+  var m=MODEL[slug];if(!m)return "";
+  var net=m.carbonFootprintNetKgPerT,gross=m.carbonFootprintGrossKgPerT;
+  var sens=Object.keys(m.costSensitivity).map(function(k){return k.replace("成本区间","")+"：△"+mRange(m.costSensitivity[k])+" 元/吨"}).join("；");
+  var extra={
+   "photoelectrochemical":"<b>为什么外购电能低于理论地板？</b>差额由太阳光补足、光能未计价；代价在设备与占地，已计入耗材与人工维护档，所以成本并不低、速率最低档。",
+   "carbon-black-furnace":"<b>热能含原料油化学能</b>（部分燃烧供热），外购电仅约200–500度/吨；绿电只能降外购电那一小块，降不了原料与过程排放。",
+   "hydrocarbon-cvd":"<b>热能含烃类原料化学能当量</b>；锚点成本高端含售价代理（售价≠成本），模型成本为多壁工业级制造成本口径，单壁档取区间上端以上。",
+   "magnesiothermic":"<b>模型按镁闭环再生算</b>；若镁一次性消耗不回收，成本进锚点区间（镁原料子项64,800–267,000元/吨）。闭环打没打通，是这条路线的生死线。",
+   "graphene-hummers":"<b>锚点为GO售价代理</b>（售价≠制造成本，故高于模型制造成本）；模型含部分酸回收，无酸回收则成本与废水都失控。",
+   "flash-joule":"<b>公开TEA锚点未含完整人工维护与折旧</b>，模型补齐后高于锚点；不可拿锚点低端直接排名第一。",
+   "molten-carbonate":"<b>电费地板：</b>理论最低9,121度/吨×0.56元/度≈5,100元/吨——这是物理地板，拼的是槽压、电流效率、耗材与人工，不是突破热力学。低于地板的宣传（如7,200度/吨）已弃用。"
+  }[slug]||"";
+  var h='<div class="model-card"><h4>△ 统一标准模型卡 v1（2026-12-21） '+confChip(m.conf)+'</h4>'
+   +'<p class="small" style="margin:0">同一把尺算的<b>模型区间，不是实测</b>：1吨'+esc(m.product)+'，原料进厂→产品出厂，成本不含建厂折旧，电价0.56元/度。缺实测时看这个区间知道它在什么范围、什么水平；实测/文献锚点在上方原口径区，两者分开、不合并。方法见「5 数据口径」。</p>'
+   +'<dl class="kv">'
+   +'<dt>理论最低能耗</dt><dd><b>'+fmtN(m.theoryMinKwhPerT)+' 度/吨</b>（物理地板，低于它的宣传直接判不可用）<div class="tiny">'+esc(m.theoryNote)+'</div></dd>'
+   +'<dt>实际能耗△</dt><dd><b>△ '+mRange(m.totalEnergyKwhPerT)+' 度/吨</b> = 电 △'+mRange(m.elecKwhPerT)+' + 热 △'+mRange(m.heatKwhPerT)+rangeBar(m.totalEnergyKwhPerT,LAYER_COLOR[m.layer])+'</dd>'
+   +'<dt>投入产出比</dt><dd><b>'+m.feedKgPerKg+' kg原料 / kg产品</b><div class="tiny">'+esc(m.feedNote)+'</div></dd>'
+   +'<dt>综合成本△</dt><dd><b>△ '+mRange(m.costYuanPerT)+' 元/吨</b>（不含建设折旧）'+rangeBar(m.costYuanPerT,"#b45309")
+   +'<div class="tiny">电价敏感性：'+esc(sens)+'</div></dd>'
+   +'</dl>'
+   +'<p class="small" style="margin:0 0 2px"><b>成本五项拆分△</b>（条形为区间中点占比，图例为区间）</p>'+breakdownHTML(m)
+   +'<dl class="kv">'
+   +'<dt>碳足迹△</dt><dd>'+(m.co2FixedKgPerT?'公式：净 = 毛排放 − 固碳3,660 kg/吨（条件成立时，见下）':'公式：固碳0，净 = 毛排放（本路线无固碳抵扣）')+'<br>毛排放：市电 △'+mRange(gross["市电"])+'、绿电 △'+mRange(gross["绿电"])+' kgCO₂e/吨<br>'
+   +(m.co2FixedKgPerT?'净足迹（扣固碳后）':'净足迹（=毛排放）')+'：市电 <b>△'+mRange(net["市电"])+'</b>、绿电 <b>△'+mRange(net["绿电"])+'</b> kgCO₂e/吨'
+   +(m.co2FixedKgPerT?'<div class="tiny">固碳抵扣3,660 kg/吨仅在CO2来自空气/生物源或本将排放、且产品长期固存时成立；化石烟气CO2是延迟排放，不是永久移除。</div>'
+                     :'<div class="tiny">本路线碳源非CO2，无固碳抵扣；直接排放约'+fmtN(m.directCo2KgPerT)+' kg/吨已计入毛排放。</div>')+'</dd>'
+   +'<dt>物质流（每吨产品）</dt><dd>'+Object.keys(m.massFlowKgPerT).map(function(k){
+       var v=m.massFlowKgPerT[k];return esc(k)+"："+esc(typeof v==="number"?fmtN(v)+" kg":v)}).join("；")+'</dd>'
+   +'<dt>环保</dt><dd>'+esc(m.env)+'</dd>'
+   +'<dt>质量规格</dt><dd>'+esc(m.quality)+'</dd>'
+   +'<dt>生产时间效率</dt><dd>'+esc(m.timeEfficiency)+'</dd>'
+   +'<dt>放大难度</dt><dd>'+esc(m.scale)+'</dd>'
+   +'<dt>模型假设</dt><dd>'+esc(m.assumptions)+'</dd>'
+   +'<dt>依据与锚点</dt><dd>'+esc(m.basis)+'</dd>'
+   +'<dt>弃用的宣传数据</dt><dd>'+esc(m.rejected)+'</dd>'
+   +'</dl>'
+   +(extra?'<p class="small">'+extra+'</p>':"")
+   +'<p>'+srcBtn(m.name+" · 统一模型口径","统一标准模型 v1（2026-12-21）：功能单位1吨"+m.product+"；边界原料进厂→产品出厂，含捕集压缩/反应电热/耗材补给/分离洗涤干燥后处理；成本不含建设折旧，电价0.56元/kWh（敏感性0.32/0.78），热价0.25元/kWh热当量；碳足迹市电0.55、绿电0.02、化石热0.20 kgCO2e/kWh。方法：化学计量+法拉第定律+热力学下限+效率系数+实测锚点校准。△为模型区间，不可当实测引用；置信度"+m.conf+"。","","模型△（方法见数据口径页）","")+'</p>'
+   +'</div>';
+  return h;
+}
+
 /* ================= 1 我们的位置 ================= */
 var ovState={prod:"碳纳米管",cell:null};
 function renderOverview(){
   var st=D.stats;
   var h=pageHead("1 · 我们的位置","我们处在什么位置？差距和机会在哪",
     "把领碳时代和外部同行放一张桌上比。我们是熔融碳酸盐电解（ELVD）：CO2溶进熔化的碳酸盐，通电析出碳纳米管、石墨烯、纳米炭黑。",
-    "位置对照表（阶段/成本能耗/产能/规格/掌握率）、差距与机会清单、待补清单；往下是排名、路线全表、成本×能耗、全球分布。",
+    "位置对照表（阶段/成本能耗/产能/规格/掌握率）、差距与机会清单、待补清单；往下是排名、路线全表、17条路线统一模型成本×能耗、全球分布。",
     "决策参考：看清强在哪、差在哪、先撞上谁、窗口还剩多久。细节去第2–5页。",
     "环保是我们唯一的「第一」，产业化比传统路线差2–3个数量级；窗口未关，融资和客户锁定竞赛已开始。");
   h+='<div class="callout"><p style="margin:0"><b>结论的依据：</b>三大产品「最环保」我们全是第一（◐；前提是用绿电、CO2来源分开算、废液回用）。但能耗和成本都不是最低，石墨烯、炭黑的规格证据还缺——<b>汇报不能只报第一</b>。同行动态：UP Catalyst拿到欧洲战略项目地位，江苏绿碳被协鑫控股80%。</p></div>';
@@ -620,7 +746,7 @@ function renderOverview(){
   h+='<div class="jump-row"><span class="jump-label">核心结论速达</span>'
    +'<button type="button" data-jump="ov-position">我们的位置对照 ↓</button>'
    +'<button type="button" data-jump="ov-rank">五项排名我们排哪 ↓</button>'
-   +'<button type="button" data-jump="ov-cost">成本×能耗对比 ↓</button>'
+   +'<button type="button" data-jump="ov-cost">统一模型成本×能耗 ↓</button>'
    +'<button type="button" data-goto="rivals">谁威胁最大 →</button>'
    +'<button type="button" data-goto="tech">17条路线档案 →</button>'
    +'<button type="button" data-goto="refs">数据出处与缺口 →</button></div>';
@@ -635,11 +761,11 @@ function renderOverview(){
    +'<td data-label="判断">'+tagJudge()+' 与A层同行同处中试带，不存在已被甩开一个量级的公开证据；与C层差的是产业化阶段。谁先拿出「第三方核实持续吨级产量+具名付费客户」谁领先——外部尚无一家双达标，这是窗口。</td></tr>'
    +'<tr><td data-label="对照维度"><b>成本（元/吨）</b></td>'
    +'<td data-label="我们" class="us-col">'+tagPending()+' 我们的全成本无公开数字，本站不编造。待补：电费、电解质/催化剂补耗、电极更换、后处理、人工、折旧、维护的完整拆分，并注明产能利用率口径。</td>'
-   +'<td data-label="外部">'+tagThem()+' ELVD路线模型△约19,700–50,000元/吨（边界不完整，不含完整捕集/保温/后处理拆分）；江苏绿碳自述约50,000元/吨、目标21,800元/吨（边界未披露）。对标锚：烃类CVD制CNT模型约100,100–286,000元/吨（含售价代理）；油炉法炭黑约6,499–9,388元/吨。</td>'
+   +'<td data-label="外部">'+tagThem()+' 统一标准模型△：ELVD综合成本14,985–42,260元/吨（电价0.56元/度、不含建厂折旧，置信度中）。实测/自述锚点分开看：原模型区间19,700–50,000元/吨（边界不完整）、江苏绿碳自述约50,000元/吨（边界未披露）。对标：烃类CVD统一模型△37,050–133,375元/吨（锚点100,100–286,000含售价代理）；油炉法炭黑△5,912–10,280元/吨。17条全表见第3页。</td>'
    +'<td data-label="判断">'+tagJudge()+' 现在不能宣称我们成本领先。CNT对标CVD有空间、须用我们的全成本验证；纳米炭黑若对标N330级价格地板（约6,500–9,400元/吨），差距大、打法须另定（导电级/特种级或碳移除价值）。</td></tr>'
    +'<tr><td data-label="对照维度"><b>能耗（度/吨）</b></td>'
    +'<td data-label="我们" class="us-col">'+tagPending()+' 我们的满釜/全流程能耗无公开数字。待补：电解段、保温加热、捕集压缩、分离洗涤干燥后处理分段电耗与总电耗，注明是否含冷炉预热。</td>'
-   +'<td data-label="外部">'+tagThem()+' ELVD路线△约8,040–25,000度/吨：低端仅实验室电解段、高端为UP Catalyst自述25,000度/吨（边界未明）；法拉第下限约8,000度/吨，低于此的电解电耗宣称不成立。闪蒸石墨烯2,000–5,000度/吨（非全成本）；油炉炭黑18,333–26,389度/吨含原料化学能，不可与纯电耗直比。</td>'
+   +'<td data-label="外部">'+tagThem()+' 统一标准模型△：ELVD实际能耗11,500–28,000度/吨（电11,000–26,000+热500–2,000），理论地板9,121度/吨——低于地板的宣传（如7,200、8,040度/吨全边界口径）不成立。锚点分开看：实验室电解段8,040–15,630度/吨、UP Catalyst自述25,000度/吨（边界未明）。闪蒸石墨烯△2,000–5,200度/吨；油炉炭黑△18,200–26,500度/吨含原料化学能，电热已分开、不可只比总数。</td>'
    +'<td data-label="判断">'+tagJudge()+' 电费是最大变量：25,000度/吨时电价每涨0.1元/度，成本涨2,500元/吨。选址电价、槽压与电流效率、保温与后处理能耗，是我们降本的三个抓手，排序待我们的数据。</td></tr>'
    +'<tr><td data-label="对照维度"><b>产能</b></td>'
    +'<td data-label="我们" class="us-col">'+tagUs()+' 公开口径中试产能100吨/年（占位）。'+tagPending()+' 实际产量、产能利用率、扩产计划与时间表（我们的口径）。</td>'
@@ -654,7 +780,7 @@ function renderOverview(){
    +'<td data-label="外部">'+tagThem()+' 油炉法炭黑90%、烃类CVD/石墨剥离/Hummers各65%、ELVD 50%、光电化学10%。A层扣分主因是缺公开数据与商业秘密。</td>'
    +'<td data-label="判断">'+tagJudge()+' 公开缺口清单（电解质补耗、电极寿命、完整能耗成本、石墨烯/炭黑规格表、废液回用率）就是我们要逐项补齐、并决定哪些公开哪些保密的清单。</td></tr>'
    +'</tbody></table></div>'
-   +'<p class="figcap"><b>口径：</b>我们一侧为已公开口径占位（鄂尔多斯中试100吨/年，官媒2026-04-02报道），不含我们的实测；外部成本能耗为模型/自述区间，边界逐项见第3页路线档案与溯源。'+srcBtn("我们的位置对照表 · 口径","我们一侧：仅已公开口径（中试产能100吨/年，官媒报道），成本/能耗/规格/客户验证均待补充，不编造。外部一侧：ELVD成本19,700-50,000元/吨、能耗8,040-25,000度/吨为路线模型/自述区间（边界不完整）；天奈产能产量、LG Chem运行产能为已核实口径；掌握率为公开参数完整度。判断列为我们的判断，可随我们的数据补入推翻。","","我们/外部口径分层","")+'</p>'
+   +'<p class="figcap"><b>口径：</b>我们一侧为已公开口径占位（鄂尔多斯中试100吨/年，官媒2026-04-02报道），不含我们的实测；外部成本能耗已换统一标准模型△口径（17条同一把尺，方法见第5页），实测/自述锚点并列分开、逐项见第3页路线档案与溯源。'+srcBtn("我们的位置对照表 · 口径","我们一侧：仅已公开口径（中试产能100吨/年，官媒报道），成本/能耗/规格/客户验证均待补充，不编造。外部一侧：ELVD统一模型△成本14,985-42,260元/吨、能耗11,500-28,000度/吨（电价0.56元/度、不含折旧、置信度中），锚点19,700-50,000元/吨与8,040-25,000度/吨为原口径并列；天奈产能产量、LG Chem运行产能为已核实口径；掌握率为公开参数完整度。判断列为我们的判断，可随我们的数据补入推翻。","","我们/外部口径分层","")+'</p>'
    +'<div class="grid2"><div class="card gap-card"><h3>差距清单 '+tagJudge()+'</h3><ul class="tight">'
    +'<li><b>产业化量级：</b>对C层量产厂商差2–3个数量级，价格与客户壁垒在他们手里。</li>'
    +'<li><b>成本能耗无全边界实测数据上桌：</b>外部模型区间不能替代我们的实测，报价与选址决策缺依据。</li>'
@@ -679,7 +805,7 @@ function renderOverview(){
    +'<div class="stat"><span class="stat-label">三产品相关单位</span><b>'+st.units+'</b><span class="stat-note">A层 '+st.byLayer.A+' · B层 '+st.byLayer.B+' · C层 '+st.byLayer.C+'（全量463）'+srcBtn("单位总数口径","数据库全量463个单位，本站只呈现与碳纳米管/石墨烯/纳米炭黑粉体相关的377个。扫掠未饱和，不代表全球全部收完。","","汇总口径","")+'</span></div>'
    +'<div class="stat"><span class="stat-label">论文</span><b>'+st.papersTotal+'</b><span class="stat-note">本轮新增229篇；本站展示'+st.papersShown+'篇（含非粉体类标注）'+srcBtn("论文总数口径","原有268篇+2026-12-21新增229篇=497篇。本站展示495篇（含40篇薄膜/非粉体类已标注），其余2篇为无DOI种子清单。新增中开放获取全文已读57篇，付费墙/无开放版仅摘要172篇，逐篇标注。","A","已核实（去重核对）","")+'</span></div>'
    +'<div class="stat"><span class="stat-label">专利</span><b>'+st.patentsTotal+'</b><span class="stat-note">本轮新增106件；本站展示'+st.patentsShown+'件'+srcBtn("专利总数口径","原有161件+2026-12-21新增106件=267件。本站展示253件，其余14件为中国熔盐种子非三产品/已排除条目，逐条数据在研究空间。新增106件逐件打开Google Patents核实。","A","已核实（逐件核对）","")+'</span></div>'
-   +'<div class="stat"><span class="stat-label">技术路线</span><b>17</b><span class="stat-note">12条有成本能耗模型；34家竞对深挖'+srcBtn("路线与竞对口径","三产品口径17条路线（全量20条剔除培育钻石、碳纤维、石墨烯膜3条）。竞争对手深挖34家：直接威胁10、潜在14、间接6、暂无4。","","汇总口径","")+'</span></div></div>';
+   +'<div class="stat"><span class="stat-label">技术路线</span><b>17</b><span class="stat-note">17条统一标准模型△同一把尺；34家竞对深挖'+srcBtn("路线与竞对口径","三产品口径17条路线（全量20条剔除培育钻石、碳纤维、石墨烯膜3条）。竞争对手深挖34家：直接威胁10、潜在14、间接6、暂无4。17条路线另有统一标准模型 v1（2026-12-21）：理论最低、实际能耗电热分开、投入产出比、成本五项、碳足迹市电/绿电两景，△模型值与锚点分开。","","汇总口径","")+'</span></div></div>';
   h+='<h2 class="sec">先认清：A/B/C三层与三大产品</h2><p class="sec-note">全站所有分类都按这两套定义。颜色全站同义：<b style="color:#087a5b">绿=A层</b>、<b style="color:#b45309">橙=B层</b>、<b style="color:#475569">灰=C层</b>；<b style="color:#1d4ed8">蓝=碳纳米管</b>、<b style="color:#7c3aed">紫=石墨烯</b>、<b style="color:#111827">黑=纳米炭黑</b>。</p>';
   h+=defsHTML();
   h+='<div class="card" style="margin-top:16px"><h3>377个单位的层级构成：CO2路线还是少数</h3>'
@@ -688,7 +814,7 @@ function renderOverview(){
   h+='<p class="small">术语：<b>ELVD</b>是领碳时代对「熔融碳酸盐电解」这条路线的称呼；<b>C2CNT</b>是美国Stuart Licht团队对同一原理的称呼，也是一家公司名。两者是同一条路线，不是两条。全站统一写「熔融碳酸盐电解（ELVD）」，只有指那家公司时才写C2CNT。超临界液气联合沉积法是另一条路线，单独标注、不混称。</p>';
   h+=legendHTML('<li><span class="sym">绿格</span>排名矩阵中A层CO2路线夺冠的格子</li><li><span class="sym">形状</span>散点图：●碳纳米管 ▲石墨烯 ■纳米炭黑 ◆多产品/未定型</li>');
   /* 热力矩阵 */
-  h+='<h2 class="sec" id="ov-rank">三大产品五项排名：我们这条路线排在哪</h2><p class="sec-note">每种产品10条路线比五项。点任意格子看理由和CO2路线排在哪。带△的第一名是模型估算、不是实测；成本为生产成本，不含建厂投资/折旧（个别含资本回收或用售价代替，逐行明示）。</p>';
+  h+='<h2 class="sec" id="ov-rank">三大产品五项排名：我们这条路线排在哪</h2><p class="sec-note">每种产品10条路线比五项。点任意格子看理由和CO2路线排在哪。带△的第一名是模型估算、不是实测；成本为生产成本，不含建厂投资/折旧。<b>能耗、成本、环保三项已用统一标准模型△复核</b>（点格子看复核区间；细分路线不在17条模型内的，仍按原证据口径并注明），产业化与质量仍按实测产能与规格证据判定。</p>';
   h+='<div class="matrix" id="matrix"><div></div>'+RANK_DEFS.map(function(r){return '<div class="mh">'+r[1]+'<div class="tiny" style="font-weight:400">'+r[2]+'</div></div>'}).join("");
   D.evalP.forEach(function(prod){
     h+='<div class="mp">'+prodChip(prod.product)+'</div>';
@@ -703,13 +829,13 @@ function renderOverview(){
   });
   h+='</div><div id="cellDetail"></div>';
   /* 10条路线全表 */
-  h+='<h2 class="sec">每种产品10条路线全表：我们要对标的全部对手路线</h2><p class="sec-note">产能分「已核实」和「自述」：自述是公司自己说的，规划产能不算现有产能。能耗单位度/吨（1度=1kWh），成本元/吨。展开一行看环境、品质与来源。</p>';
+  h+='<h2 class="sec">每种产品10条路线全表：我们要对标的全部对手路线</h2><p class="sec-note">产能分「已核实」和「自述」：自述是公司自己说的，规划产能不算现有产能。能耗单位度/吨（1度=1kWh），成本元/吨；17条统一模型内的路线某格无实测/文献数时显示模型区间△，不留空、也不冒充实测；不在17条模型内的细分路线明示「不在17条模型内」，不套用别条路线的区间。展开一行看环境、品质与来源。</p>';
   h+='<div class="seg" id="prodSeg">'+D.evalP.map(function(p){return '<button type="button" data-prod="'+esc(p.product)+'" aria-pressed="'+(ovState.prod===p.product)+'">'+esc(p.product)+'（10条）</button>'}).join("")+'</div>';
   h+='<div id="evalTable"></div>';
-  /* 散点图 */
-  h+='<h2 class="sec" id="ov-cost">12条路线成本 × 能耗：我们要打的成本能耗线在哪</h2><p class="sec-note">横轴能耗（度/吨产品）、纵轴成本（元/吨），都是对数轴（每格差10倍）。<b>形状=产品</b>：●碳纳米管 ▲石墨烯 ■纳米炭黑 ◆多产品/未定型；<b>颜色=层级</b>，与图例一致。十字线是区间（低–高），不是一个点。缺一维数据的路线放在图边条带里并标「—缺失」，不硬凑点。越靠左下越省电省钱，但规格和边界不同，不能只看位置排名。</p>';
-  h+='<div class="chart-box"><h3>成本 × 能耗散点：越靠左下，越省电省钱</h3>'
-    +'<p class="tiny" style="margin:0">点图例可只看某一层或某一种产品，再点一次恢复全部。</p>'
+  /* 散点图：统一标准模型17条 */
+  h+='<h2 class="sec" id="ov-cost">17条路线成本 × 能耗（统一标准模型△）：我们要打的线在哪</h2><p class="sec-note">17条路线用<b>同一把尺</b>算：横轴实际能耗（电+热，度/吨产品）、纵轴综合成本（元/吨，不含建厂折旧、电价0.56元/度），都是对数轴（每格差10倍）。<b>形状=产品</b>：●碳纳米管 ▲石墨烯 ■纳米炭黑 ◆多产品/未定型；<b>颜色=层级</b>，与图例一致。十字线是模型区间（低–高），不是一个点；区间越宽，不确定越大。竖虚线是CO2电解的理论地板9,121度/吨——纯电路线不可能在它左边，光电化学靠光能补差、机械/闪蒸/废料热解不是CO2化学转化，所以能在左边。越靠左下越省电省钱，但产品规格档不同（单壁 vs 多壁、橡胶级 vs 导电级），不能只看位置排名。</p>';
+  h+='<div class="chart-box"><h3>成本 × 能耗散点（△模型区间）：越靠左下，越省电省钱</h3>'
+    +'<p class="tiny" style="margin:0">点图例可只看某一层或某一种产品，再点一次恢复全部。悬停/长按点看区间与置信度。</p>'
     +'<div class="chart-legend" id="scatterLegend" role="group" aria-label="散点图筛选图例">'
     +'<button type="button" data-sf="layer:A" aria-pressed="false"><span class="sw" style="background:#087a5b"></span>A层 CO2直接</button>'
     +'<button type="button" data-sf="layer:B" aria-pressed="false"><span class="sw" style="background:#b45309"></span>B层 CO2间接</button>'
@@ -719,7 +845,9 @@ function renderOverview(){
     +'<button type="button" data-sf="prod:纳米炭黑" aria-pressed="false">■ 纳米炭黑</button>'
     +'<button type="button" data-sf="prod:多产品/未定型" aria-pressed="false">◆ 多产品/未定型</button></div>'
     +'<div id="scatter"></div>'
-    +'<p class="figcap"><b>口径：</b>12条有成本能耗模型的路线（2026-12-21快照）；十字线为低–高区间，中心为几何中点；成本为生产成本（元/吨），不含建厂投资/折旧，个别含资本回收或用售价代替，逐行见下表溯源。缺一维数据的路线放在图边条带并标「—缺失」，不硬凑点。规格与边界不同，不能只看位置排名。</p></div>';
+    +'<p class="figcap"><b>口径：</b>统一标准模型 v1（2026-12-21），17条全上图、无缺格：功能单位1吨明示规格产品，边界原料进厂→产品出厂；能耗为电+热合计（电热分项见下表与第3页），炉法/烃类CVD的热含原料化学能当量；成本五项拆分（电费/热费/原料/耗材/人工维护），不含建设折旧。△是模型区间不是实测，置信度见下表；实测/文献锚点在下表逐行分开标注。规格档不同不硬排名。</p></div>';
+  h+='<h3 class="sub">17条统一模型表（按成本中点从低到高）：缺实测的格子也给区间</h3>'
+   +'<p class="sec-note">每行先看置信度：高/中高的区间可当量级定案，低的只看量级。锚点行是原口径的实测/文献/自述数，与模型△并列、不合并——两者差得多时，档案模型卡里写了为什么（如售价代理、镁一次性消耗、TEA未含人工）。</p>';
   h+='<div id="costTable"></div>';
   /* 分布与阶段 */
   h+='<h2 class="sec">他们分布在哪、走到哪一步：全球分布与产业化阶段</h2><p class="sec-note">分布是本站<b>收录覆盖</b>，不等于全球市场份额——中国收录最多，部分因为中文渠道扫得最深。阶段七级从左到右越来越成熟：纯学术研究→实验室→中试→已融资筹备→已成立公司未量产→产业化量产→行业巨头。</p>';
@@ -736,8 +864,14 @@ function evalTableHTML(){
   var h='<div class="tbl-wrap"><table class="resp"><thead><tr><th>路线（统一名）</th><th>层</th><th>阶段</th><th>产能：已核实 / 自述</th><th class="num">能耗（度/吨）</th><th class="num">成本（元/吨）</th><th>详情</th></tr></thead><tbody>';
   prod.routes.forEach(function(r,i){
     var en=r.energy||{}, co=r.cost||{};
-    var enTxt=(en.kwhLow!=null)?fmtN(en.kwhLow)+"–"+fmtN(en.kwhHigh):"—缺失";
-    var coTxt=(co.rmbLow!=null)?fmtN(co.rmbLow)+"–"+fmtN(co.rmbHigh):"—缺失";
+    var mSlug2={"tire-pyrolysis-rcb":"pyrolysis-waste","molten-carbonate-electrolysis":"molten-carbonate",
+      "arc-discharge":"arc-laser","laser-ablation":"arc-laser"}[r.slug]||r.slug;
+    var mm2=MODEL[mSlug2];
+    var mTag=(r.slug==="arc-discharge"||r.slug==="laser-ablation")?"△模型（电弧/激光合并口径） ":"△模型 ";
+    var enTxt=(en.kwhLow!=null)?fmtN(en.kwhLow)+"–"+fmtN(en.kwhHigh)
+      :(mm2?mTag+mRange(mm2.totalEnergyKwhPerT):"—不在17条模型内，无模型区间");
+    var coTxt=(co.rmbLow!=null)?fmtN(co.rmbLow)+"–"+fmtN(co.rmbHigh)
+      :(mm2?mTag+mRange(mm2.costYuanPerT):"—不在17条模型内，无模型区间");
     var srcs=(r.sources||[]).map(function(s){return srcBtn(r.displayName+" · 来源",s.note||"",s.grade||"","来源",s.url||"")}).join(" ");
     h+='<tr'+(r.layer==="A"?' class="hl"':"")+'><td data-label="路线"><b>'+esc(r.displayName)+'</b><div class="tiny">'+esc(r.name)+'</div><div class="tiny">代表：'+esc((r.representatives||[]).join("；"))+'</div></td>'
       +'<td data-label="层">'+layerChip(r.layer)+'</td>'
@@ -754,23 +888,21 @@ function evalTableHTML(){
   return h+'</tbody></table></div>';
 }
 function scatterSVG(){
-  var W=980,H=640,L=140,R=30,T=34,B=150,PW=W-L-R,PH=H-T-B;
-  var xMin=3,xMax=5.6,yMin=3,yMax=6.3; /* log10 */
+  var W=980,H=600,L=120,R=30,T=44,B=76,PW=W-L-R,PH=H-T-B;
+  var xMin=2.85,xMax=5.65,yMin=3,yMax=5.75; /* log10 */
   function X(v){return L+(Math.log10(v)-xMin)/(xMax-xMin)*PW}
   function Y(v){return T+PH-(Math.log10(v)-yMin)/(yMax-yMin)*PH}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="12条路线成本与能耗散点图">';
-  /* 网格 */
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="17条路线统一模型成本与能耗散点图">';
   var tickFmt=function(v){return v>=10000?(v/10000)+"万":fmtN(v)};
   [1000,10000,100000].forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(T+PH)+'" stroke="#e3e9ef"/><text x="'+X(v)+'" y="'+(T+PH+22)+'" text-anchor="middle" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>'});
-  [1000,10000,100000,1000000].forEach(function(v){if(v>Math.pow(10,yMax))return;s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+PW)+'" y2="'+Y(v)+'" stroke="#e3e9ef"/><text x="'+(L-10)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>'});
+  [1000,10000,100000].forEach(function(v){s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+PW)+'" y2="'+Y(v)+'" stroke="#e3e9ef"/><text x="'+(L-10)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>'});
+  /* CO2电解理论地板 */
+  s+='<line x1="'+X(9121)+'" y1="'+T+'" x2="'+X(9121)+'" y2="'+(T+PH)+'" stroke="#087a5b" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>';
+  s+='<text x="'+(X(9121)+6)+'" y="'+(T+14)+'" font-size="12.5" font-weight="700" fill="#065f46">CO₂电解理论地板 9,121度/吨</text>';
   s+='<text x="'+(L+14)+'" y="'+(T+PH-12)+'" font-size="13" font-weight="700" fill="#065f46">← 省电又省钱</text>';
-  s+='<text x="'+(L+PW-10)+'" y="'+(T+20)+'" text-anchor="end" font-size="13" font-weight="700" fill="#8f1d13">贵且耗电 →</text>';
-  s+='<text x="'+(L+PW/2)+'" y="'+(H-14)+'" text-anchor="middle" font-size="14" font-weight="700">能耗（度/吨，对数轴）→ 越左越省电</text>';
-  s+='<text x="'+(L-10)+'" y="'+(T-8)+'" text-anchor="end" font-size="13.5" font-weight="700">成本（元/吨）↑</text>';
-  /* 缺失条带 */
-  s+='<rect x="'+L+'" y="'+(T+PH+34)+'" width="'+PW+'" height="30" fill="#f3f6f4" stroke="#d8dee5" stroke-dasharray="5 4"/>';
-  s+='<text x="'+(L+PW-6)+'" y="'+(T+PH+54)+'" text-anchor="end" font-size="12.5" fill="#45525f">条带内：只有能耗、成本—缺失</text>';
-  s+='<rect x="'+(L-86)+'" y="'+T+'" width="30" height="'+PH+'" fill="#f3f6f4" stroke="#d8dee5" stroke-dasharray="5 4"/>';
+  s+='<text x="'+(L+PW-10)+'" y="'+(T+16)+'" text-anchor="end" font-size="13" font-weight="700" fill="#8f1d13">贵且耗电 →</text>';
+  s+='<text x="'+(L+PW/2)+'" y="'+(H-14)+'" text-anchor="middle" font-size="14" font-weight="700">实际能耗△ 电+热（度/吨，对数轴）→ 越左越省电</text>';
+  s+='<text x="'+L+'" y="'+(T-12)+'" font-size="13.5" font-weight="700">综合成本△（元/吨）↑</text>';
   function shape(prod,cx,cy,color,r){
     r=r||9;
     if(prod==="碳纳米管")return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
@@ -778,53 +910,35 @@ function scatterSVG(){
     if(prod==="纳米炭黑")return '<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
     return '<path d="M'+cx+' '+(cy-r-3)+' L'+(cx+r+3)+' '+cy+' L'+cx+' '+(cy+r+3)+' L'+(cx-r-3)+' '+cy+' Z" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
   }
-  var labelOff={"molten-carbonate":[14,-14],"co2-methanation-pyrolysis":[14,20],"cvd-hydrocarbon":[14,-12],
-    "graphene-exfoliation":[-10,-16],"graphene-hummers":[-120,4],"carbon-black-furnace":[16,4],"flash-joule":[14,16]};
-  D.costRoutes.forEach(function(c){
-    var en=c.energyKwhPerTonne||{},co=c.costRmbPerTonne||{},color=LAYER_COLOR[c.layer];
-    var label=c.displayName+"（"+c.product+"）";
-    var tip=label+" · "+LAYER_NAME[c.layer]+"｜能耗 "+(en.low!=null?fmtN(en.low)+"–"+fmtN(en.high)+" 度/吨":"—缺失")+"｜成本 "+(co.low!=null?fmtN(co.low)+"–"+fmtN(co.high)+" 元/吨":"—缺失");
-    s+='<g class="pt" data-layer="'+c.layer+'" data-prod="'+esc(c.product)+'"><title>'+esc(tip)+'</title>';
-    if(en.low!=null&&co.low!=null){
-      var cx=X(Math.sqrt(en.low*en.high)),cy=Y(Math.sqrt(co.low*co.high));
-      s+='<line x1="'+X(en.low)+'" y1="'+cy+'" x2="'+X(en.high)+'" y2="'+cy+'" stroke="'+color+'" stroke-width="2.5" opacity=".55"/>';
-      s+='<line x1="'+cx+'" y1="'+Y(co.low)+'" x2="'+cx+'" y2="'+Y(co.high)+'" stroke="'+color+'" stroke-width="2.5" opacity=".55"/>';
-      s+='<circle class="pt-hit" cx="'+cx+'" cy="'+cy+'" r="17" fill="transparent"/>';
-      s+=shape(c.product,cx,cy,color);
-      var o=labelOff[c.routeSlug]||[14,-12];
-      s+='<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" font-size="13.5" font-weight="700" fill="#101418">'+esc(label)+'</text>';
-    }else if(en.low!=null){
-      var cx2=X(Math.sqrt(en.low*en.high)),cy2=T+PH+49;
-      s+='<line x1="'+X(en.low)+'" y1="'+cy2+'" x2="'+X(en.high)+'" y2="'+cy2+'" stroke="'+color+'" stroke-width="2.5" opacity=".55"/>';
-      s+=shape(c.product,cx2,cy2,color,7);
-      var stag={"catalytic-conversion":-34,"molten-salt-chloride":-14,"aqueous-electrochem":-34,"plasma-co2":-14}[c.routeSlug]||-14;
-      s+='<text x="'+cx2+'" y="'+(cy2+stag)+'" text-anchor="middle" font-size="12" fill="#101418">'+esc(c.displayName)+'</text>';
-    }else if(co.low!=null){
-      var cx3=L-71,cy3=Y(Math.sqrt(co.low*co.high));
-      s+='<line x1="'+cx3+'" y1="'+Y(co.low)+'" x2="'+cx3+'" y2="'+Y(co.high)+'" stroke="'+color+'" stroke-width="2.5" opacity=".55"/>';
-      s+=shape(c.product,cx3,cy3,color,7);
-      s+='<text x="'+(cx3+20)+'" y="'+(cy3-4)+'" font-size="12" fill="#101418">'+esc(c.displayName)+'</text>';
-      s+='<text x="'+(cx3+20)+'" y="'+(cy3+14)+'" font-size="11.5" fill="#45525f">能耗—缺失</text>';
-    }
+  /* 标签偏移 [dx,dy,anchor]，按模型区间中心手工避让 */
+  var labelOff={"molten-carbonate":[-16,30,"end"],"molten-salt-chloride":[-16,-24,"end"],
+    "aqueous-electrochem":[24,-36,"start"],"photoelectrochemical":[0,-26,"middle"],
+    "plasma-co2":[16,-30,"start"],"catalytic-conversion":[-18,-40,"end"],
+    "magnesiothermic":[-16,-28,"end"],"cvd-co2":[18,6,"start"],
+    "mechano-chemical":[0,-42,"middle"],"co2-methanation-pyrolysis":[16,42,"start"],
+    "cvd-hydrocarbon":[-16,4,"end"],"arc-laser":[-16,-20,"end"],
+    "pyrolysis-waste":[16,4,"start"],"graphene-exfoliation":[16,32,"start"],
+    "graphene-hummers":[-16,-18,"end"],"flash-joule":[16,30,"start"],
+    "carbon-black-furnace":[16,4,"start"]};
+  MODEL_ORDER.forEach(function(slug){
+    var m=MODEL[slug],en=m.totalEnergyKwhPerT,co=m.costYuanPerT,color=LAYER_COLOR[m.layer];
+    var cx=X(Math.sqrt(en[0]*en[1])),cy=Y(Math.sqrt(co[0]*co[1]));
+    var tip=m.name+"（"+m.product+"）· "+LAYER_NAME[m.layer]+"｜能耗△"+mRange(en)+" 度/吨（电"+mRange(m.elecKwhPerT)+"）｜成本△"+mRange(co)+" 元/吨｜绿电净足迹△"+mRange(m.carbonFootprintNetKgPerT["绿电"])+" kg/吨｜置信度"+m.conf;
+    s+='<g class="pt" data-layer="'+m.layer+'" data-prod="'+esc(m.prodCat)+'"><title>'+esc(tip)+'</title>';
+    s+='<line x1="'+X(en[0])+'" y1="'+cy+'" x2="'+X(en[1])+'" y2="'+cy+'" stroke="'+color+'" stroke-width="2.5" opacity=".45"/>';
+    s+='<line x1="'+cx+'" y1="'+Y(co[0])+'" x2="'+cx+'" y2="'+Y(co[1])+'" stroke="'+color+'" stroke-width="2.5" opacity=".45"/>';
+    s+='<circle class="pt-hit" cx="'+cx+'" cy="'+cy+'" r="17" fill="transparent"/>';
+    s+=shape(m.prodCat,cx,cy,color,slug==="molten-carbonate"?11:9);
+    if(slug==="molten-carbonate")s+='<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="none" stroke="#065f46" stroke-width="2.2"/>';
+    var o=labelOff[slug]||[14,-12,"start"];
+    s+='<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" text-anchor="'+o[2]+'" font-size="'+(slug==="molten-carbonate"?14:12.5)+'" font-weight="700" fill="#101418" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">'+esc(m.short)+(slug==="molten-carbonate"?" ★我们":"")+'</text>';
     s+='</g>';
   });
   return s+'</svg>';
 }
 function costTableHTML(){
-  var h='<div class="tbl-wrap"><table class="resp"><thead><tr><th>路线</th><th>产品</th><th>层</th><th class="num">能耗（度/吨）</th><th class="num">成本（元/吨）</th><th>阶段</th><th>溯源</th></tr></thead><tbody>';
-  D.costRoutes.forEach(function(c){
-    var en=c.energyKwhPerTonne||{},co=c.costRmbPerTonne||{};
-    var srcs=(c.sources||[]).slice(0,3).map(function(s){return srcBtn(c.displayName+" · 来源",(s.note||s.title||""),s.grade||"","来源",s.url||"")}).join(" ");
-    h+='<tr><td data-label="路线"><b>'+esc(c.displayName)+'</b><div class="tiny">'+esc(c.productSpec||"")+'</div></td>'
-      +'<td data-label="产品">'+prodChip(c.product)+'<div class="tiny">'+esc(c.productRole)+'</div></td>'
-      +'<td data-label="层">'+layerChip(c.layer)+'</td>'
-      +'<td data-label="能耗" class="num">'+(en.low!=null?fmtN(en.low)+"–"+fmtN(en.high)+" "+esc(en.marker||""):"—缺失")+'</td>'
-      +'<td data-label="成本" class="num">'+(co.low!=null?fmtN(co.low)+"–"+fmtN(co.high)+" "+esc(co.marker||""):"—缺失")+'</td>'
-      +'<td data-label="阶段">'+esc(c.stage||"—")+'</td>'
-      +'<td data-label="溯源">'+srcBtn(c.displayName+" · 能耗口径",en.basis||"","","模型/自述（见说明）","")
-      +' '+srcBtn(c.displayName+" · 成本口径",co.basis||"","","模型/自述（见说明）","")+' '+srcs+'</td></tr>';
-  });
-  return h+'</tbody></table></div><p class="figcap"><b>标记：</b>●确认 ◐多源一致 ○单源自述 △模型估算 ✕存疑 —缺失。成本能耗模型口径详见「5 数据口径」。</p>';
+  return unifiedTableHTML(true)
+   +'<p class="figcap"><b>怎么读：</b>△=统一模型区间（不是实测），区间条为对数刻度；锚点行=原口径实测/文献/自述数，与模型分开。成本不含建厂折旧、电价0.56元/度。按成本中点排序只为扫读，规格档不同（单壁/多壁、橡胶级/导电级、GO/rGO）不硬排名；逐条拆分与假设见第3页各路线模型卡，方法见第5页。</p>';
 }
 function mountOverview(){
   document.getElementById("evalTable").innerHTML=evalTableHTML();
@@ -856,9 +970,13 @@ function mountOverview(){
     var rd=RANK_DEFS.filter(function(r){return r[0]===parts[1]})[0];
     var rk=prod.rankings[parts[1]];
     var route=prod.routes.filter(function(r){return r.slug===rk.route})[0]||{};
+    var mSlug={"tire-pyrolysis-rcb":"pyrolysis-waste","molten-carbonate-electrolysis":"molten-carbonate"}[rk.route]||rk.route;
+    var mm=MODEL[mSlug];
+    var mLine=mm?'<p><b>统一模型复核△：</b>'+esc(mm.name)+' 能耗△'+mRange(mm.totalEnergyKwhPerT)+' 度/吨（电'+mRange(mm.elecKwhPerT)+'）· 成本△'+mRange(mm.costYuanPerT)+' 元/吨 · 绿电净足迹△'+mRange(mm.carbonFootprintNetKgPerT["绿电"])+' kg/吨 · '+confChip(mm.conf)+'（17条同一口径，详见第3页总表）</p>'
+      :'<p><b>统一模型复核：</b>该细分路线不在17条统一模型内，本项排名按原证据口径判定，不套用模型区间。</p>';
     document.getElementById("cellDetail").innerHTML='<div class="detail-box"><h3>'
       +esc(prod.product)+' · '+rd[1]+'第一：'+esc(route.displayName||rk.route)+' '+esc(rk.marker||"")+' '+layerChip(route.layer||"C")+'</h3>'
-      +'<p><b>为什么第一：</b>'+esc(rk.reason)+'</p><p><b>CO2路线在哪：</b>'+esc(rk.co2RoutePosition)+'</p>'
+      +'<p><b>为什么第一：</b>'+esc(rk.reason)+'</p><p><b>CO2路线在哪：</b>'+esc(rk.co2RoutePosition)+'</p>'+mLine
       +'<p>'+(route.sources||[]).slice(0,3).map(function(s){return srcBtn((route.displayName||"")+" · 来源",s.note||"",s.grade||"","来源",s.url||"")}).join(" ")+'</p></div>';
   });
   var sf=null;
@@ -1024,7 +1142,7 @@ var techState={slug:"molten-carbonate"};
 function renderTech(){
   var h=pageHead("3 · 技术对照","17条外部路线对我们的ELVD：谁是真对手",
     "每条外部路线和我们的ELVD对照：同层还是异层、阶段差多少、产品重不重叠。",
-    "对照总表、统一名称与别名、17条路线档案（原理/工艺流程图/化学式/投入产出污染物/阶段/代表企业/掌握率/真实性），档案末尾附对照判断。",
+    "三组对照、17条统一标准模型对比总表（同一把尺：理论最低/能耗电热/投入产出/成本/碳足迹两景/置信度）、统一名称与别名、17条路线档案（原理/工艺流程图/化学式/投入产出污染物/统一模型卡/掌握率/真实性）。",
     "分清真对手和文献噪音，看清我们的参数缺口。小白能懂原理，专业人士能核参数。",
     "真正的对手是C层传统路线（比价格、规格、客户）；其他CO2路线暂时只争专利和话语权。我们的缺口在石墨烯、炭黑的规格证据。");
   h+='<div class="callout"><p style="margin:0"><b>名称先统一：</b>全站一条路线只有一个名字。最容易混的是「熔融碳酸盐电解（ELVD）」——ELVD是领碳时代的叫法，C2CNT是Licht团队的叫法，同一化学原理；氯化物熔盐电解是另一条，不可混称ELVD。每条路线页内有别名对照说明。</p></div>';
@@ -1036,7 +1154,13 @@ function renderTech(){
    +'<tr><td data-label="外部路线组">'+tagThem()+' <b>B层CO2间接路线</b>（甲烷化—热解、机械化学剥离）</td><td data-label="他们">甲烷化—热解中试/工业转移设计，掌握率35%，模型能耗20,000–34,600度/吨、成本12,000–38,000元/吨，炭黑规格缺失；机械化学实验室阶段。</td><td data-label="与我们的关系">'+tagJudge()+' 碳黑方向的间接对手：成本模型不低且规格未明，我们的炭黑打法须先补规格再与之比较。</td></tr>'
    +'<tr><td data-label="外部路线组">'+tagThem()+' <b>C层非CO2传统路线</b>（烃类CVD、石墨剥离、Hummers、油炉法炭黑、闪蒸焦耳、废料热解、电弧/激光）</td><td data-label="他们">多已产业化量产，掌握率50%–90%，规格与客户体系成熟；碳源为化石原料。</td><td data-label="与我们的关系">'+tagJudge()+' 当下真正的价格、规格与客户对标对象；我们的胜负手是绿电+CO2来源+废液回用做实后的环保差异化，不是规模。</td></tr>'
    +'</tbody></table></div>';
-  h+=legendHTML('<li><span class="sym">掌握率</span>公开参数完整度，10项各10分；100%=小白照公开资料能做出合格产品。低分多因缺数据/商业秘密，不等于路线差</li>'
+  h+='<h2 class="sec">统一标准模型对比总表：17条路线同一把尺（△模型区间）</h2>'
+   +'<p class="sec-note">为什么要算：很多路线没有实测数据，只看宣传没法比。这张表用<b>守恒定律当尺子</b>——化学计量算物料、法拉第定律和热力学算理论最低能耗、再乘效率系数得实际区间、用已有实测锚点校准——缺实测的路线也给区间，让你知道它大概在什么范围、什么水平。<b>△是模型值、不是实测</b>；每格下方灰字是实测/文献锚点（原口径），两者分开。先看置信度：高/中高可当量级定案，低的只看量级。产品规格档不同（单壁 vs 多壁、橡胶级 vs 导电级）不硬排名。</p>'
+   +'<div class="callout"><p style="margin:0"><b>三条关键判断：</b>① CO2电解类理论地板9,121度/吨，决定电费地板约5,100元/吨（0.56元/度）——成本竞争拼槽压、电流效率、耗材与人工，不是突破热力学；低于地板的宣传（如水溶液5,220、Licht 7,200度/吨）直接判不可用。② 绿电把ELVD净足迹从市电的正值（△2,490–11,040）拉到负值（△−3,340–−2,740 kg/吨），电价与电的碳因子是CO2路线两大杠杆。③ 成熟路线（油炉法、烃类CVD）置信度高、区间窄；新兴路线区间宽本身就是风险信息。</p></div>';
+  h+=unifiedTableHTML(false);
+  h+='<p class="figcap"><b>口径：</b>统一标准模型 v1（2026-12-21）。功能单位1吨明示规格产品；边界原料进厂→产品出厂（含捕集压缩、反应电热、耗材补给、分离洗涤干燥）；成本五项拆分、不含建设折旧，电价0.56元/度（敏感性0.32/0.78）、热价0.25元/度热当量；碳足迹市电0.55、绿电0.02 kgCO₂e/度，净值扣固碳3,660 kg/吨仅对CO2路线且条件成立时（见第5页）。能耗电热分开：炉法/烃类CVD的热含原料化学能当量，与纯电路线比时看分项。逐条物质流、环保、质量、时间效率、放大难度与假设见下方各路线档案的模型卡。</p>';
+  h+=legendHTML('<li><span class="sym">置信度</span>统一模型区间可信程度：高（产业实测锚点）→低（纯模型/宣称档，只看量级），颜色与文字双编码</li>'
+    +'<li><span class="sym">掌握率</span>公开参数完整度，10项各10分；100%=小白照公开资料能做出合格产品。低分多因缺数据/商业秘密，不等于路线差</li>'
     +'<li><span class="sym">真实性</span>真实可用 / 存疑 / 不可用，按物理守恒（物料+能量平衡）筛查</li>');
   h+='<div class="grid2"><div class="card"><h3>各层平均掌握率：传统路线参数最全</h3><div id="layerMastery"></div>'
    +'<p class="figcap"><b>怎么读：</b>掌握率=公开参数完整度（10项各10分），不是路线好坏。C层百年工艺参数全公开；A层扣分多因缺数据与商业秘密。</p></div>'
@@ -1065,7 +1189,8 @@ function routeDetailHTML(r){
    +'<button type="button" data-rjump="rd-flow">工艺流程</button>'
    +'<button type="button" data-rjump="rd-io">投入产出</button>'
    +'<button type="button" data-rjump="rd-rep">代表企业</button>'
-   +'<button type="button" data-rjump="rd-cost">能耗成本</button>'
+   +'<button type="button" data-rjump="rd-cost">锚点</button>'
+   +'<button type="button" data-rjump="rd-model">统一模型卡△</button>'
    +'<button type="button" data-rjump="rd-mastery">掌握率逐项</button>'
    +'<button type="button" data-rjump="rd-auth">真实性</button></div>'
    +'<p><b>别名对照：</b>'+esc((r.aliases||[]).join("；"))+'</p><p>'+esc(r.aliasNote||"")+'</p>'
@@ -1094,11 +1219,13 @@ function routeDetailHTML(r){
        +'<td data-label="溯源">'+(x.sourceUrl?srcBtn(x.name+" · 来源",x.scaleVerified||x.scaleClaim||"","","来源",x.sourceUrl):"—")+'</td></tr>';
      }).join("")+'</tbody></table></div>';
   }else h+='<p class="small">无代表企业公开证据（纯学术/实验室路线）。</p>';
-  h+='<h3 class="sub" id="rd-cost">能耗与成本（模型口径）</h3><p>能耗：<b>'+(en.low!=null?fmtN(en.low)+"–"+fmtN(en.high)+" 度/吨 "+esc(en.marker||""):"—缺失")+'</b> '
+  h+='<h3 class="sub" id="rd-cost">能耗与成本：实测/文献锚点（原口径，与模型△分开）</h3><p>能耗：<b>'+(en.low!=null?fmtN(en.low)+"–"+fmtN(en.high)+" 度/吨 "+esc(en.marker||""):"—缺失")+'</b> '
    +srcBtn(r.name+" · 能耗口径",en.basis||"","","模型/自述（见说明）","")
    +'　成本：<b>'+(co.low!=null?fmtN(co.low)+"–"+fmtN(co.high)+" 元/吨 "+esc(co.marker||""):"—缺失")+'</b> '
    +srcBtn(r.name+" · 成本口径",co.basis||"","","模型/自述（见说明）","")+'</p>'
-   +((ec.gaps||[]).length?'<p class="small"><b>缺口：</b>'+esc(ec.gaps.join("；"))+'</p>':"");
+   +(ec.note?'<p class="small"><b>锚点状态：</b>'+esc(ec.note)+'。下方统一模型卡给区间△，缺实测不留空、也不冒充实测。</p>':"")
+   +((ec.gaps||[]).length?'<p class="small"><b>锚点缺口：</b>'+esc(Array.isArray(ec.gaps)?ec.gaps.join("；"):ec.gaps)+'。缺实测处不留空——下方统一模型卡给区间△，知道它在什么范围。</p>':"");
+  h+='<h3 class="sub" id="rd-model">统一标准模型卡△：这条路线在什么范围、什么水平</h3>'+modelCardHTML(r.slug);
   h+='<h3 class="sub" id="rd-mastery">技术掌握率逐项（'+r.mastery.scorePercent+'%）</h3><p class="small">'+esc(r.mastery.definition||"")+'</p><div class="mastery">'
    +r.mastery.checklist.map(function(m){
      var pc=m.score/m.max*100;
@@ -1285,7 +1412,7 @@ var refState={tab:"papers",route:"全部",layer:"全部",prod:"全部",country:"
 function renderRefs(){
   var h=pageHead("5 · 数据口径","数字从哪来、能信几分：口径与出处",
     "本站全部数字的出处和边界：哪些是我们的、哪些是外部公开资料、各自能信几分、还缺什么。",
-    "数据分层规则、覆盖轴说明、证据等级A–E、成本能耗模型口径、论文专利国家分布、全部论文专利资料库（精华+编号+著作者+出处+影响因子+网址+全文状态）、每周更新记录。",
+    "数据分层规则、覆盖轴说明、证据等级A–E、统一标准模型方法说明（守恒定律/功能单位/边界/电价/碳足迹两景/净固碳条件）、论文专利国家分布、全部论文专利资料库（精华+编号+著作者+出处+影响因子+网址+全文状态）、每周更新记录。",
     "复核：任何数字都能追到来源和口径；我们的数据与外部资料分开记录，不混算。",
     "每个数字都能查到出处和可信度；我们的实测补入之前，涉及我们的判断都只是待验证。");
   h+=internalStrip();
@@ -1296,6 +1423,7 @@ function renderRefs(){
    +'<div class="card"><h3>'+tagPending()+' 待补充</h3><p class="small">应有但本站还没有的数，先占位明示缺口（见第1页清单）。缺口存在期间，相关判断一律标'+tagJudge()+'并注明待实测数据验证，不用外部模型冒充我们的实测。</p></div></div>'
    +'<p class="small"><b>标签边界：</b>本页资料库为外部公开文献；我们的数据补入后与外部资料分开记录。引用任何数字前先看标签：是我们、是他们、还是待补充。</p>';
   h+='<h2 class="sec">最近更新（2026-12-21大改版）</h2><ul class="tight">'
+   +'<li><b>统一标准模型 v1 上线</b>：17条路线同一口径算出理论最低能耗、实际能耗（电热分开）、投入产出比、综合成本五项拆分、物质流、碳足迹（市电/绿电两景）、环保、质量规格、时间效率、放大难度与置信度；△模型值与实测锚点分开，缺实测格显示模型区间。总览散点与排名、第3页总表与各档案模型卡已切换/新增，方法见下文。</li>'
    +'<li><b>论文新增229篇</b>（总量497）：开放获取全文已读57篇并提取参数；付费墙仅摘要137篇、无开放版仅摘要35篇，逐篇标注，不以摘要冒充全文。202篇带JCR 2025影响因子。</li>'
    +'<li><b>专利新增106件</b>（总量267）：已筛122=收录106+排除16，逐件打开Google Patents核实，同族只计一件。</li>'
    +'<li><b>竞争对手深挖34家</b>：威胁分级直接10/潜在14/间接6/暂无4，含核心人员、融资股东、产能客户专利与物理筛查。</li>'
@@ -1335,11 +1463,41 @@ function renderRefs(){
    +'<div class="card"><h3>377个单位的证据等级分布</h3><div id="gradeBars"></div>'
    +'<p class="figcap"><b>怎么读：</b>A+B级（硬依据或多源一致）175个、占46%；C级自述为主139个；D+E级63个只作线索、引用前须复查。等级低不等于不存在。</p></div>';
   h+=legendHTML();
-  h+='<h2 class="sec">成本和能耗怎么算（模型口径）</h2><dl class="kv">'
-   +Object.keys(D.costAssumptions).filter(function(k){return D.costAssumptions[k]}).map(function(k){
-      return '<dt>'+esc(k)+'</dt><dd>'+esc(D.costAssumptions[k])+'</dd>'}).join("")
-   +'<dt>物理下限</dt><dd>CO2→C+O2热力学最低约9,121度/吨；熔盐电解法拉第下限8,926度/吨每伏。低于下限的宣称标✕存疑/不可用。</dd>'
-   +'<dt>真实性三档</dt><dd>真实可用（至少两源或物理核算通过）/ 存疑（单源、边界缺失）/ 不可用（低于物理下限、非全成本冒充全成本、产量算固碳不成立）。逐条见第3页各路线。</dd></dl>';
+  h+='<h2 class="sec">统一标准模型方法说明：缺实测也能算出范围（v1，2026-12-21）</h2>'
+   +'<p class="sec-note">一句话：<b>用守恒定律当尺子</b>。物料不会凭空产生或消失，能量也不会——所以哪条路线没实测，也能用化学计量、法拉第定律和热力学下限算出它「至少要多少、实际大概多少」，给区间、不给假精度。模型值一律标△，与实测●/文献◐锚点分开呈现，<b>不可当实测引用</b>。</p>'
+   +'<h3 class="sub">功能单位与边界：比的是同一件事</h3><dl class="kv">'
+   +'<dt>功能单位</dt><dd>1吨<b>明示规格</b>的产品（如「碳纳米管（多壁，工业级）」「纳米炭黑（橡胶级N330等）」）。规格档不同不硬排名：单壁管和多壁管、橡胶级炭黑和导电级炭黑，贵贱本来就不是一回事。</dd>'
+   +'<dt>边界</dt><dd>原料进厂 → 产品出厂，含CO2捕集压缩、反应电热、耗材补给（电解质/催化剂/电极/酸碱等）、分离洗涤干燥后处理。不含下游应用；副产氧/氢单独列示、<b>不抵扣</b>成本和能耗（抵扣是宣传数字最常见的注水手法）。</dd>'
+   +'<dt>成本口径</dt><dd>综合生产成本 = 电费 + 热费 + 原料 + 耗材 + 人工维护五项，<b>不含建设投资折旧</b>——所以真实全成本比模型区间更高，融资测算须另加折旧与财务费用。电价基准<b>0.56元/度</b>（中国大工业平均），敏感性0.32元/度（西部枢纽含补贴交付价）/ 0.78元/度（东部大工业）；热价0.25元/度热当量。每条档案模型卡都给了两个敏感性电价下的成本区间。</dd></dl>'
+   +'<h3 class="sub">理论最低能耗：物理地板，低于它就是假的</h3>'
+   +'<p class="small">把CO2拆成碳和氧气（CO2 → C + O2）至少要输入的能量，热力学算死：每摩尔碳394 kJ，折合每吨碳<b>9,121度</b>。电解路线还有法拉第定律这把尺：每吨碳要过约893万安时电量，槽压每1伏就是8,926度——槽压2伏、电流效率80%，电解电耗就是约22,300度/吨，谁也绕不过去。所以：<b>任何全边界能耗宣传低于9,121度/吨的CO2制碳路线，直接判不可用</b>（本站已弃用：水溶液论文5,220度/吨只算了阴极半边、Licht 7,200度/吨含氧回用抵扣、光电化学250欧元/吨低于电费与设备下限）。非CO2路线地板另算：剥离类理论功耗只有约100度/吨（实际被球磨/干燥效率拖到几千上万度），油炉法含原料油化学能约15,000度/吨。光电化学外购电可低于地板，因为差额由太阳光补足——代价转到设备、占地和速率上，成本里算了。</p>'
+   +'<h3 class="sub">实际能耗、投入产出、物质流怎么算</h3><dl class="kv">'
+   +'<dt>实际能耗△</dt><dd>理论最低 ÷ 设备/反应效率 + 辅助能耗（捕集压缩、保温、分离洗涤干燥），<b>电与热分开列</b>。注意炉法、烃类CVD的「热」含原料化学能当量（原料自己烧自己供热），与纯电路线比时看电热分项，不要只比总数。</dd>'
+   +'<dt>投入产出比</dt><dd>化学计量决定：1 kg碳至少要3.66 kg CO2（44/12），副产2.66 kg氧气。氢路线另加净耗氢0.33 kg/kg碳；镁热路线镁循环量4.05 kg/kg碳；剥离/热解按收率折算原料。每条的完整物质流（投入、产出、副产、废液废气，kg/吨产品）在档案模型卡里。</dd>'
+   +'<dt>锚点校准</dt><dd>有实测/文献/自述数的路线，用锚点校准效率系数（如UP Catalyst自述15,000–25,000度/吨、油炉法实测总能耗、闪蒸电耗2,000–5,000度/吨○●）；锚点与模型区间并列呈现，口径不同不合并。锚点是售价代理、局部边界或一次性消耗口径时，模型卡里逐条写明为什么差。</dd></dl>'
+   +'<h3 class="sub">碳足迹两景与净固碳成立条件（最容易被偷换的一块）</h3>'
+   +'<p class="small">同一条路线，用市电还是绿电，碳账完全不同，所以算两景：<b>市电0.55、绿电0.02、化石热0.20 kgCO₂e/度</b>（假设量级，每周更新因子时同步）。毛排放 = 电×电因子 + 热×热因子 + 直接过程排放；净足迹 = 毛排放 − 固碳3,660 kg/吨。<b>固碳抵扣只在三个条件同时成立时才算数：</b></p>'
+   +'<ul class="tight"><li><b>CO2来源对：</b>来自空气（DAC）、生物源，或本将排入大气的工业CO2被截留。化石烟气CO2做成产品只是<b>延迟排放</b>，不是永久移除，汇报时必须分开说。</li>'
+   +'<li><b>产品长期固存：</b>碳在产品里锁得住、用完不烧掉不降解回CO2。做成燃料再烧掉，固碳为零。</li>'
+   +'<li><b>全边界算清：</b>捕集、氢源（灰氢会把足迹吃掉大半）、甲烷泄漏、废液处理都计入；只算反应段的「碳负」不成立。</li></ul>'
+   +'<p class="small">举例：ELVD市电净足迹△2,490–11,040（正排放），绿电△−3,340–−2,740（条件成立时净移除）；油炉法绿电也降不下来（△3,914–3,920），因为排放主要来自原料油和过程本身、外购电只占能耗约1%。<b>电价和电的碳因子，是CO2路线的两大杠杆</b>——选址先看这两项。</p>'
+   +'<h3 class="sub">置信度：区间能信几分</h3>'
+   +'<div class="tbl-wrap"><table class="resp"><thead><tr><th>置信度</th><th>含义</th><th>怎么用</th></tr></thead><tbody>'
+   +[["高","有产业实测锚点（量产企业数据/LCA）","区间可当量级定案，如油炉法、烃类CVD"],
+     ["中高","有商业量级锚点","区间较可信，如废料热解rCB"],
+     ["中","有文献/自述锚点校准","量级参考，决策前用自己的实测替换，如ELVD、闪蒸、石墨剥离"],
+     ["中低","锚点是局部边界或相对值","只看量级，如热催化、甲烷化—热解"],
+     ["低","纯模型或宣称档，无吨级锚点","区间宽本身就是风险信息；不可当实测引用，如光电化学、等离子体、水溶液、氯化物、镁热、CO2直接CVD、机械化学"]]
+     .map(function(r){return '<tr><td data-label="置信度">'+confChip(r[0])+'</td><td data-label="含义">'+esc(r[1])+'</td><td data-label="怎么用">'+esc(r[2])+'</td></tr>'}).join("")
+   +'</tbody></table></div>'
+   +'<h3 class="sub">怎么读区间、模型的局限</h3><ul class="tight">'
+   +'<li><b>区间宽 = 不确定大</b>，不是模型没算好：新兴路线参数本来就没定型，宽区间如实反映风险。比路线时看区间重叠程度，重叠大就别宣称谁赢。</li>'
+   +'<li><b>人工维护是模型档</b>（按规模与自动化程度分档估算），是区间宽的主要来源之一；有真实产线数据后逐项替换。</li>'
+   +'<li><b>不含折旧</b>：资本密集路线（光电化学、电弧/激光）真实全成本比模型高得更多。</li>'
+   +'<li><b>规格未统一处已明示</b>：每条产品档写在总表与模型卡上，跨档比较先看规格再看价格。</li>'
+   +'<li>模型每周随新文献、锚点、汇率与碳因子更新；我们的实测补入后，ELVD一行将换成实测并标注来源口径，与模型△分开。</li></ul>'
+   +'<dl class="kv">'+Object.keys(D.costAssumptions).filter(function(k){return D.costAssumptions[k]}).map(function(k){
+      return '<dt>'+esc(k)+'</dt><dd>'+esc(D.costAssumptions[k])+'</dd>'}).join("")+'</dl>';
   h+='<h2 class="sec">论文与专利按国家分布（本轮新增）</h2>'
    +'<div class="grid2"><div class="card"><h3>新增论文229篇 · 第一作者单位国家</h3><div id="papCountry"></div>'
    +'<p class="figcap"><b>注意：</b>140篇API未返回单位国家，分布只能作下限参考，不能当全球占比。中国24、美国20、英国1（已标注部分）。</p></div>'
@@ -1363,6 +1521,10 @@ function renderRefs(){
    +'<div id="libList"></div><div id="libPager"></div>';
   /* 更新记录：每周更新后在 UPDATES 数组最前面追加一条（日期/标题/新增数据/改版/修正），最新在最上 */
   var UPDATES=[
+   {date:"2026-12-21",title:"统一标准模型 v1 上线：17条路线同一把尺",rows:[
+     ["upd-data","新增数据","17条路线统一口径计算：理论最低能耗、实际能耗区间（电热分开）、投入产出比、综合成本区间及五项拆分（电费/热费/原料/耗材/人工维护）、物质流、碳足迹市电/绿电两景、环保、质量规格、生产时间效率、放大难度、置信度与假设，逐条入档案模型卡。"],
+     ["upd-ui","改版","技术研究页加统一对比总表（17条×核心指标，△模型值与实测锚点分开、置信度色标、区间条）；总览页成本×能耗散点换17条模型口径并标理论地板，排名格子加模型复核行；缺实测格显示模型区间不留空。"],
+     ["upd-data","新增数据","数据口径页加模型方法说明：守恒定律、功能单位、边界、电价基准0.56元/度（敏感性0.32/0.78）、碳足迹两景与净固碳成立条件、置信度定义；低于理论地板的宣传数据（5,220 / 7,200度/吨等）标弃用。"]]},
    {date:"2026-12-21",title:"论文专利扩收 + 五分页大改版",rows:[
      ["upd-data","新增数据","论文新增229篇（268→<b>497篇</b>）：开放获取全文已读57篇并提取参数，付费墙/无开放版仅摘要172篇逐篇标注，202篇带JCR 2025影响因子；专利新增106件（161→<b>267件</b>），逐件打开Google Patents核实、同族只计一件。"],
      ["upd-data","新增数据","竞争对手威胁深挖34家（直接威胁10 / 潜在14 / 间接6 / 暂无4），含核心人员、企业背景、融资股东、产能客户专利与物理守恒筛查；17条技术路线详细档案：统一名称、原理、工艺流程图、化学式、投入产出与污染物、掌握率、真实性三档。"],
@@ -1734,7 +1896,7 @@ document.getElementById("foot").innerHTML=
   +'<p><b>领碳时代 · 我们 vs 外部：CO₂制纳米碳</b> — 只比三种产品：碳纳米管、石墨烯、纳米炭黑。数据快照2026-12-21，每周更新。</p>'
   +'<p><b>看数字先看标签：</b>「我们 · 领碳」暂用已公开口径占位；「外部公开」按证据等级A–E分可信度；「待补充」是明示缺口，不编造；「我们的判断」是判断，不是事实。</p>'
   +'<p><b>汇率（全站统一标注于此，每周更新）：</b>1美元=6.70元人民币、1欧元=7.18元人民币、1加元≈4.80元人民币（2026-12-20当周参考价）。全站价格均为人民币，外币原始数字已按此汇率换算并标「约」。</p>'
-  +'<p>产能分自述与已核实；查不到标「—缺失」，不编造。各覆盖轴未饱和，不代表全球全部收完。引用关键数字前请点「ⓘ溯源」打开原页复核，并确认标签是我们还是外部口径。</p>';
+  +'<p>产能分自述与已核实；查不到标「—缺失」，不编造。带△的是统一标准模型区间（2026-12-21 v1，电价0.56元/度、不含建厂折旧），不是实测，与锚点分开标注。各覆盖轴未饱和，不代表全球全部收完。引用关键数字前请点「ⓘ溯源」打开原页复核，并确认标签是我们还是外部口径。</p>';
 Array.prototype.forEach.call(document.querySelectorAll("[data-foot]"),function(b){
   b.addEventListener("click",function(){showPage(b.getAttribute("data-foot"))});
 });

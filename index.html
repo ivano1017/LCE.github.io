@@ -475,6 +475,77 @@ table.model-table td .num-main{font-weight:800;font-variant-numeric:tabular-nums
 .mtag.pos{background:var(--accent-tint);border-color:var(--accent-line)}
 .mtag.mid{background:var(--amber-tint);color:var(--amber-2);border-color:#ecc9a3}
 
+/* ===== 成本×能耗图：缩放平移 / 分面 / 双排序 ===== */
+.chart-views[hidden],.zoom-ctl[hidden]{display:none !important}
+.chart-toolbar{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin:var(--s3) 0 2px}
+.chart-toolbar .seg{margin:0}
+.chart-toolbar .tb-label{font-size:var(--fs-12);font-weight:800;color:var(--mut)}
+.zoom-ctl{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.zoom-ctl button{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:7px 15px;min-height:40px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.zoom-ctl button:hover{border-color:var(--accent);color:var(--accent-2)}
+.zoom-ctl button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.zoom-hint{font-size:var(--fs-12);color:var(--mut)}
+.scatter-wrap{position:relative;touch-action:none;cursor:grab;border-radius:var(--radius-sm)}
+.scatter-wrap.boxing{cursor:crosshair}
+.scatter-wrap.dragging{cursor:grabbing}
+.scatter-wrap:focus-visible{outline:3px solid #2f9e77;outline-offset:2px}
+.sel-rect{position:absolute;border:2px dashed var(--accent);background:rgba(8,122,91,.12);pointer-events:none;z-index:6}
+.chart-tip{position:absolute;z-index:7;pointer-events:none;background:#10161c;color:#fff;border-radius:10px;
+  padding:9px 12px;font-size:13px;line-height:1.6;max-width:310px;box-shadow:var(--shadow-md);display:none}
+.chart-tip.on{display:block}
+.chart-tip b{font-size:14px}
+.scatter-detail{border:1px solid var(--accent-line);background:#f4faf7;border-radius:var(--radius-sm);
+  padding:10px 14px;margin:var(--s3) 0 0;font-size:var(--fs-14);line-height:1.7}
+.scatter-detail .chip{margin:0 2px}
+svg .pt{cursor:pointer}
+svg .pt:focus{outline:none}
+svg .pt:focus .pt-hit,svg .pt.sel .pt-hit{stroke:var(--accent-2);stroke-width:2.5;fill:rgba(8,122,91,.10)}
+.facet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s3)}
+.facet{border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3) var(--s3) 2px;background:#fff}
+.facet h4{margin:0;font-size:16px}
+.facet .facet-sub{font-size:var(--fs-12);color:var(--mut);margin:0 0 2px}
+.rank-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);margin-top:var(--s3)}
+.rank-panel h4{margin:0 0 2px;font-size:16px}
+.rank-panel .rank-sub{font-size:var(--fs-12);color:var(--mut);margin:0 0 var(--s2)}
+.rank-row{display:grid;grid-template-columns:158px 1fr;gap:var(--s3);align-items:center;
+  padding:4px 8px;border-radius:9px;cursor:pointer;transition:opacity .18s,background .15s}
+.rank-row:hover{background:var(--soft)}
+.rank-row.dim{opacity:.14}
+.rank-row.hl{background:var(--accent-tint);outline:1.5px solid var(--accent-line)}
+.rank-name{font-size:13.5px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.rank-name .rank-val{display:block;font-size:12px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.rank-track{position:relative;height:22px;background:#eef2f5;border-radius:6px}
+.rank-bar{position:absolute;top:5px;height:12px;border-radius:999px;opacity:.88;min-width:5px}
+.rank-mid{position:absolute;top:7px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;border:2px solid #10161c}
+.rank-axis{position:relative;height:20px;margin:2px 8px 0 calc(158px + var(--s3) + 8px);font-size:12px;color:var(--mut)}
+.rank-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ===== 全站表格列头排序 ===== */
+th.sortable{cursor:pointer;user-select:none;-webkit-user-select:none}
+th.sortable:hover{color:var(--accent-2);background:var(--accent-tint)}
+th.sortable:focus-visible{outline:3px solid #2f9e77;outline-offset:-3px}
+th.sortable .sort-arrow{display:inline-block;margin-left:5px;font-size:11px;color:var(--mut-2);font-weight:800}
+th.sortable[aria-sort="ascending"],th.sortable[aria-sort="descending"]{color:var(--accent-2);background:var(--accent-tint)}
+th.sortable[aria-sort="ascending"] .sort-arrow,th.sortable[aria-sort="descending"] .sort-arrow{color:var(--accent-2)}
+
+th.sortable .sort-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;width:100%;
+  text-align:left;cursor:pointer;line-height:inherit}
+th.sortable.num .sort-btn{text-align:right}
+th.sortable .sort-btn:focus-visible{outline:3px solid #2f9e77;outline-offset:2px;border-radius:4px}
+.sort-hint{font-size:var(--fs-12);color:var(--mut);margin:var(--s3) 0 6px}
+.sort-hint b{color:var(--accent-2)}
+
+.overlap-badge{display:inline-block;margin-top:4px;background:var(--amber-tint);color:var(--amber-2);
+  border:1px solid #ecc9a3;border-radius:999px;padding:0 9px;font-size:11.5px;font-weight:800;line-height:1.7;white-space:nowrap}
+.rank-row .overlap-badge{margin:2px 0 0}
+@media (max-width:900px){
+  .facet-grid,.rank-grid{grid-template-columns:1fr}
+  .zoom-ctl{margin-left:0}
+  .rank-row{grid-template-columns:122px 1fr;gap:var(--s2);padding:4px 4px}
+  .rank-axis{margin-left:calc(122px + var(--s2) + 4px)}
+  .zoom-ctl button,.chart-toolbar .seg button{min-height:44px}
+}
+
 </style>
 </head>
 <body>
@@ -914,9 +985,19 @@ function renderOverview(){
   h+='<div class="seg" id="prodSeg">'+D.evalP.map(function(p){return '<button type="button" data-prod="'+esc(p.product)+'" aria-pressed="'+(ovState.prod===p.product)+'">'+esc(p.product)+'（10条）</button>'}).join("")+'</div>';
   h+='<div id="evalTable"></div>';
   /* 散点图：统一标准模型17条 */
-  h+='<h2 class="sec" id="ov-cost">17条路线成本 × 能耗（统一标准模型△）：我们要打的线在哪</h2><p class="sec-note">17条路线用<b>同一把尺</b>算：横轴实际能耗（电+热，度/吨产品）、纵轴综合成本（元/吨，不含建厂折旧、电价0.56元/度），都是对数轴（每格差10倍）。<b>形状=产品</b>：●碳纳米管 ▲石墨烯 ■纳米炭黑 ◆多产品/未定型；<b>颜色=层级</b>，与图例一致。十字线是模型区间（低–高），不是一个点；区间越宽，不确定越大。竖虚线是CO2电解的理论地板9,121度/吨——纯电路线不可能在它左边，光电化学靠光能补差、机械/闪蒸/废料热解不是CO2化学转化，所以能在左边。越靠左下越省电省钱，但产品规格档不同（单壁 vs 多壁、橡胶级 vs 导电级），不能只看位置排名。</p>';
-  h+='<div class="chart-box"><h3>成本 × 能耗散点（△模型区间）：越靠左下，越省电省钱</h3>'
-    +'<p class="tiny" style="margin:0">点图例可只看某一层或某一种产品，再点一次恢复全部。悬停/长按点看区间与置信度。</p>'
+  h+='<h2 class="sec" id="ov-cost">17条路线成本 × 能耗（统一标准模型△）：我们要打的线在哪</h2><p class="sec-note">17条路线用<b>同一把尺</b>算：横轴实际能耗（电+热，度/吨产品）、纵轴综合成本（元/吨，不含建厂折旧、电价0.56元/度），都是对数轴（每格差10倍）。<b>形状=产品</b>：●碳纳米管 ▲石墨烯 ■纳米炭黑 ◆多产品/未定型；<b>颜色=层级</b>，与图例一致。淡十字线是模型区间（低–高），不是一个点；区间越宽，不确定越大。竖虚线是CO2电解的理论地板9,121度/吨——纯电路线不可能在它左边，光电化学靠光能补差、机械/闪蒸/废料热解不是CO2化学转化，所以能在左边。越靠左下越省电省钱，但产品规格档不同（单壁 vs 多壁、橡胶级 vs 导电级），不能只看位置排名。<b>重叠处可以放大看</b>，也可以切换到分产品小图或排序条形图。</p>';
+  h+='<div class="chart-box" id="costChartBox"><h3>成本 × 能耗（△模型区间）：越靠左下，越省电省钱</h3>'
+    +'<div class="chart-toolbar"><span class="tb-label">看法</span><div class="seg" id="costViewSeg" role="group" aria-label="成本能耗图视图切换">'
+    +'<button type="button" data-cview="scatter" aria-pressed="true">散点图（可放大）</button>'
+    +'<button type="button" data-cview="facet" aria-pressed="false">按产品分面</button>'
+    +'<button type="button" data-cview="rank" aria-pressed="false">成本/能耗双排序</button></div>'
+    +'<div class="zoom-ctl" id="zoomCtl" role="group" aria-label="散点图放大位移控制">'
+    +'<button type="button" data-cmode="pan" aria-pressed="true">拖拽平移</button>'
+    +'<button type="button" data-cmode="box" aria-pressed="false">框选放大</button>'
+    +'<button type="button" data-zoom="in" aria-label="放大">＋ 放大</button>'
+    +'<button type="button" data-zoom="out" aria-label="缩小">－ 缩小</button>'
+    +'<button type="button" data-zoom="reset">重置</button></div></div>'
+    +'<p class="tiny" style="margin:2px 0 0">散点图：拖拽平移、滚轮/双指捏合缩放，或切「框选放大」后框住重叠区；点任意路线看区间与置信度。点图例可只看某一层或某一种产品，再点一次恢复全部。</p>'
     +'<div class="chart-legend" id="scatterLegend" role="group" aria-label="散点图筛选图例">'
     +'<button type="button" data-sf="layer:A" aria-pressed="false"><span class="sw" style="background:#087a5b"></span>A层 CO2直接</button>'
     +'<button type="button" data-sf="layer:B" aria-pressed="false"><span class="sw" style="background:#b45309"></span>B层 CO2间接</button>'
@@ -925,8 +1006,11 @@ function renderOverview(){
     +'<button type="button" data-sf="prod:石墨烯" aria-pressed="false">▲ 石墨烯</button>'
     +'<button type="button" data-sf="prod:纳米炭黑" aria-pressed="false">■ 纳米炭黑</button>'
     +'<button type="button" data-sf="prod:多产品/未定型" aria-pressed="false">◆ 多产品/未定型</button></div>'
-    +'<div id="scatter"></div>'
-    +'<p class="figcap"><b>口径：</b>统一标准模型 v1（2026-12-21），17条全上图、无缺格：功能单位1吨明示规格产品，边界原料进厂→产品出厂；能耗为电+热合计（电热分项见下表与第3页），炉法/烃类CVD的热含原料化学能当量；成本五项拆分（电费/热费/原料/耗材/人工维护），不含建设折旧。△是模型区间不是实测，置信度见下表；实测/文献锚点在下表逐行分开标注。规格档不同不硬排名。</p></div>';
+    +'<div class="chart-views" id="scatterView"><div class="scatter-wrap" id="scatterWrap" tabindex="0" aria-label="成本能耗散点图，可拖拽平移、滚轮或双指缩放，方向键平移，加减号缩放，0重置"><div id="scatter"></div><div class="chart-tip" id="scatterTip" role="status"></div><div class="sel-rect" id="selRect" hidden></div></div></div>'
+    +'<div class="chart-views" id="facetView" hidden></div>'
+    +'<div class="chart-views" id="rankView" hidden></div>'
+    +'<div class="scatter-detail" id="scatterDetail"></div>'
+    +'<p class="figcap"><b>我们要打的线：</b>绿框是熔融碳酸盐电解（ELVD）★我们的<b>当前</b>模型区间（能耗11,500–28,000度/吨 × 成本14,985–42,260元/吨）；框左下方的浅绿区才是<b>目标区</b>——能耗与成本都压到区间下限（11,500度/吨、14,985元/吨，虚线）以内。绿框不是已达目标，也不是新目标数，就是同一组区间。<b>口径：</b>统一标准模型 v1（2026-12-21），17条全上图、无缺格：功能单位1吨明示规格产品，边界原料进厂→产品出厂；能耗为电+热合计（电热分项见下表与第3页），炉法/烃类CVD的热含原料化学能当量；成本五项拆分（电费/热费/原料/耗材/人工维护），不含建设折旧。△是模型区间不是实测，置信度见下表；实测/文献锚点在下表逐行分开标注。规格档不同不硬排名。</p></div>';
   h+='<h3 class="sub">17条统一模型表（按成本中点从低到高）：缺实测的格子也给区间</h3>'
    +'<p class="sec-note">每行先看置信度：高/中高的区间可当量级定案，低的只看量级。锚点行是原口径的实测/文献/自述数，与模型△并列、不合并——两者差得多时，档案模型卡里写了为什么（如售价代理、镁一次性消耗、TEA未含人工）。</p>';
   h+='<div id="costTable"></div>';
@@ -968,62 +1052,425 @@ function evalTableHTML(){
   });
   return h+'</tbody></table></div>';
 }
-function scatterSVG(){
-  var W=980,H=600,L=120,R=30,T=44,B=76,PW=W-L-R,PH=H-T-B;
-  var xMin=2.85,xMax=5.65,yMin=3,yMax=5.75; /* log10 */
-  function X(v){return L+(Math.log10(v)-xMin)/(xMax-xMin)*PW}
-  function Y(v){return T+PH-(Math.log10(v)-yMin)/(yMax-yMin)*PH}
-  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="17条路线统一模型成本与能耗散点图">';
-  var tickFmt=function(v){return v>=10000?(v/10000)+"万":fmtN(v)};
-  [1000,10000,100000].forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(T+PH)+'" stroke="#e3e9ef"/><text x="'+X(v)+'" y="'+(T+PH+22)+'" text-anchor="middle" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>'});
-  [1000,10000,100000].forEach(function(v){s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+PW)+'" y2="'+Y(v)+'" stroke="#e3e9ef"/><text x="'+(L-10)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>'});
-  /* CO2电解理论地板 */
-  s+='<line x1="'+X(9121)+'" y1="'+T+'" x2="'+X(9121)+'" y2="'+(T+PH)+'" stroke="#087a5b" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>';
-  s+='<text x="'+(X(9121)+6)+'" y="'+(T+14)+'" font-size="12.5" font-weight="700" fill="#065f46">CO₂电解理论地板 9,121度/吨</text>';
-  s+='<text x="'+(L+14)+'" y="'+(T+PH-12)+'" font-size="13" font-weight="700" fill="#065f46">← 省电又省钱</text>';
-  s+='<text x="'+(L+PW-10)+'" y="'+(T+16)+'" text-anchor="end" font-size="13" font-weight="700" fill="#8f1d13">贵且耗电 →</text>';
-  s+='<text x="'+(L+PW/2)+'" y="'+(H-14)+'" text-anchor="middle" font-size="14" font-weight="700">实际能耗△ 电+热（度/吨，对数轴）→ 越左越省电</text>';
-  s+='<text x="'+L+'" y="'+(T-12)+'" font-size="13.5" font-weight="700">综合成本△（元/吨）↑</text>';
-  function shape(prod,cx,cy,color,r){
-    r=r||9;
-    if(prod==="碳纳米管")return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
-    if(prod==="石墨烯")return '<path d="M'+cx+' '+(cy-r-2)+' L'+(cx+r+2)+' '+(cy+r)+' L'+(cx-r-2)+' '+(cy+r)+' Z" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
-    if(prod==="纳米炭黑")return '<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
-    return '<path d="M'+cx+' '+(cy-r-3)+' L'+(cx+r+3)+' '+cy+' L'+cx+' '+(cy+r+3)+' L'+(cx-r-3)+' '+cy+' Z" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
-  }
-  /* 标签偏移 [dx,dy,anchor]，按模型区间中心手工避让 */
-  var labelOff={"molten-carbonate":[-16,30,"end"],"molten-salt-chloride":[-16,-24,"end"],
-    "aqueous-electrochem":[24,-36,"start"],"photoelectrochemical":[0,-26,"middle"],
-    "plasma-co2":[16,-30,"start"],"catalytic-conversion":[-18,-40,"end"],
-    "magnesiothermic":[-16,-28,"end"],"cvd-co2":[18,6,"start"],
-    "mechano-chemical":[0,-42,"middle"],"co2-methanation-pyrolysis":[16,42,"start"],
-    "cvd-hydrocarbon":[-16,4,"end"],"arc-laser":[-16,-20,"end"],
-    "pyrolysis-waste":[16,4,"start"],"graphene-exfoliation":[16,32,"start"],
-    "graphene-hummers":[-16,-18,"end"],"flash-joule":[16,30,"start"],
-    "carbon-black-furnace":[16,4,"start"]};
-  MODEL_ORDER.forEach(function(slug){
-    var m=MODEL[slug],en=m.totalEnergyKwhPerT,co=m.costYuanPerT,color=LAYER_COLOR[m.layer];
-    var cx=X(Math.sqrt(en[0]*en[1])),cy=Y(Math.sqrt(co[0]*co[1]));
-    var tip=m.name+"（"+m.product+"）· "+LAYER_NAME[m.layer]+"｜能耗△"+mRange(en)+" 度/吨（电"+mRange(m.elecKwhPerT)+"）｜成本△"+mRange(co)+" 元/吨｜绿电净足迹△"+mRange(m.carbonFootprintNetKgPerT["绿电"])+" kg/吨｜置信度"+m.conf;
-    s+='<g class="pt" data-layer="'+m.layer+'" data-prod="'+esc(m.prodCat)+'"><title>'+esc(tip)+'</title>';
-    s+='<line x1="'+X(en[0])+'" y1="'+cy+'" x2="'+X(en[1])+'" y2="'+cy+'" stroke="'+color+'" stroke-width="2.5" opacity=".45"/>';
-    s+='<line x1="'+cx+'" y1="'+Y(co[0])+'" x2="'+cx+'" y2="'+Y(co[1])+'" stroke="'+color+'" stroke-width="2.5" opacity=".45"/>';
-    s+='<circle class="pt-hit" cx="'+cx+'" cy="'+cy+'" r="17" fill="transparent"/>';
-    s+=shape(m.prodCat,cx,cy,color,slug==="molten-carbonate"?11:9);
-    if(slug==="molten-carbonate")s+='<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="none" stroke="#065f46" stroke-width="2.2"/>';
-    var o=labelOff[slug]||[14,-12,"start"];
-    s+='<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" text-anchor="'+o[2]+'" font-size="'+(slug==="molten-carbonate"?14:12.5)+'" font-weight="700" fill="#101418" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">'+esc(m.short)+(slug==="molten-carbonate"?" ★我们":"")+'</text>';
+/* ===== 成本×能耗：可缩放散点 + 产品分面 + 双排序条形（数据不变，仅展示） ===== */
+var COST_HOME={x:[2.85,5.65],y:[3,5.75]};
+var COST_GEO={W:980,H:600,L:108,R:28,T:52,B:78};
+var costState={x:COST_HOME.x.slice(),y:COST_HOME.y.slice(),mode:"pan",filter:null,view:"scatter",sel:"molten-carbonate"};
+function logMid(a){return Math.sqrt(a[0]*a[1])}
+function tickFmt(v){return v>=10000?(v/10000)+"万":fmtN(v)}
+function shapeSVG(prod,cx,cy,color,r){
+  r=r||9;
+  if(prod==="碳纳米管")return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
+  if(prod==="石墨烯")return '<path d="M'+cx+' '+(cy-r-2)+' L'+(cx+r+2)+' '+(cy+r)+' L'+(cx-r-2)+' '+(cy+r)+' Z" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
+  if(prod==="纳米炭黑")return '<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
+  return '<path d="M'+cx+' '+(cy-r-3)+' L'+(cx+r+3)+' '+cy+' L'+cx+' '+(cy+r+3)+' L'+(cx-r-3)+' '+cy+' Z" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
+}
+function routeTip(m){
+  return m.name+"（"+m.product+"）· "+LAYER_NAME[m.layer]+"｜能耗△"+mRange(m.totalEnergyKwhPerT)+" 度/吨（电"+mRange(m.elecKwhPerT)+"）｜成本△"+mRange(m.costYuanPerT)+" 元/吨｜绿电净足迹△"+mRange(m.carbonFootprintNetKgPerT["绿电"])+" kg/吨｜置信度"+m.conf;
+}
+function labelTextW(s,fs){
+  var w=0; for(var i=0;i<s.length;i++) w+= s.charCodeAt(i)>255? fs : fs*0.58;
+  return w+6;
+}
+/* 标签防重叠：按优先级贪心选位，候选为多方向多距离，避开已放标签与点位；放不下则隐藏（悬停/点按仍可见） */
+function placeLabels(pts,bounds,reserved){
+  var dirs=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0.5,-1],[-0.5,-1],[0.5,1],[-0.5,1],[1,-0.45],[-1,-0.45],[1,0.45],[-1,0.45]];
+  var dists=[24,40,58,80,104];
+  var placed=(reserved||[]).slice(),out={};
+  var order=pts.slice().sort(function(a,b){return b.prio-a.prio});
+  order.forEach(function(p){
+    var w=labelTextW(p.label,p.fs),h=p.fs+5,best=null;
+    dists.forEach(function(d,di){
+      dirs.forEach(function(dir){
+        var len=Math.sqrt(dir[0]*dir[0]+dir[1]*dir[1]);
+        var cx=p.cx+dir[0]/len*(d+w*0.32), cy=p.cy+dir[1]/len*(d*0.72+8);
+        cx=Math.max(bounds.x0+w/2,Math.min(bounds.x1-w/2,cx));
+        cy=Math.max(bounds.y0+h/2,Math.min(bounds.y1-h/2,cy));
+        var box={x0:cx-w/2,x1:cx+w/2,y0:cy-h/2,y1:cy+h/2};
+        var score=di*90+Math.abs(cx-p.cx)*0.25+Math.abs(cy-p.cy)*0.25;
+        placed.forEach(function(q){
+          var ox=Math.min(box.x1,q.x1)-Math.max(box.x0,q.x0);
+          var oy=Math.min(box.y1,q.y1)-Math.max(box.y0,q.y0);
+          if(ox>0&&oy>0)score+=ox*oy*3;
+        });
+        pts.forEach(function(q){
+          if(q===p)return;
+          if(q.cx>box.x0-9&&q.cx<box.x1+9&&q.cy>box.y0-9&&q.cy<box.y1+9)score+=2600;
+        });
+        if(!best||score<best.score)best={cx:cx,cy:cy,box:box,score:score};
+      });
+    });
+    var overlap=0;
+    placed.forEach(function(q){
+      var ox=Math.min(best.box.x1,q.x1)-Math.max(best.box.x0,q.x0);
+      var oy=Math.min(best.box.y1,q.y1)-Math.max(best.box.y0,q.y0);
+      if(ox>0&&oy>0)overlap+=ox*oy;
+    });
+    var show=p.prio>=100||overlap<(best.box.x1-best.box.x0)*(best.box.y1-best.box.y0)*0.42;
+    if(show)placed.push(best.box);
+    out[p.slug]={x:best.cx,y:best.cy,show:show};
+  });
+  return out;
+}
+function costPoints(X,Y,fs){
+  return MODEL_ORDER.map(function(slug){
+    var m=MODEL[slug];
+    return {slug:slug,m:m,cx:X(logMid(m.totalEnergyKwhPerT)),cy:Y(logMid(m.costYuanPerT)),
+      label:slug==="molten-carbonate"?"★我们 ELVD":m.short,fs:slug==="molten-carbonate"?fs+1.5:fs,
+      prio:slug==="molten-carbonate"?100:(m.conf==="高"||m.conf==="中高"?60:40)};
+  });
+}
+function pointsSVG(pts,labels,X,Y){
+  var s="";
+  pts.forEach(function(p){
+    var m=p.m,en=m.totalEnergyKwhPerT,co=m.costYuanPerT,color=LAYER_COLOR[m.layer];
+    s+='<g class="pt'+(costState.sel===p.slug?" sel":"")+'" data-slug="'+p.slug+'" data-layer="'+m.layer+'" data-prod="'+esc(m.prodCat)+'" tabindex="0" role="button" aria-label="'+esc(routeTip(m))+'"><title>'+esc(routeTip(m))+'</title>';
+    s+='<line x1="'+X(en[0])+'" y1="'+p.cy+'" x2="'+X(en[1])+'" y2="'+p.cy+'" stroke="'+color+'" stroke-width="1.6" opacity=".20"/>';
+    s+='<line x1="'+p.cx+'" y1="'+Y(co[0])+'" x2="'+p.cx+'" y2="'+Y(co[1])+'" stroke="'+color+'" stroke-width="1.6" opacity=".20"/>';
+    s+='<circle class="pt-hit" cx="'+p.cx+'" cy="'+p.cy+'" r="17" fill="transparent"/>';
+    s+=shapeSVG(m.prodCat,p.cx,p.cy,color,p.slug==="molten-carbonate"?11:9);
+    if(p.slug==="molten-carbonate")s+='<circle cx="'+p.cx+'" cy="'+p.cy+'" r="16" fill="none" stroke="#065f46" stroke-width="2.4"/>';
+    var lb=labels[p.slug];
+    if(lb&&lb.show){
+      var dx=lb.x-p.cx,dy=lb.y-p.cy;
+      if(Math.sqrt(dx*dx+dy*dy)>34)
+        s+='<line x1="'+p.cx+'" y1="'+p.cy+'" x2="'+lb.x+'" y2="'+lb.y+'" stroke="#7d8b97" stroke-width="1" opacity=".55"/>';
+      s+='<text x="'+lb.x+'" y="'+(lb.y+p.fs*0.36)+'" text-anchor="middle" font-size="'+p.fs+'" font-weight="700" fill="'+(p.slug==="molten-carbonate"?"#065f46":"#101418")+'" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none">'+esc(p.label)+'</text>';
+    }
     s+='</g>';
   });
+  return s;
+}
+function elvdZoneSVG(X,Y,plot,label){
+  var m=MODEL["molten-carbonate"],en=m.totalEnergyKwhPerT,co=m.costYuanPerT;
+  var x0=X(en[0]),x1=X(en[1]),y0=Y(co[1]),y1=Y(co[0]);
+  var s='<rect x="'+plot.x0+'" y="'+y1+'" width="'+Math.max(0,x0-plot.x0)+'" height="'+Math.max(0,plot.y1-y1)+'" fill="rgba(8,122,91,.07)"/>';
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="rgba(8,122,91,.13)" stroke="#065f46" stroke-width="2" stroke-dasharray="7 4" rx="4"/>';
+  s+='<line x1="'+plot.x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y1+'" stroke="#065f46" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>';
+  s+='<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+plot.y1+'" stroke="#065f46" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>';
+  if(label){
+    s+='<text x="'+x0+'" y="'+(y0-7)+'" font-size="12.5" font-weight="800" fill="#065f46" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">★我们 ELVD 当前模型区间</text>';
+    s+='<text x="'+(plot.x0+10)+'" y="'+(y1+20)+'" font-size="12.5" font-weight="800" fill="#065f46" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">↙ 目标区：能耗与成本都低于区间下限</text>';
+  }
+  return s;
+}
+function scatterSVG(){
+  var G=COST_GEO,PW=G.W-G.L-G.R,PH=G.H-G.T-G.B;
+  var xd=costState.x,yd=costState.y;
+  function X(v){return G.L+(Math.log10(v)-xd[0])/(xd[1]-xd[0])*PW}
+  function Y(v){return G.T+PH-(Math.log10(v)-yd[0])/(yd[1]-yd[0])*PH}
+  var plot={x0:G.L,x1:G.L+PW,y0:G.T,y1:G.T+PH};
+  var s='<svg viewBox="0 0 '+G.W+' '+G.H+'" role="img" aria-label="17条路线统一模型成本与能耗散点图，可缩放平移">';
+  s+='<defs><clipPath id="costClip"><rect x="'+plot.x0+'" y="'+plot.y0+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+  s+='<rect x="'+plot.x0+'" y="'+plot.y0+'" width="'+PW+'" height="'+PH+'" fill="#fbfcfd" stroke="#d9e0e7"/>';
+  [1000,2000,5000,10000,20000,50000,100000,200000,500000].forEach(function(v){
+    var major=(v===1000||v===10000||v===100000);
+    if(Math.log10(v)>=xd[0]&&Math.log10(v)<=xd[1])
+      s+='<line x1="'+X(v)+'" y1="'+plot.y0+'" x2="'+X(v)+'" y2="'+plot.y1+'" stroke="'+(major?"#dbe3ea":"#eef2f5")+'"/><text x="'+X(v)+'" y="'+(plot.y1+22)+'" text-anchor="middle" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>';
+    if(Math.log10(v)>=yd[0]&&Math.log10(v)<=yd[1])
+      s+='<line x1="'+plot.x0+'" y1="'+Y(v)+'" x2="'+plot.x1+'" y2="'+Y(v)+'" stroke="'+(major?"#dbe3ea":"#eef2f5")+'"/><text x="'+(plot.x0-10)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>';
+  });
+  s+='<g clip-path="url(#costClip)">';
+  s+=elvdZoneSVG(X,Y,plot,true);
+  if(9121>=Math.pow(10,xd[0])&&9121<=Math.pow(10,xd[1])){
+    s+='<line x1="'+X(9121)+'" y1="'+plot.y0+'" x2="'+X(9121)+'" y2="'+plot.y1+'" stroke="#087a5b" stroke-width="1.4" stroke-dasharray="6 5" opacity=".55"/>';
+    s+='<text x="'+(X(9121)+6)+'" y="'+(plot.y0+15)+'" font-size="12" font-weight="700" fill="#065f46" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">CO₂电解理论地板 9,121度/吨</text>';
+  }
+  var pts=costPoints(X,Y,12.5);
+  var em=MODEL["molten-carbonate"];
+  var reserved=[
+    {x0:X(em.totalEnergyKwhPerT[0])-4,x1:X(em.totalEnergyKwhPerT[0])+196,y0:Y(em.costYuanPerT[1])-24,y1:Y(em.costYuanPerT[1])-2},
+    {x0:plot.x0+6,x1:plot.x0+272,y0:Y(em.costYuanPerT[0])+6,y1:Y(em.costYuanPerT[0])+26},
+    {x0:X(9121)+2,x1:X(9121)+196,y0:plot.y0+2,y1:plot.y0+22}];
+  var labels=placeLabels(pts,plot,reserved);
+  s+=pointsSVG(pts,labels,X,Y);
+  s+='</g>';
+  s+='<text x="'+(plot.x0+14)+'" y="'+(plot.y1-12)+'" font-size="13" font-weight="700" fill="#065f46">← 省电又省钱</text>';
+  s+='<text x="'+(plot.x1-10)+'" y="'+(plot.y0+16)+'" text-anchor="end" font-size="13" font-weight="700" fill="#8f1d13">贵且耗电 →</text>';
+  s+='<text x="'+(G.L+PW/2)+'" y="'+(G.H-14)+'" text-anchor="middle" font-size="14" font-weight="700">实际能耗△ 电+热（度/吨，对数轴）→ 越左越省电</text>';
+  s+='<text x="'+G.L+'" y="'+(G.T-14)+'" font-size="13.5" font-weight="700">综合成本△（元/吨）↑</text>';
+  var zoomed=Math.abs((xd[1]-xd[0])-(COST_HOME.x[1]-COST_HOME.x[0]))>0.01;
+  s+='<text x="'+plot.x1+'" y="'+(G.T-14)+'" text-anchor="end" font-size="12.5" fill="#5a6a77">'+(zoomed?"已放大 · 点「重置」回全图":"全图")+'</text>';
   return s+'</svg>';
+}
+function facetSVG(prod){
+  var W=470,H=386,L=62,R=14,T=30,B=50,PW=W-L-R,PH=H-T-B;
+  var xd=COST_HOME.x,yd=COST_HOME.y;
+  function X(v){return L+(Math.log10(v)-xd[0])/(xd[1]-xd[0])*PW}
+  function Y(v){return T+PH-(Math.log10(v)-yd[0])/(yd[1]-yd[0])*PH}
+  var plot={x0:L,x1:L+PW,y0:T,y1:T+PH};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(prod)+'路线成本与能耗分面图">';
+  s+='<defs><clipPath id="facetClip-'+esc(prod)+'"><rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+  s+='<rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'" fill="#fbfcfd" stroke="#d9e0e7"/>';
+  [1000,10000,100000].forEach(function(v){
+    s+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(T+PH)+'" stroke="#e3e9ef"/><text x="'+X(v)+'" y="'+(T+PH+20)+'" text-anchor="middle" font-size="12" fill="#45525f">'+tickFmt(v)+'</text>';
+    s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+PW)+'" y2="'+Y(v)+'" stroke="#e3e9ef"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#45525f">'+tickFmt(v)+'</text>';
+  });
+  s+='<g clip-path="url(#facetClip-'+esc(prod)+')">';
+  if(prod==="碳纳米管")s+=elvdZoneSVG(X,Y,plot,true);
+  s+='<line x1="'+X(9121)+'" y1="'+T+'" x2="'+X(9121)+'" y2="'+(T+PH)+'" stroke="#087a5b" stroke-width="1.2" stroke-dasharray="5 4" opacity=".5"/>';
+  var pts=costPoints(X,Y,12).filter(function(p){return p.m.prodCat===prod});
+  var em2=MODEL["molten-carbonate"];
+  var res2=prod==="碳纳米管"?[
+    {x0:X(em2.totalEnergyKwhPerT[0])-4,x1:X(em2.totalEnergyKwhPerT[0])+190,y0:Y(em2.costYuanPerT[1])-24,y1:Y(em2.costYuanPerT[1])-2},
+    {x0:plot.x0+6,x1:plot.x0+262,y0:Y(em2.costYuanPerT[0])+6,y1:Y(em2.costYuanPerT[0])+26}]:[];
+  var labels=placeLabels(pts,plot,res2);
+  s+=pointsSVG(pts,labels,X,Y);
+  s+='</g>';
+  s+='<text x="'+(L+PW/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12.5" font-weight="700">能耗△（度/吨）→</text>';
+  s+='<text x="'+L+'" y="'+(T-10)+'" font-size="12.5" font-weight="700">成本△（元/吨）↑</text>';
+  return s+'</svg>';
+}
+function facetHTML(){
+  var prods=[["碳纳米管","●"],["石墨烯","▲"],["纳米炭黑","■"]];
+  var h='<div class="facet-grid">'+prods.map(function(pr){
+    var n=MODEL_ORDER.filter(function(s){return MODEL[s].prodCat===pr[0]}).length;
+    return '<div class="facet"><h4>'+pr[1]+' '+pr[0]+'（'+n+'条）</h4>'
+      +'<p class="facet-sub">与散点图同一坐标范围，可直接横向比；淡十字为区间。</p>'+facetSVG(pr[0])+'</div>';
+  }).join("")+'</div>';
+  var multi=MODEL_ORDER.filter(function(s){return MODEL[s].prodCat==="多产品/未定型"});
+  h+='<p class="figcap"><b>◆ 多产品/未定型 '+multi.length+'条</b>（产物未定型，不硬塞进上面三图，数值照列）：'
+    +multi.map(function(s){var m=MODEL[s];return esc(m.short)+' 能耗△'+mRange(m.totalEnergyKwhPerT)+' 度/吨 · 成本△'+mRange(m.costYuanPerT)+' 元/吨 · 置信度'+esc(m.conf)}).join("；")
+    +'。在散点图与双排序视图里这 '+multi.length+' 条照常上图。</p>';
+  return h;
+}
+function rankPanel(title,sub,key,unit,dom){
+  var rows=MODEL_ORDER.slice().sort(function(a,b){return logMid(MODEL[a][key])-logMid(MODEL[b][key])});
+  function pct(v){return (Math.log10(v)-dom[0])/(dom[1]-dom[0])*100}
+  var h='<div class="rank-panel"><h4>'+title+'</h4><p class="rank-sub">'+sub+'</p>';
+  h+=rows.map(function(slug,i){
+    var m=MODEL[slug],a=m[key],color=slug==="molten-carbonate"?"#065f46":LAYER_COLOR[m.layer];
+    var prev=i>0?MODEL[rows[i-1]][key]:null,next=i<rows.length-1?MODEL[rows[i+1]][key]:null;
+    var overlap=(prev&&a[0]<=prev[1]&&prev[0]<=a[1])||(next&&a[0]<=next[1]&&next[0]<=a[1]);
+    return '<div class="rank-row'+(slug==="molten-carbonate"?" hl":"")+'" data-slug="'+slug+'" data-layer="'+m.layer+'" data-prod="'+esc(m.prodCat)+'" tabindex="0" role="button" title="'+esc(routeTip(m))+'" aria-label="'+esc(routeTip(m))+'">'
+      +'<div class="rank-name">'+(i+1)+'. '+esc(m.short)+(slug==="molten-carbonate"?" ★我们":"")
+      +'<span class="rank-val">'+mRange(a)+' '+unit+'</span>'
+      +(overlap?'<span class="overlap-badge">区间重叠、名次不确定</span>':"")+'</div>'
+      +'<div class="rank-track"><div class="rank-bar" style="left:'+pct(a[0])+'%;width:'+Math.max(1.2,pct(a[1])-pct(a[0]))+'%;background:'+color+'"></div>'
+      +'<div class="rank-mid" style="left:'+pct(logMid(a))+'%"></div></div></div>';
+  }).join("");
+  h+='<div class="rank-axis">'+[1000,10000,100000].map(function(v){
+    return '<span style="left:'+pct(v)+'%">'+tickFmt(v)+'</span>'}).join("")+'</div></div>';
+  return h;
+}
+function rankHTML(){
+  return '<div class="rank-grid">'
+    +rankPanel("按成本排序：谁最便宜","综合成本△区间条（元/吨，对数轴），按区间中点排序、白点为中点；区间与相邻行重叠的标「名次不确定」，不制造假精确名次。从上到下越来越贵。","costYuanPerT","元/吨",[3,5.65])
+    +rankPanel("按能耗排序：谁最省电","实际能耗△区间条（电+热，度/吨，对数轴），按区间中点排序、白点为中点；区间与相邻行重叠的标「名次不确定」。从上到下越来越耗电。","totalEnergyKwhPerT","度/吨",[2.85,5.55])
+    +'</div><p class="figcap"><b>怎么读：</b>名次只按区间中点排，是量级顺序、不是精确名次：区间条与相邻行重叠（带「区间重叠、名次不确定」标）的，真实顺序可能互换，看条的重叠程度判断。同一条路线在两张表里的名次差，就是「便宜但耗电」或「省电但贵」。条越长，不确定越大（多为置信度低的路线）；★我们 ELVD 两表都高亮。规格档不同，名次只作量级参考。</p>';
+}
+function applyCostFilter(){
+  var f=costState.filter,parts=f?f.split(":"):null;
+  Array.prototype.forEach.call(document.querySelectorAll("#costChartBox .pt, #costChartBox .rank-row"),function(g){
+    var show=!parts||g.getAttribute(parts[0]==="layer"?"data-layer":"data-prod")===parts[1];
+    g.classList.toggle("dim",!show);
+  });
+}
+function showRouteDetail(slug){
+  var m=MODEL[slug]; if(!m)return;
+  costState.sel=slug;
+  document.getElementById("scatterDetail").innerHTML=
+    '<b>'+esc(m.name)+'</b>'+(slug==="molten-carbonate"?' <span class="chip tag-us">★我们</span>':"")
+    +' '+layerChip(m.layer)+' <span class="chip '+PROD_CHIP[m.prodCat]+'">'+esc(m.prodCat)+'</span> '+confChip(m.conf)
+    +'<br>能耗△ <b>'+mRange(m.totalEnergyKwhPerT)+' 度/吨</b>（电 '+mRange(m.elecKwhPerT)+'）· 成本△ <b>'+mRange(m.costYuanPerT)+' 元/吨</b>'
+    +' · 绿电净足迹△ '+mRange(m.carbonFootprintNetKgPerT["绿电"])+' kg/吨'
+    +(slug==="molten-carbonate"?'<br>绿框是当前模型区间；左下浅绿区为目标区——能耗与成本都压到下限（11,500度/吨、14,985元/吨）以内，就是我们要打的线。':"");
+  Array.prototype.forEach.call(document.querySelectorAll("#costChartBox .pt"),function(g){
+    g.classList.toggle("sel",g.getAttribute("data-slug")===slug)});
+}
+function clampCostDomain(){
+  [["x",2.55,5.95,COST_HOME.x],["y",2.75,6.05,COST_HOME.y]].forEach(function(cfg){
+    var d=costState[cfg[0]],span=d[1]-d[0],maxSpan=(cfg[3][1]-cfg[3][0])*1.12;
+    span=Math.max(0.32,Math.min(maxSpan,span));
+    var mid=(d[0]+d[1])/2; d[0]=mid-span/2; d[1]=mid+span/2;
+    if(d[0]<cfg[1]){d[1]+=cfg[1]-d[0];d[0]=cfg[1]}
+    if(d[1]>cfg[2]){d[0]-=d[1]-cfg[2];d[1]=cfg[2]}
+  });
+}
+function renderScatter(){
+  document.getElementById("scatter").innerHTML=scatterSVG();
+  applyCostFilter();
+}
+function zoomCostAt(sx,sy,factor){
+  var G=COST_GEO,PW=G.W-G.L-G.R,PH=G.H-G.T-G.B;
+  var fx=(sx-G.L)/PW, fy=(sy-G.T)/PH;
+  ["x","y"].forEach(function(k){
+    var d=costState[k],span=d[1]-d[0],f=(k==="x"?fx:1-fy);
+    var anchor=d[0]+f*span,newSpan=span*factor;
+    d[0]=anchor-f*newSpan; d[1]=d[0]+newSpan;
+  });
+  clampCostDomain(); renderScatter();
+}
+function initCostChart(){
+  renderScatter();
+  document.getElementById("facetView").innerHTML=facetHTML();
+  document.getElementById("rankView").innerHTML=rankHTML();
+  applyCostFilter();
+  showRouteDetail("molten-carbonate");
+  var box=document.getElementById("costChartBox");
+  document.getElementById("costViewSeg").addEventListener("click",function(e){
+    var b=e.target.closest("[data-cview]"); if(!b)return;
+    costState.view=b.getAttribute("data-cview");
+    Array.prototype.forEach.call(this.querySelectorAll("[data-cview]"),function(x){
+      x.setAttribute("aria-pressed",x===b)});
+    document.getElementById("scatterView").hidden=costState.view!=="scatter";
+    document.getElementById("facetView").hidden=costState.view!=="facet";
+    document.getElementById("rankView").hidden=costState.view!=="rank";
+    document.getElementById("zoomCtl").hidden=costState.view!=="scatter";
+    applyCostFilter();
+  });
+  document.getElementById("zoomCtl").addEventListener("click",function(e){
+    var mb=e.target.closest("[data-cmode]"),zb=e.target.closest("[data-zoom]");
+    if(mb){
+      costState.mode=mb.getAttribute("data-cmode");
+      Array.prototype.forEach.call(this.querySelectorAll("[data-cmode]"),function(x){
+        x.setAttribute("aria-pressed",x===mb)});
+      document.getElementById("scatterWrap").classList.toggle("boxing",costState.mode==="box");
+    }
+    if(zb){
+      var G=COST_GEO,cx=G.L+(G.W-G.L-G.R)/2,cy=G.T+(G.H-G.T-G.B)/2,z=zb.getAttribute("data-zoom");
+      if(z==="reset"){costState.x=COST_HOME.x.slice();costState.y=COST_HOME.y.slice();renderScatter()}
+      else zoomCostAt(cx,cy,z==="in"?0.62:1/0.62);
+    }
+  });
+  document.getElementById("scatterLegend").addEventListener("click",function(e){
+    var b=e.target.closest("[data-sf]"); if(!b)return;
+    var v=b.getAttribute("data-sf");
+    costState.filter=(costState.filter===v)?null:v;
+    Array.prototype.forEach.call(this.querySelectorAll("[data-sf]"),function(x){
+      x.setAttribute("aria-pressed",x.getAttribute("data-sf")===costState.filter)});
+    applyCostFilter();
+  });
+  /* 点选路线（三种视图通用）；拖拽刚结束的那次点击不触发 */
+  var suppressClickUntil=0;
+  box.addEventListener("click",function(e){
+    if(Date.now()<suppressClickUntil)return;
+    var g=e.target.closest("[data-slug]"); if(g)showRouteDetail(g.getAttribute("data-slug"));
+  });
+  box.addEventListener("keydown",function(e){
+    var g=e.target.closest?e.target.closest("[data-slug]"):null;
+    if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showRouteDetail(g.getAttribute("data-slug"))}
+  });
+  var wrap=document.getElementById("scatterWrap"),tip=document.getElementById("scatterTip"),sel=document.getElementById("selRect");
+  function toSVG(ev){
+    var r=wrap.getBoundingClientRect();
+    return {x:(ev.clientX-r.left)/r.width*COST_GEO.W,y:(ev.clientY-r.top)/r.height*COST_GEO.H,
+            px:ev.clientX-r.left,py:ev.clientY-r.top,rw:r.width,rh:r.height};
+  }
+  /* 悬停提示（桌面）；触摸靠点按详情条 */
+  wrap.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse"||drag)return;
+    var g=e.target.closest?e.target.closest(".pt"):null;
+    if(!g){tip.classList.remove("on");return}
+    var m=MODEL[g.getAttribute("data-slug")];
+    tip.innerHTML='<b>'+esc(m.short)+(m.slug==="molten-carbonate"?" ★我们":"")+'</b><br>能耗△ '+mRange(m.totalEnergyKwhPerT)+' 度/吨 · 成本△ '+mRange(m.costYuanPerT)+' 元/吨<br>'+esc(LAYER_NAME[m.layer])+' · '+esc(m.prodCat)+' · 置信度'+esc(m.conf);
+    var p=toSVG(e),r=wrap.getBoundingClientRect();
+    tip.classList.add("on");
+    var tw=tip.offsetWidth,th=tip.offsetHeight;
+    tip.style.left=Math.max(4,Math.min(r.width-tw-4,p.px+16))+"px";
+    tip.style.top=Math.max(4,Math.min(r.height-th-4,p.py-th-12))+"px";
+  });
+  wrap.addEventListener("pointerleave",function(){tip.classList.remove("on")});
+  /* 拖拽平移 / 框选放大 / 双指捏合 */
+  var pointers={},drag=null,pinch=null;
+  wrap.addEventListener("pointerdown",function(e){
+    wrap.setPointerCapture(e.pointerId);
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    tip.classList.remove("on");
+    if(Object.keys(pointers).length===2){
+      var ps=Object.keys(pointers).map(function(k){return pointers[k]});
+      pinch={d:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),
+             mx:(ps[0].x+ps[1].x)/2,my:(ps[0].y+ps[1].y)/2,
+             x:costState.x.slice(),y:costState.y.slice()};
+      drag=null; sel.hidden=true;
+    }else{
+      var p=toSVG(e);
+      drag={sx:p.x,sy:p.y,px:p.px,py:p.py,x:costState.x.slice(),y:costState.y.slice(),moved:false};
+      wrap.classList.add("dragging");
+    }
+  });
+  wrap.addEventListener("pointermove",function(e){
+    if(!(e.pointerId in pointers))return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var G=COST_GEO,PW=G.W-G.L-G.R,PH=G.H-G.T-G.B;
+    if(pinch&&Object.keys(pointers).length>=2){
+      var ps=Object.keys(pointers).map(function(k){return pointers[k]});
+      var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+      var mx=(ps[0].x+ps[1].x)/2,my=(ps[0].y+ps[1].y)/2;
+      costState.x=pinch.x.slice(); costState.y=pinch.y.slice();
+      var fake={clientX:mx,clientY:my},p=toSVG(fake);
+      zoomCostAt(p.x,p.y,pinch.d/Math.max(20,d));
+      suppressClickUntil=Date.now()+250;
+      return;
+    }
+    if(!drag)return;
+    var p2=toSVG(e);
+    if(Math.abs(p2.x-drag.sx)+Math.abs(p2.y-drag.sy)>4)drag.moved=true;
+    if(!drag.moved)return;
+    if(costState.mode==="box"){
+      sel.hidden=false;
+      sel.style.left=Math.min(drag.px,p2.px)+"px"; sel.style.top=Math.min(drag.py,p2.py)+"px";
+      sel.style.width=Math.abs(p2.px-drag.px)+"px"; sel.style.height=Math.abs(p2.py-drag.py)+"px";
+    }else{
+      var dx=(p2.x-drag.sx)/PW*(drag.x[1]-drag.x[0]);
+      var dy=(p2.y-drag.sy)/PH*(drag.y[1]-drag.y[0]);
+      costState.x=[drag.x[0]-dx,drag.x[1]-dx];
+      costState.y=[drag.y[0]+dy,drag.y[1]+dy];
+      clampCostDomain(); renderScatter();
+    }
+  });
+  function endPointer(e){
+    delete pointers[e.pointerId];
+    if(Object.keys(pointers).length<2)pinch=null;
+    if(!drag)return;
+    var G=COST_GEO,PW=G.W-G.L-G.R,PH=G.H-G.T-G.B,p=toSVG(e);
+    if(drag.moved){
+      suppressClickUntil=Date.now()+250;
+      if(costState.mode==="box"){
+        sel.hidden=true;
+        var x0=Math.max(G.L,Math.min(drag.sx,p.x)),x1=Math.min(G.L+PW,Math.max(drag.sx,p.x));
+        var y0=Math.max(G.T,Math.min(drag.sy,p.y)),y1=Math.min(G.T+PH,Math.max(drag.sy,p.y));
+        if(x1-x0>24&&y1-y0>24){
+          var xd=costState.x,yd=costState.y;
+          costState.x=[xd[0]+(x0-G.L)/PW*(xd[1]-xd[0]),xd[0]+(x1-G.L)/PW*(xd[1]-xd[0])];
+          costState.y=[yd[0]+(1-(y1-G.T)/PH)*(yd[1]-yd[0]),yd[0]+(1-(y0-G.T)/PH)*(yd[1]-yd[0])];
+          clampCostDomain(); renderScatter();
+        }
+      }
+    }
+    drag=null; wrap.classList.remove("dragging");
+  }
+  wrap.addEventListener("pointerup",endPointer);
+  wrap.addEventListener("pointercancel",endPointer);
+  wrap.addEventListener("wheel",function(e){
+    e.preventDefault();
+    var p=toSVG(e);
+    zoomCostAt(p.x,p.y,Math.exp(e.deltaY*0.0016));
+  },{passive:false});
+  wrap.addEventListener("dblclick",function(e){
+    var p=toSVG(e); zoomCostAt(p.x,p.y,0.55);
+  });
+  wrap.addEventListener("keydown",function(e){
+    var G=COST_GEO,cx=G.L+(G.W-G.L-G.R)/2,cy=G.T+(G.H-G.T-G.B)/2;
+    var sx=(costState.x[1]-costState.x[0])*0.1,sy=(costState.y[1]-costState.y[0])*0.1;
+    if(e.key==="+"||e.key==="=")zoomCostAt(cx,cy,0.7);
+    else if(e.key==="-"||e.key==="_")zoomCostAt(cx,cy,1/0.7);
+    else if(e.key==="0"){costState.x=COST_HOME.x.slice();costState.y=COST_HOME.y.slice();renderScatter()}
+    else if(e.key==="ArrowLeft"){costState.x=[costState.x[0]-sx,costState.x[1]-sx];clampCostDomain();renderScatter()}
+    else if(e.key==="ArrowRight"){costState.x=[costState.x[0]+sx,costState.x[1]+sx];clampCostDomain();renderScatter()}
+    else if(e.key==="ArrowUp"){costState.y=[costState.y[0]+sy,costState.y[1]+sy];clampCostDomain();renderScatter()}
+    else if(e.key==="ArrowDown"){costState.y=[costState.y[0]-sy,costState.y[1]-sy];clampCostDomain();renderScatter()}
+    else return;
+    e.preventDefault();
+  });
 }
 function costTableHTML(){
   return unifiedTableHTML(true)
-   +'<p class="figcap"><b>怎么读：</b>△=统一模型区间（不是实测），区间条为对数刻度；锚点行=原口径实测/文献/自述数，与模型分开。成本不含建厂折旧、电价0.56元/度。按成本中点排序只为扫读，规格档不同（单壁/多壁、橡胶级/导电级、GO/rGO）不硬排名；逐条拆分与假设见第3页各路线模型卡，方法见第5页。</p>';
+   +'<p class="figcap"><b>怎么读：</b>△=统一模型区间（不是实测），区间条为对数刻度；锚点行=原口径实测/文献/自述数，与模型分开。成本不含建厂折旧、电价0.56元/度。按成本区间中点排序只为扫读、不是精确名次：成本区间与相邻行重叠的已标「区间重叠、名次不确定」；规格档不同（单壁/多壁、橡胶级/导电级、GO/rGO）不硬排名；逐条拆分与假设见第3页各路线模型卡，方法见第5页。</p>';
 }
 function mountOverview(){
   document.getElementById("evalTable").innerHTML=evalTableHTML();
-  document.getElementById("scatter").innerHTML=scatterSVG();
+  initCostChart();
   document.getElementById("costTable").innerHTML=costTableHTML();
   var maxC=D.stats.byCountry[0][1];
   document.getElementById("countryBars").innerHTML=D.stats.byCountry.map(function(c){return barRow(c[0],c[1],maxC,"#087a5b","",377)}).join("");
@@ -1059,19 +1506,6 @@ function mountOverview(){
       +esc(prod.product)+' · '+rd[1]+'第一：'+esc(route.displayName||rk.route)+' '+esc(rk.marker||"")+' '+layerChip(route.layer||"C")+'</h3>'
       +'<p><b>为什么第一：</b>'+esc(rk.reason)+'</p><p><b>CO2路线在哪：</b>'+esc(rk.co2RoutePosition)+'</p>'+mLine
       +'<p>'+(route.sources||[]).slice(0,3).map(function(s){return srcBtn((route.displayName||"")+" · 来源",s.note||"",s.grade||"","来源",s.url||"")}).join(" ")+'</p></div>';
-  });
-  var sf=null;
-  document.getElementById("scatterLegend").addEventListener("click",function(e){
-    var b=e.target.closest("[data-sf]");if(!b)return;
-    var v=b.getAttribute("data-sf");
-    sf=(sf===v)?null:v;
-    Array.prototype.forEach.call(this.querySelectorAll("[data-sf]"),function(x){
-      x.setAttribute("aria-pressed",x.getAttribute("data-sf")===sf)});
-    var parts=sf?sf.split(":"):null;
-    Array.prototype.forEach.call(document.querySelectorAll("#scatter .pt"),function(g){
-      var show=!parts||g.getAttribute(parts[0]==="layer"?"data-layer":"data-prod")===parts[1];
-      g.classList.toggle("dim",!show);
-    });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"),function(b){
     b.addEventListener("click",function(){
@@ -1630,6 +2064,8 @@ function renderRefs(){
    +'<div id="libList"></div><div id="libPager"></div>';
   /* 更新记录：每周更新后在 UPDATES 数组最前面追加一条（日期/标题/新增数据/改版/修正），最新在最上 */
   var UPDATES=[
+   {date:"2026-12-21",title:"成本×能耗图优化：可放大 + 分面 + 双排序",rows:[
+     ["upd-ui","改版","17条路线成本×能耗散点图重叠优化（数据不变）：加拖拽平移、框选放大、滚轮/双指捏合缩放与重置；标签自动避让加引导线，放不下的悬停/点按看详情；区间十字弱化。新增替代视图：按产品分面小多图（碳纳米管/石墨烯/纳米炭黑各一图、同一坐标）与成本/能耗双排序区间条形图；ELVD★我们以绿框当前区间+左下目标区+下限虚线高亮，三种视图一致。"],["upd-ui","改版","全站所有表格列头可点击排序：点一下升序、再点降序，带▲▼方向箭头；数值列按数值、区间列按中点、文本列按拼音，置信度/层级/阶段按等级序，缺失排最后；排序在筛选、翻页、切换视图与切页后保留，不丢上下文。"],["upd-ui","改版","区间排名防假精确：排序按区间中点并明示，区间与相邻行重叠的行标「区间重叠、名次不确定」（排序表、总览17条默认成本序、成本/能耗双排序条形图一致），表头提示与图注注明排序口径。"]]},
    {date:"2026-12-21",title:"统一模型 v2 派生指标上线：毛利/盈亏平衡/减排/投资",rows:[
      ["upd-data","新增数据","17条路线派生指标：售价锚点（逐条标来源类型●已验证/◐文献/△模型/○未验证与规格匹配度）、毛利空间、盈亏平衡电价、减排成本市电/绿电双景、单位产能投资强度、爬坡月数、电费/原料敏感性、规模效应（100/1,000/10,000吨/年）、绿电足迹敏感性（0/50/100%）、规格溢价档、市场可及规模、瓶颈变量排序；全部△模型推演，带区间、假设与置信度。"],
      ["upd-ui","改版","技术对照页统一对比总表加视图切换：基础指标 v1 / 派生指标 v2△；每条路线模型卡加派生指标区；总览页加三条关键判断（ELVD毛利前提规格认证、炭黑类CO2路线卖N330价必亏、石墨烯先定规格）。"],
@@ -1853,6 +2289,187 @@ function buildTOC(){
   },{rootMargin:"-25% 0px -65% 0px"});
   heads.forEach(function(h){tocObs.observe(h)});
 }
+
+
+/* ===== 全站表格排序：点列头升序、再点降序；数值按数值、区间按中点、文本按拼音；筛选/翻页/切页后保留 ===== */
+var SORT_STATE={};
+var sortCollator=null;
+try{sortCollator=new Intl.Collator("zh-Hans-CN-u-co-pinyin",{numeric:true,sensitivity:"base"})}catch(e){}
+function sortTextCmp(a,b){return sortCollator?sortCollator.compare(a,b):String(a).localeCompare(String(b),"zh-CN")}
+function headerText(th){
+  var c=th.cloneNode(true),a=c.querySelector(".sort-arrow"); if(a)a.remove();
+  return c.textContent.replace(/\s+/g," ").trim();
+}
+function tableSortKey(table){
+  if(table.dataset.sortKey)return table.dataset.sortKey;
+  var page=table.closest("section.page"),heads=[];
+  Array.prototype.forEach.call(table.querySelectorAll("thead th"),function(th){heads.push(headerText(th))});
+  var base=(page?page.id:"page")+"|"+heads.join("|");
+  var same=0,all=document.querySelectorAll("#main table");
+  for(var i=0;i<all.length;i++){if(all[i]===table)break;
+    var h2=[];Array.prototype.forEach.call(all[i].querySelectorAll("thead th"),function(th){h2.push(headerText(th))});
+    if(((all[i].closest("section.page")||{}).id||"page")+"|"+h2.join("|")===base)same++;}
+  table.dataset.sortKey=base+"|#"+same;
+  return table.dataset.sortKey;
+}
+function parseCellNumber(text){
+  var s=String(text).replace(/,/g,"");
+  var m=s.match(/(-?\d+(?:\.\d+)?)\s*[–—~]\s*(-?\d+(?:\.\d+)?)/);
+  if(m)return (parseFloat(m[1])+parseFloat(m[2]))/2; /* 区间按中点 */
+  m=s.match(/-?\d+(?:\.\d+)?/);
+  return m?parseFloat(m[0]):null;
+}
+function cellMissing(text){
+  var s=String(text).trim();
+  return !s||/^(—|–|-|—缺失|缺失|无数据|不在17条模型内)/.test(s)&&parseCellNumber(s)===null;
+}
+var CONF_RANK={"高":0,"中高":1,"中":2,"中低":3,"低":4};
+function cellSortValue(td,header){
+  var text=td.textContent.replace(/ⓘ\s*溯源/g,"").replace(/\s+/g," ").trim();
+  if(cellMissing(text))return {missing:true,text:text};
+  if(header.indexOf("置信度")>=0){
+    for(var k in CONF_RANK)if(text.indexOf(k)===0||text==="置信度 "+k)return {num:CONF_RANK[k],text:text};
+  }
+  if(header==="层"||header.indexOf("层级")>=0){
+    var lm=text.match(/^([ABC])层/); if(lm)return {num:"ABC".indexOf(lm[1]),text:text};
+  }
+  if(header==="等级"&&/^[A-E]$/.test(text))return {num:"ABCDE".indexOf(text),text:text};
+  if(header.indexOf("阶段")>=0&&typeof STAGE7!=="undefined"){
+    for(var i=0;i<STAGE7.length;i++)if(text.indexOf(STAGE7[i])>=0)return {num:i,text:text};
+  }
+  return {num:parseCellNumber(text),text:text};
+}
+function columnIsNumeric(table,col,header,th){
+  if(th.classList.contains("num"))return true;
+  if(/置信度|层级|^层$|^等级$|阶段/.test(header))return true;
+  var rows=table.querySelectorAll("tbody tr"),hit=0,tot=0;
+  Array.prototype.forEach.call(rows,function(tr){
+    var td=tr.children[col]; if(!td)return;
+    var text=td.textContent.replace(/\s+/g," ").trim();
+    if(cellMissing(text))return;
+    tot++;
+    if(/^[△●◐○★\s]*-?[\d,]/.test(text))hit++;
+  });
+  return tot>0&&hit/tot>=0.6;
+}
+function parseCellInterval(text){
+  var m=String(text).replace(/,/g,"").match(/(-?\d+(?:\.\d+)?)\s*[–—~]\s*(-?\d+(?:\.\d+)?)/);
+  if(!m)return null;
+  var a=parseFloat(m[1]),b=parseFloat(m[2]);
+  return [Math.min(a,b),Math.max(a,b)];
+}
+function markIntervalOverlap(table,col){
+  var tbody=table.querySelector("tbody"); if(!tbody)return;
+  var rows=Array.prototype.slice.call(tbody.querySelectorAll(":scope > tr"));
+  var ivs=rows.map(function(tr){
+    var td=tr.children[col];
+    return td?parseCellInterval(td.textContent):null;
+  });
+  rows.forEach(function(tr,i){
+    var iv=ivs[i]; if(!iv)return;
+    var prev=ivs[i-1],next=ivs[i+1];
+    var overlap=(prev&&iv[0]<=prev[1]&&prev[0]<=iv[1])||(next&&iv[0]<=next[1]&&next[0]<=iv[1]);
+    if(!overlap)return;
+    var td=tr.children[col]; if(!td||td.querySelector(".overlap-badge"))return;
+    var badge=document.createElement("span");
+    badge.className="overlap-badge"; badge.textContent="区间重叠、名次不确定";
+    td.appendChild(document.createElement("br")); td.appendChild(badge);
+  });
+}
+function applyTableSort(table){
+  Array.prototype.forEach.call(table.querySelectorAll(".overlap-badge"),function(b){
+    if(b.previousSibling&&b.previousSibling.tagName==="BR")b.previousSibling.remove();
+    b.remove();
+  });
+  var st=SORT_STATE[tableSortKey(table)];
+  var ths=table.querySelectorAll("thead th");
+  Array.prototype.forEach.call(ths,function(th,i){
+    var arrow=th.querySelector(".sort-arrow");
+    if(st&&st.col===i){
+      th.setAttribute("aria-sort",st.dir>0?"ascending":"descending");
+      if(arrow)arrow.textContent=st.dir>0?"▲":"▼";
+    }else{
+      th.removeAttribute("aria-sort");
+      if(arrow)arrow.textContent="↕";
+    }
+  });
+  if(!st){
+    /* 总览17条表默认已按成本中点排序：同样标区间重叠，不制造假精确名次 */
+    if(table.closest("#costTable")){
+      var ci=-1;
+      Array.prototype.forEach.call(ths,function(th,i){if(headerText(th).indexOf("综合成本")>=0)ci=i});
+      if(ci>=0)markIntervalOverlap(table,ci);
+    }
+    return;
+  }
+  var tbody=table.querySelector("tbody"); if(!tbody)return;
+  var header=headerText(ths[st.col]);
+  var numeric=columnIsNumeric(table,st.col,header,ths[st.col]);
+  var rows=Array.prototype.slice.call(tbody.querySelectorAll(":scope > tr"));
+  var decorated=rows.map(function(tr,i){
+    return {tr:tr,i:i,v:cellSortValue(tr.children[st.col]||{textContent:""},header)};
+  });
+  decorated.sort(function(a,b){
+    if(a.v.missing&&b.v.missing)return a.i-b.i;
+    if(a.v.missing)return 1; /* 缺失永远排最后，不随方向翻转 */
+    if(b.v.missing)return -1;
+    var c;
+    if(numeric&&a.v.num!=null&&b.v.num!=null)c=a.v.num-b.v.num;
+    else if(numeric&&a.v.num!=null)c=-1;
+    else if(numeric&&b.v.num!=null)c=1;
+    else c=sortTextCmp(a.v.text,b.v.text);
+    return c!==0?c*st.dir:a.i-b.i;
+  });
+  decorated.forEach(function(d){tbody.appendChild(d.tr)});
+  if(numeric)markIntervalOverlap(table,st.col);
+}
+var sortApplying=false;
+function decorateTables(){
+  if(sortApplying)return;
+  sortApplying=true;
+  try{
+    Array.prototype.forEach.call(document.querySelectorAll("#main table"),function(table){
+      var wrap=table.closest(".tbl-wrap");
+      if(wrap&&!wrap.previousElementSibling?.classList?.contains("sort-hint")){
+        var hint=document.createElement("p");
+        hint.className="sort-hint";
+        hint.innerHTML="<b>点列头排序</b>：点一下升序、再点降序；数值按数值、区间按中点、文本按拼音，缺失排最后；区间与相邻行重叠的行标「区间重叠、名次不确定」，中点名次不是精确名次。筛选、翻页、切换视图后排序保留。";
+        wrap.parentNode.insertBefore(hint,wrap);
+      }
+      Array.prototype.forEach.call(table.querySelectorAll("thead th"),function(th){
+        if(th.classList.contains("sortable"))return;
+        th.classList.add("sortable");
+        th.title="点击排序：升序 / 降序（数值按数值、区间按中点、文本按拼音）";
+        var btn=document.createElement("button");
+        btn.type="button"; btn.className="sort-btn";
+        btn.setAttribute("aria-label",headerText(th)+"，点击排序：升序 / 降序");
+        while(th.firstChild)btn.appendChild(th.firstChild);
+        var arrow=document.createElement("span");
+        arrow.className="sort-arrow"; arrow.setAttribute("aria-hidden","true"); arrow.textContent="↕";
+        btn.appendChild(arrow);
+        th.appendChild(btn);
+      });
+      applyTableSort(table);
+    });
+  }finally{sortApplying=false}
+}
+document.addEventListener("click",function(e){
+  var th=e.target.closest?e.target.closest("#main table thead th.sortable"):null;
+  if(!th)return;
+  var table=th.closest("table");
+  var col=Array.prototype.indexOf.call(th.parentNode.children,th);
+  var key=tableSortKey(table),st=SORT_STATE[key];
+  SORT_STATE[key]=(st&&st.col===col)?{col:col,dir:-st.dir}:{col:col,dir:1};
+  sortApplying=true;
+  try{applyTableSort(table)}finally{sortApplying=false}
+});
+/* 筛选/翻页/切页都会重渲染 main：观察变化后重新装饰并恢复排序，不丢上下文 */
+var sortObsTimer=null;
+new MutationObserver(function(){
+  if(sortApplying)return;
+  clearTimeout(sortObsTimer);
+  sortObsTimer=setTimeout(decorateTables,30);
+}).observe(document.getElementById("main"),{childList:true,subtree:true});
 
 function showPage(name){
   if(!PAGES[name])name="overview";

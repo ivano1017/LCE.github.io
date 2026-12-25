@@ -567,18 +567,27 @@ th.sortable .sort-btn:focus-visible{outline:3px solid #2f9e77;outline-offset:2px
   .zoom-ctl button,.chart-toolbar .seg button{min-height:44px}
 }
 
+
+/* 知识图谱页 */
+.kg-box{border:2px solid #111827;border-radius:12px;padding:18px;margin:18px 0;background:#fff;color:#111827}
+.kg-box input[type=search],.kg-box textarea{width:100%;box-sizing:border-box;border:2px solid #374151;border-radius:8px;padding:12px;font-size:16px;color:#111827;background:#fff}
+.kg-box button{margin-top:10px;border:2px solid #111827;background:#111827;color:#fff;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.kg-box button:disabled{background:#6b7280;border-color:#6b7280;cursor:not-allowed}
+.kg-pending{border:2px dashed #b45309;background:#fffbeb;color:#111827;border-radius:8px;padding:12px 14px;margin:12px 0}
+.kg-rel{border-left:4px solid #087a5b;padding:8px 12px;margin:8px 0;background:#f9fafb;color:#111827}
 </style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <nav class="top" aria-label="主导航"><div class="wrap">
   <div class="brand">领碳时代 <span>· 我们 vs 外部：CO₂制纳米碳</span></div>
-  <div class="tabs" role="tablist" id="tabs" aria-label="五大分页">
+  <div class="tabs" role="tablist" id="tabs" aria-label="六大分页">
     <button role="tab" data-page="overview" aria-selected="true">1 我们的位置</button>
     <button role="tab" data-page="rivals" aria-selected="false">2 竞对威胁</button>
     <button role="tab" data-page="tech" aria-selected="false">3 技术对照</button>
     <button role="tab" data-page="players" aria-selected="false">4 全球参与者</button>
     <button role="tab" data-page="refs" aria-selected="false">5 数据口径</button>
+    <button role="tab" data-page="graph" aria-selected="false">6 知识图谱</button>
   </div>
   <button type="button" class="icon-btn" id="searchBtn" aria-label="全站搜索（单位、竞对、路线、论文、专利、行业报告）">⌕<span class="btn-txt"> 搜索</span></button>
   <button type="button" class="icon-btn" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="tabs">☰</button>
@@ -2633,10 +2642,55 @@ function mountRefs(){
   draw();
 }
 
+
+/* ================= 6 知识图谱（前端/交互端，图谱JSON与问答后端待接入） ================= */
+function renderGraph(){
+  return pageHead("6 知识图谱","知识图谱：从 LCE Ref 资料里查实体、关系，再问问题",
+    "在文献、专利、报告组成的知识库里，查公司、路线、产品、参数之间有什么关系。",
+    "图谱搜索框、实体与关系展示区、问答输入区。知识库是私有仓库 LCE Ref（文献/专利/报告）。",
+    "不用逐篇翻资料，先看关系全貌，再回到原文核对数字。",
+    "本页是前端和交互端。图谱数据文件与问答后端待接入；接入前搜索只用本站已有数据做预览，问答不生成假答案。")
+  +'<h2 class="sec">图谱搜索</h2>'
+  +'<p>知识图谱就是把资料拆成「实体」（公司、路线、产品、人物等东西）和「关系」（谁做哪条路线、谁有什么参数），连成一张网来查。输入关键词，例如：天奈、ELVD、熔融碳酸盐、石墨烯。</p>'
+  +'<div class="kg-box"><label for="kgQ"><b>搜实体</b></label>'
+  +'<input type="search" id="kgQ" placeholder="输入公司 / 路线 / 产品 / 关键词" aria-label="知识图谱实体搜索">'
+  +'<button type="button" id="kgSearchBtn">搜索</button>'
+  +'<div id="kgResults" aria-live="polite"><p>尚未搜索。正式图谱数据（由 Youtu-GraphRAG 从 LCE Ref 建图生成的 JSON 文件）接入后，这里显示实体、属性和关系三元组，并标注出处资料。</p></div></div>'
+  +'<h2 class="sec">实体与关系</h2>'
+  +'<p>关系三元组就是一句话拆成三段：「谁 — 什么关系 — 谁」，例如「领碳时代 — 采用路线 — 熔融碳酸盐电解（ELVD）」。正式接入后，每条关系都应能点回 LCE Ref 中的原文出处核对。</p>'
+  +'<div id="kgRelations"><div class="kg-rel">领碳时代 — 采用路线 — 熔融碳酸盐电解（ELVD）</div>'
+  +'<div class="kg-rel">LCE Ref — 知识来源 — 文献 / 专利 / 报告</div>'
+  +'<div class="kg-rel">Youtu-GraphRAG — 建图工具 — 从资料抽取实体、属性与关系</div></div>'
+  +'<h2 class="sec">问答</h2>'
+  +'<div class="kg-pending"><b>问答后端待接入。</b>计划用免费云函数（Cloudflare Workers：不用自己养服务器、按请求运行的小程序）检索图谱并调用大模型回答。接入前本框不生成答案，避免假问答。</div>'
+  +'<div class="kg-box"><label for="kgAsk"><b>向知识库提问</b></label>'
+  +'<textarea id="kgAsk" rows="3" placeholder="例如：熔融碳酸盐电解的盐回收率有哪些实测数据？" aria-label="知识图谱问答输入"></textarea>'
+  +'<button type="button" id="kgAskBtn" disabled>提问（后端待接入）</button>'
+  +'<div id="kgAnswer" aria-live="polite"></div></div>'
+  +'<h2 class="sec">数据与口径</h2>'
+  +'<p>知识库：LCE Ref 私有仓库的文献、专利、报告。建图工具：用户自改版 Youtu-GraphRAG（腾讯优图开源，内部研究用）。部署方式：建图定期批处理生成图谱 JSON，本页静态加载搜索，问答走云函数。图谱抽取结果是线索不是证据，关键数字必须回原文复核。</p>';
+}
+function mountGraph(){
+  var btn=document.getElementById("kgSearchBtn"),input=document.getElementById("kgQ"),out=document.getElementById("kgResults");
+  if(!btn||!input||!out)return;
+  function run(){
+    var q=input.value.trim().toLowerCase();
+    if(!q){out.innerHTML="<p>请输入关键词。</p>";return;}
+    var hits=[];
+    D.units.forEach(function(u){if((u.name+" "+(u.nameEn||"")+" "+u.products).toLowerCase().indexOf(q)>=0)hits.push({t:u.name,s:u.country+" · "+LAYER_NAME[u.layer]+" · "+u.stage7+" · "+u.products});});
+    D.routes17.forEach(function(r){if((r.name+" "+(r.nameEn||"")).toLowerCase().indexOf(q)>=0)hits.push({t:r.name,s:LAYER_NAME[r.layer]+" · 技术路线"});});
+    D.competitors.forEach(function(c){if(c.name.toLowerCase().indexOf(q)>=0)hits.push({t:c.name,s:"竞争对手 · "+c.threatLevel+" · "+c.stage7});});
+    hits=hits.slice(0,20);
+    out.innerHTML=hits.length?("<p><b>预览结果 "+hits.length+" 条</b>（本站已有数据，非正式图谱 JSON）：</p>"+hits.map(function(h){return '<div class="kg-rel"><b>'+esc(h.t)+"</b><br>"+esc(h.s)+"</div>";}).join("")):"<p>本站预览数据里没有找到。正式图谱接入后将检索 LCE Ref 全库。</p>";
+  }
+  btn.addEventListener("click",run);
+  input.addEventListener("keydown",function(e){if(e.key==="Enter")run();});
+}
+
 /* ================= 路由 / 目录 / 全局搜索 ================= */
 var PAGES={overview:[renderOverview,mountOverview],rivals:[renderRivals,mountRivals],
-  tech:[renderTech,mountTech],players:[renderPlayers,mountPlayers],refs:[renderRefs,mountRefs]};
-var PAGE_NAME={overview:"1 我们的位置",rivals:"2 竞对威胁",tech:"3 技术对照",players:"4 全球参与者",refs:"5 数据口径"};
+  tech:[renderTech,mountTech],players:[renderPlayers,mountPlayers],refs:[renderRefs,mountRefs],graph:[renderGraph,mountGraph]};
+var PAGE_NAME={overview:"1 我们的位置",rivals:"2 竞对威胁",tech:"3 技术对照",players:"4 全球参与者",refs:"5 数据口径",graph:"6 知识图谱"};
 var curPage="overview", tocObs=null;
 
 /* 筛选状态写入 URL（#页?参数），刷新/分享可还原 */

@@ -663,6 +663,12 @@ button{color:#E8ECF6}
 .seg button:hover,.zoom-ctl button:hover,.chart-legend button:hover{border-color:#00E5FF;box-shadow:0 0 12px rgba(0,229,255,.4)}
 input,select,textarea{background:#0E1428!important;border:1.5px solid #4A5AA8!important;color:#E8ECF6!important}
 footer{color:#AAB6CF;border-top:1px solid #2A3560}
+/* 导航选中态唯一：只有当前页紫色填充，未选页一律深色底，避免相邻页误读 */
+nav.top .tabs button[aria-selected="false"]{background:#0B1122!important;color:#AAB6CF!important;border-color:#2A3560!important;box-shadow:none!important;font-weight:600}
+nav.top .tabs button[aria-selected="false"]:hover{background:#131B36!important;color:#E8ECF6!important;border-color:#00E5FF!important}
+nav.top .tabs button[aria-selected="true"]{background:#7C4DFF!important;color:#fff!important;border-color:#00E5FF!important;font-weight:800;box-shadow:0 0 16px rgba(124,77,255,.75),inset 0 -3px 0 #9DFF2E!important}
+footer .foot-nav button{background:#0B1122;color:#AAB6CF;border-color:#2A3560}
+footer .foot-nav button.on{background:#7C4DFF;color:#fff;border-color:#00E5FF;font-weight:800}
 code{background:#131B36;color:#7DEFFF}
 svg text{fill:#E8ECF6}
 </style>
@@ -3031,9 +3037,11 @@ function showPage(name){
   buildTOC();
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){
     var on=b.getAttribute("data-page")===name;
-    b.setAttribute("aria-selected",on);
+    b.setAttribute("aria-selected",on?"true":"false");
+    b.classList.toggle("on",on);
     if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-foot]"),function(b){b.classList.toggle("on",b.getAttribute("data-foot")===name)});
   document.title="领碳时代研究空间 · "+PAGE_NAME[name].slice(2)+" | CO2制纳米碳行业研究";
   syncHash(name);
   window.scrollTo(0,0);

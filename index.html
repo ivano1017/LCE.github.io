@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="领碳时代 · 我们 vs 外部：以我们（熔融碳酸盐电解ELVD制碳纳米管、石墨烯、纳米炭黑）为一方、外部同行与路线为另一方，对照路线阶段、成本能耗、产能、产品规格与掌握率，判断差距与机会。">
+<meta name="description" content="领碳时代研究空间：以我们（熔融碳酸盐电解ELVD制碳纳米管、石墨烯、纳米炭黑）为一方、外部同行与路线为另一方，对照路线阶段、成本能耗、产能、产品规格与掌握率，判断差距与机会。">
 <link rel="icon" href="data:,">
-<title>领碳时代 · 我们 vs 外部：CO₂制纳米碳</title>
+<title>领碳时代研究空间</title>
 <style>
 /* ===== 设计令牌：颜色 / 字号 / 间距 / 圆角 / 阴影全站统一 ===== */
 :root{
@@ -580,14 +580,14 @@ th.sortable .sort-btn:focus-visible{outline:3px solid #2f9e77;outline-offset:2px
 <body>
 <div id="progress" aria-hidden="true"></div>
 <nav class="top" aria-label="主导航"><div class="wrap">
-  <div class="brand">领碳时代 <span>· 我们 vs 外部：CO₂制纳米碳</span></div>
+  <div class="brand">领碳时代研究空间 <span>· CO₂制纳米碳</span></div>
   <div class="tabs" role="tablist" id="tabs" aria-label="六大分页">
     <button role="tab" data-page="overview" aria-selected="true">1 我们的位置</button>
     <button role="tab" data-page="rivals" aria-selected="false">2 竞对威胁</button>
     <button role="tab" data-page="tech" aria-selected="false">3 技术对照</button>
     <button role="tab" data-page="players" aria-selected="false">4 全球参与者</button>
     <button role="tab" data-page="refs" aria-selected="false">5 数据口径</button>
-    <button role="tab" data-page="graph" aria-selected="false">6 知识图谱</button>
+    <button role="tab" data-page="graph" aria-selected="false">6 内部研究</button>
   </div>
   <button type="button" class="icon-btn" id="searchBtn" aria-label="全站搜索（单位、竞对、路线、论文、专利、行业报告）">⌕<span class="btn-txt"> 搜索</span></button>
   <button type="button" class="icon-btn" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="tabs">☰</button>
@@ -692,7 +692,7 @@ function tagPending(){return '<span class="chip tag-pending">待补充</span>'}
 function tagJudge(){return '<span class="chip tag-judge">我们的判断</span>'}
 function internalStrip(){return '<div class="internal-strip"><b>看数字先看标签：</b>'+tagUs()+' '+tagThem()+' '+tagPending()+' '+tagJudge()+'，含义见本页图例。我们一侧暂用已公开口径占位，我们的实测补入前不编造。</div>'}
 function pageHead(kicker,title,see,content,purpose,conclusion){
-  return '<div class="page-head"><div class="kicker">领碳时代 · 我们 vs 外部　/　'+esc(kicker)+'</div><h1>'+esc(title)+'</h1>'
+  return '<div class="page-head"><div class="kicker">领碳时代研究空间　/　'+esc(kicker)+'</div><h1>'+esc(title)+'</h1>'
   +'<div class="head-grid"><div><b>这页看什么</b><p>'+esc(see)+'</p></div>'
   +'<div><b>展示什么</b><p>'+esc(content)+'</p></div>'
   +'<div><b>为什么看</b><p>'+esc(purpose)+'</p></div></div>'
@@ -2645,31 +2645,20 @@ function mountRefs(){
 
 /* ================= 6 知识图谱（前端/交互端，图谱JSON与问答后端待接入） ================= */
 function renderGraph(){
-  return pageHead("6 知识图谱","知识图谱：从 LCE Ref 资料里查实体、关系，再问问题",
-    "在文献、专利、报告组成的知识库里，查公司、路线、产品、参数之间有什么关系。",
-    "图谱搜索框、实体与关系展示区、问答输入区。知识库是私有仓库 LCE Ref（文献/专利/报告）。",
-    "不用逐篇翻资料，先看关系全貌，再回到原文核对数字。",
-    "本页是前端和交互端。图谱数据文件与问答后端待接入；接入前搜索只用本站已有数据做预览，问答不生成假答案。")
-  +'<h2 class="sec">图谱搜索</h2>'
-  +'<p>知识图谱就是把资料拆成「实体」（公司、路线、产品、人物等东西）和「关系」（谁做哪条路线、谁有什么参数），连成一张网来查。输入关键词，例如：天奈、ELVD、熔融碳酸盐、石墨烯。</p>'
-  +'<div class="kg-box"><label for="kgQ"><b>搜实体</b></label>'
-  +'<input type="search" id="kgQ" placeholder="输入公司 / 路线 / 产品 / 关键词" aria-label="知识图谱实体搜索">'
-  +'<button type="button" id="kgSearchBtn">搜索</button>'
-  +'<div id="kgResults" aria-live="polite"><p>尚未搜索。正式图谱数据（由 Youtu-GraphRAG 从 LCE Ref 建图生成的 JSON 文件）接入后，这里显示实体、属性和关系三元组，并标注出处资料。</p></div></div>'
-  +'<h2 class="sec">实体与关系</h2>'
-  +'<p>关系三元组就是一句话拆成三段：「谁 — 什么关系 — 谁」，例如「领碳时代 — 采用路线 — 熔融碳酸盐电解（ELVD）」。正式接入后，每条关系都应能点回 LCE Ref 中的原文出处核对。</p>'
-  +'<div id="kgRelations"><div class="kg-rel">领碳时代 — 采用路线 — 熔融碳酸盐电解（ELVD）</div>'
-  +'<div class="kg-rel">LCE Ref — 知识来源 — 文献 / 专利 / 报告</div>'
-  +'<div class="kg-rel">Youtu-GraphRAG — 建图工具 — 从资料抽取实体、属性与关系</div></div>'
-  +'<h2 class="sec">问答</h2>'
-  +'<div class="kg-pending"><b>问答后端待接入。</b>计划用免费云函数（Cloudflare Workers：不用自己养服务器、按请求运行的小程序）检索图谱并调用大模型回答。接入前本框不生成答案，避免假问答。</div>'
-  +'<div class="kg-box"><label for="kgAsk"><b>向知识库提问</b></label>'
-  +'<textarea id="kgAsk" rows="3" placeholder="例如：熔融碳酸盐电解的盐回收率有哪些实测数据？" aria-label="知识图谱问答输入"></textarea>'
-  +'<button type="button" id="kgAskBtn" disabled>提问（后端待接入）</button>'
-  +'<div id="kgAnswer" aria-live="polite"></div></div>'
-  +'<h2 class="sec">数据与口径</h2>'
-  +'<p>知识库：LCE Ref 私有仓库的文献、专利、报告。建图工具：用户自改版 Youtu-GraphRAG（腾讯优图开源，内部研究用）。部署方式：建图定期批处理生成图谱 JSON，本页静态加载搜索，问答走云函数。图谱抽取结果是线索不是证据，关键数字必须回原文复核。</p>';
+  return pageHead("6 内部研究","内部研究：知识图谱（需登录）",
+    "团队内部知识图谱：查公司、路线、产品、参数之间的关系，并向知识库提问，答案带出处。",
+    "本页只放入口。图谱数据与问答在内部系统里，登录后使用，不在本公开页面展示。",
+    "前 5 页公开；第 6 页内部研究需要账号登录，只给团队使用。",
+    "没有账号请联系管理员开通。")
+  +'<h2 class="sec">进入知识图谱</h2>'
+  +'<div class="kg-box"><p><b>知识图谱已上线（内部研究，需登录）。</b></p>'
+  +'<p>资料来源为内部文献、专利、报告库。登录后可搜索实体、查看关系图谱、向知识库提问并核对出处。</p>'
+  +'<p><a href="https://kg.lingtan.dpdns.org" target="_blank" rel="noopener" style="display:inline-block;padding:14px 28px;background:#111827;color:#fff;border-radius:10px;font-weight:700;text-decoration:none;min-height:44px">打开知识图谱（需登录）</a></p>'
+  +'<p>地址：kg.lingtan.dpdns.org</p></div>'
+  +'<h2 class="sec">使用说明</h2>'
+  +'<p>知识图谱就是把资料拆成「实体」（公司、路线、产品、人物等东西）和「关系」（谁做哪条路线、谁有什么参数），连成一张网来查。图谱抽取结果是线索不是证据，关键数字必须回原文复核。</p>';
 }
+
 function mountGraph(){
   var btn=document.getElementById("kgSearchBtn"),input=document.getElementById("kgQ"),out=document.getElementById("kgResults");
   if(!btn||!input||!out)return;
@@ -2690,7 +2679,7 @@ function mountGraph(){
 /* ================= 路由 / 目录 / 全局搜索 ================= */
 var PAGES={overview:[renderOverview,mountOverview],rivals:[renderRivals,mountRivals],
   tech:[renderTech,mountTech],players:[renderPlayers,mountPlayers],refs:[renderRefs,mountRefs],graph:[renderGraph,mountGraph]};
-var PAGE_NAME={overview:"1 我们的位置",rivals:"2 竞对威胁",tech:"3 技术对照",players:"4 全球参与者",refs:"5 数据口径",graph:"6 知识图谱"};
+var PAGE_NAME={overview:"1 我们的位置",rivals:"2 竞对威胁",tech:"3 技术对照",players:"4 全球参与者",refs:"5 数据口径",graph:"6 内部研究"};
 var curPage="overview", tocObs=null;
 
 /* 筛选状态写入 URL（#页?参数），刷新/分享可还原 */
@@ -3111,7 +3100,7 @@ document.getElementById("foot").innerHTML=
   '<div class="foot-nav" role="navigation" aria-label="页脚导航">'
   +Object.keys(PAGE_NAME).map(function(p){return '<button type="button" data-foot="'+p+'">'+PAGE_NAME[p]+'</button>'}).join("")
   +'</div>'
-  +'<p><b>领碳时代 · 我们 vs 外部：CO₂制纳米碳</b> — 只比三种产品：碳纳米管、石墨烯、纳米炭黑。数据快照2026-12-21（论文全文状态更新至2026-12-25），每周更新。</p>'
+  +'<p><b>领碳时代研究空间</b> — 只比三种产品：碳纳米管、石墨烯、纳米炭黑。数据快照2026-12-21（论文全文状态更新至2026-12-25），每周更新。</p>'
   +'<p><b>看数字先看标签：</b>「我们 · 领碳」暂用已公开口径占位；「外部公开」按证据等级A–E分可信度；「待补充」是明示缺口，不编造；「我们的判断」是判断，不是事实。</p>'
   +'<p><b>汇率（全站统一标注于此，每周更新）：</b>1美元=6.70元人民币、1欧元=7.18元人民币、1加元≈4.80元人民币（2026-12-20当周参考价）。全站价格均为人民币，外币原始数字已按此汇率换算并标「约」。</p>'
   +'<p>产能分自述与已核实；查不到标「—缺失」，不编造。带△的是统一标准模型区间（成本 v3 口径：物料与能源成本=电费+热费+原料+耗材，不含人工维护/建厂折旧，人工维护单列参考，电价0.56元/度；售价锚点 v4 多源核实：年报/招股书/券商研报/评估咨询对照、引流低价剔除，边际以可信成交锚为主数、角点标上下界），不是实测，与锚点分开标注。各覆盖轴未饱和，不代表全球全部收完。引用关键数字前请点「ⓘ溯源」打开原页复核，并确认标签是我们还是外部口径。</p>';

@@ -618,6 +618,13 @@ a,.head-grid b,.jump-row button,.stat b{color:#B79CFF}
 .jump-row button{background:#0E1428}
 code{background:#111A33;color:#7DEFFF}
 svg text{fill:#C7D2E8}
+
+/* ===== 首页3处修复（2026-12-27）：选中丸/派生按钮/目录条 ===== */
+.zoom-ctl button[aria-pressed="true"],.chart-legend button[aria-pressed="true"]{background:linear-gradient(90deg,#7C4DFF,#5E35D6);color:#fff;border-color:#9DFF2E;box-shadow:0 0 16px rgba(124,77,255,.85)}
+button[data-goto-derived]{background:linear-gradient(90deg,#7C4DFF,#5E35D6);color:#fff;border:1px solid #9DFF2E;border-radius:999px;padding:7px 16px;font-weight:800;min-height:40px;box-shadow:0 0 16px rgba(124,77,255,.7)}
+button[data-goto-derived]:hover{color:#9DFF2E}
+.toc{flex-wrap:wrap;height:auto;min-height:var(--toc-h);overflow-x:visible;row-gap:6px}
+.toc a{flex:0 1 auto}
 </style>
 </head>
 <body>

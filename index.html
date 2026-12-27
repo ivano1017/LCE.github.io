@@ -144,7 +144,7 @@ button.card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
 .chip.B{background:var(--amber-tint);color:var(--amber-2);border-color:#ecc9a3}
 .chip.C{background:var(--slate-tint);color:var(--slate-2);border-color:#c9d3de}
 .chip.cnt{background:#dbeafe;color:#1e40af}.chip.gra{background:#ede9fe;color:#5b21b6}
-.chip.blk{background:#e5e7eb;color:#111827}.chip.mix{background:#cffafe;color:#155e75}
+.chip.blk{background:#e5e7eb;color:#E8ECF6}.chip.mix{background:#cffafe;color:#155e75}
 .chip.threat-直接威胁{background:var(--red-tint);color:var(--red-2);border-color:#f0b8b2}
 .chip.threat-潜在威胁{background:var(--amber-tint);color:var(--amber-2);border-color:#ecc9a3}
 .chip.threat-间接竞争{background:#dbeafe;color:#1e40af}
@@ -570,12 +570,12 @@ th.sortable .sort-btn:focus-visible{outline:3px solid #00E5FF;outline-offset:2px
 
 
 /* 知识图谱页 */
-.kg-box{border:2px solid #111827;border-radius:12px;padding:18px;margin:18px 0;background:#0E1428;color:#111827}
-.kg-box input[type=search],.kg-box textarea{width:100%;box-sizing:border-box;border:2px solid #374151;border-radius:8px;padding:12px;font-size:16px;color:#111827;background:#0E1428}
+.kg-box{border:2px solid #111827;border-radius:12px;padding:18px;margin:18px 0;background:#0E1428;color:#E8ECF6}
+.kg-box input[type=search],.kg-box textarea{width:100%;box-sizing:border-box;border:2px solid #374151;border-radius:8px;padding:12px;font-size:16px;color:#E8ECF6;background:#0E1428}
 .kg-box button{margin-top:10px;border:2px solid #111827;background:#111827;color:#fff;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer}
 .kg-box button:disabled{background:#6b7280;border-color:#6b7280;cursor:not-allowed}
-.kg-pending{border:2px dashed #b45309;background:#2A1A08;color:#111827;border-radius:8px;padding:12px 14px;margin:12px 0}
-.kg-rel{border-left:4px solid #087a5b;padding:8px 12px;margin:8px 0;background:#f9fafb;color:#111827}
+.kg-pending{border:2px dashed #b45309;background:#2A1A08;color:#E8ECF6;border-radius:8px;padding:12px 14px;margin:12px 0}
+.kg-rel{border-left:4px solid #087a5b;padding:8px 12px;margin:8px 0;background:#f9fafb;color:#E8ECF6}
 
 /* ===== 赛博朋克×EVA 霓虹版（与知识图谱统一，2026-12-27） ===== */
 body{background:radial-gradient(900px 480px at 85% -80px,rgba(124,77,255,.28),transparent 60%),radial-gradient(760px 420px at -120px 220px,rgba(0,229,255,.14),transparent 60%),linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px),#060913;background-size:auto,auto,44px 44px,44px 44px,auto;color:#E8ECF6}
@@ -599,6 +599,25 @@ table td,table th{border-color:#26355E}
 .kg-box button{background:linear-gradient(90deg,#7C4DFF,#00B8D9)!important;color:#fff!important;border-color:#7C4DFF!important;box-shadow:0 0 18px rgba(124,77,255,.8)}
 footer{border-top:1px solid #26355E;color:#AAB6CF}
 ::placeholder{color:#8FA0BE}
+
+/* ===== 浅色残留修复（2026-12-27）：全部深色面板+高对比字 ===== */
+.toc{background:rgba(6,9,19,.96)}
+.callout,.detail-box,.model-card,.ev-box,.scatter-detail{background:#0E1428;color:var(--ink)}
+.vs-table td.us-col{background:#14204A;color:var(--ink)}
+tbody tr:hover td{background:#14204A}
+tr.hl td{background:#1B2A5E !important;color:var(--ink)}
+.bar-track,.m-track,.rangebar,.rank-track{background:#1A2447}
+.src{background:#0A2433;color:#7DEFFF}
+.chip.cnt,.chip.threat-间接竞争,.chip.upd-ui,.chip.ev-2{background:#0A2433;color:#7DEFFF;border-color:#00B8D9}
+.chip.gra,.chip.tag-judge{background:#1B1440;color:#C4B5FD;border-color:#7C4DFF}
+.chip.blk{background:#1A2447;color:#E8ECF6;border-color:#35497A}
+.chip.mix{background:#0A2433;color:#7DEFFF}
+.chip.conf-中{background:#2A1A08;color:#FFB25E;border-color:#FF7A1A}
+.kg-rel{background:#0E1428;color:var(--ink);border-left-color:#9DFF2E}
+a,.head-grid b,.jump-row button,.stat b{color:#B79CFF}
+.jump-row button{background:#0E1428}
+code{background:#111A33;color:#7DEFFF}
+svg text{fill:#C7D2E8}
 </style>
 </head>
 <body>
@@ -898,7 +917,7 @@ function unifiedTableHTML(sortCost){
   });
   return h+'</tbody></table></div>';
 }
-var BD_COLOR={"电费":"#d97706","热费":"#c2410c","原料":"#475569","耗材":"#7c3aed","人工维护":"#087a5b"};
+var BD_COLOR={"电费":"#FF7A1A","热费":"#FF2E7E","原料":"#00E5FF","耗材":"#7C4DFF","人工维护":"#9DFF2E"};
 function breakdownHTML(m){
   var keys=Object.keys(m.costBreakdownYuanPerT);
   var mids=keys.map(function(k){var v=m.costBreakdownYuanPerT[k];return Math.max(0,(v[0]+v[1])/2)});
@@ -1083,7 +1102,7 @@ function renderOverview(){
    +'<div class="stat"><span class="stat-label">专利</span><b>'+st.patentsTotal+'</b><span class="stat-note">每周更新新增10件（A层5/B层5）；本站展示'+st.patentsShown+'件'+srcBtn("专利总数口径","原有161件+2026-12-21大改版新增106件+领碳专利深挖2件（CN115505942A、CN115504489A）+每周更新新增10件（A层5/B层5，B层专利破零）=279件。本站展示265件，差额14件为种子/非三产品条目（总量含领碳2件）；厦门实用新型CN222670236U非纳米碳不入三产品库。每周更新10件逐件打开Google Patents核实。","A","已核实（逐件核对）","")+'</span></div>'
      +'<div class="stat"><span class="stat-label">行业报告</span><b>'+REPORTS.length+'</b><span class="stat-note">券商研报380 · 年报46 · 半年报45 · 募集说明书31 · 招股书8 · 10-K 6 · 评估咨询11 · 上市公司公告9，与论文专利并列（第5页分类库）'+srcBtn("行业报告口径","2026-12-21批量同步527条+每周更新新增9条上市公司公告=536条。阅读分档：A档61条已详细读核实（详细读57/重复3/失败1，426个关键数字带页码出处），B档319/C档156未详细读。只收打开原页可验证来源；研报/公告只引数字与出处、全文不上站；60篇研报与6份10-K含机器提取关键句，逐条标注须回原页核对。中国宝安研报接口报错未收（公告经巨潮正常收集）。可信度A招股书/年报审计披露、B券商研报/评估方法公开、C评估摘要付费墙/二手转引、D聚合引流剔除。详见第5页。","","行业报告","")+'</span></div>'
  +'<div class="stat"><span class="stat-label">技术路线</span><b>17</b><span class="stat-note">17条统一标准模型△同一把尺；34家竞对深挖'+srcBtn("路线与竞对口径","三产品口径17条路线（全量20条剔除培育钻石、碳纤维、石墨烯膜3条）。竞争对手深挖34家：直接威胁10、潜在14、间接6、暂无4。17条路线另有统一标准模型 v3（2026-12-21，物料与能源成本口径）：理论最低、实际能耗电热分开、投入产出比、物料与能源成本四项（电费/热费/原料/耗材，不含人工维护/折旧，人工维护单列参考）、碳足迹市电/绿电两景，△模型值与锚点分开。","","汇总口径","")+'</span></div></div>';
-  h+='<h2 class="sec">先认清：A/B/C三层与三大产品</h2><p class="sec-note">全站所有分类都按这两套定义。颜色全站同义：<b style="color:#087a5b">绿=A层</b>、<b style="color:#b45309">橙=B层</b>、<b style="color:#475569">灰=C层</b>；<b style="color:#1d4ed8">蓝=碳纳米管</b>、<b style="color:#7c3aed">紫=石墨烯</b>、<b style="color:#111827">黑=纳米炭黑</b>。</p>';
+  h+='<h2 class="sec">先认清：A/B/C三层与三大产品</h2><p class="sec-note">全站所有分类都按这两套定义。颜色全站同义：<b style="color:#9DFF2E">绿=A层</b>、<b style="color:#FFB25E">橙=B层</b>、<b style="color:#AAB6CF">灰=C层</b>；<b style="color:#7DEFFF">蓝=碳纳米管</b>、<b style="color:#C4B5FD">紫=石墨烯</b>、<b style="color:#E8ECF6">黑=纳米炭黑</b>。</p>';
   h+=defsHTML();
   h+='<div class="card" style="margin-top:16px"><h3>382个单位的层级构成：CO2路线还是少数</h3>'
    +stackBar([["A层 CO2直接",st.byLayer.A,LAYER_COLOR.A],["B层 CO2间接",st.byLayer.B,LAYER_COLOR.B],["C层 非CO2传统",st.byLayer.C,LAYER_COLOR.C]])
@@ -1268,13 +1287,13 @@ function pointsSVG(pts,labels,X,Y){
     s+='<line x1="'+p.cx+'" y1="'+Y(Math.max(co[0],200))+'" x2="'+p.cx+'" y2="'+Y(co[1])+'" stroke="'+color+'" stroke-width="1.6" opacity=".20"/>';
     s+='<circle class="pt-hit" cx="'+p.cx+'" cy="'+p.cy+'" r="17" fill="transparent"/>';
     s+=shapeSVG(m.prodCat,p.cx,p.cy,color,p.slug==="molten-carbonate"?11:9);
-    if(p.slug==="molten-carbonate")s+='<circle cx="'+p.cx+'" cy="'+p.cy+'" r="16" fill="none" stroke="#065f46" stroke-width="2.4"/>';
+    if(p.slug==="molten-carbonate")s+='<circle cx="'+p.cx+'" cy="'+p.cy+'" r="16" fill="none" stroke="#9DFF2E" stroke-width="2.4"/>';
     var lb=labels[p.slug];
     if(lb&&lb.show){
       var dx=lb.x-p.cx,dy=lb.y-p.cy;
       if(Math.sqrt(dx*dx+dy*dy)>34)
-        s+='<line x1="'+p.cx+'" y1="'+p.cy+'" x2="'+lb.x+'" y2="'+lb.y+'" stroke="#7d8b97" stroke-width="1" opacity=".55"/>';
-      s+='<text x="'+lb.x+'" y="'+(lb.y+p.fs*0.36)+'" text-anchor="middle" font-size="'+p.fs+'" font-weight="700" fill="'+(p.slug==="molten-carbonate"?"#065f46":"#101418")+'" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none">'+esc(p.label)+'</text>';
+        s+='<line x1="'+p.cx+'" y1="'+p.cy+'" x2="'+lb.x+'" y2="'+lb.y+'" stroke="#8FA0BE" stroke-width="1" opacity=".55"/>';
+      s+='<text x="'+lb.x+'" y="'+(lb.y+p.fs*0.36)+'" text-anchor="middle" font-size="'+p.fs+'" font-weight="700" fill="'+(p.slug==="molten-carbonate"?"#9DFF2E":"#E8ECF6")+'" style="paint-order:stroke;stroke:#060913;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none">'+esc(p.label)+'</text>';
     }
     s+='</g>';
   });
@@ -1283,13 +1302,13 @@ function pointsSVG(pts,labels,X,Y){
 function elvdZoneSVG(X,Y,plot,label){
   var m=MODEL["molten-carbonate"],en=m.totalEnergyKwhPerT,co=m.costYuanPerT;
   var x0=X(en[0]),x1=X(en[1]),y0=Y(co[1]),y1=Y(co[0]);
-  var s='<rect x="'+plot.x0+'" y="'+y1+'" width="'+Math.max(0,x0-plot.x0)+'" height="'+Math.max(0,plot.y1-y1)+'" fill="rgba(8,122,91,.07)"/>';
-  s+='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="rgba(8,122,91,.13)" stroke="#065f46" stroke-width="2" stroke-dasharray="7 4" rx="4"/>';
-  s+='<line x1="'+plot.x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y1+'" stroke="#065f46" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>';
-  s+='<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+plot.y1+'" stroke="#065f46" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>';
+  var s='<rect x="'+plot.x0+'" y="'+y1+'" width="'+Math.max(0,x0-plot.x0)+'" height="'+Math.max(0,plot.y1-y1)+'" fill="rgba(157,255,46,.08)"/>';
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" fill="rgba(157,255,46,.14)" stroke="#9DFF2E" stroke-width="2" stroke-dasharray="7 4" rx="4"/>';
+  s+='<line x1="'+plot.x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+y1+'" stroke="#9DFF2E" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>';
+  s+='<line x1="'+x0+'" y1="'+y1+'" x2="'+x0+'" y2="'+plot.y1+'" stroke="#9DFF2E" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>';
   if(label){
-    s+='<text x="'+x0+'" y="'+(y0-7)+'" font-size="12.5" font-weight="800" fill="#065f46" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">★我们 ELVD 当前模型区间</text>';
-    s+='<text x="'+(plot.x0+10)+'" y="'+(y1+20)+'" font-size="12.5" font-weight="800" fill="#065f46" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">↙ 目标区：能耗与成本都低于区间下限</text>';
+    s+='<text x="'+x0+'" y="'+(y0-7)+'" font-size="12.5" font-weight="800" fill="#9DFF2E" style="paint-order:stroke;stroke:#060913;stroke-width:3.5px;stroke-linejoin:round">★我们 ELVD 当前模型区间</text>';
+    s+='<text x="'+(plot.x0+10)+'" y="'+(y1+20)+'" font-size="12.5" font-weight="800" fill="#9DFF2E" style="paint-order:stroke;stroke:#060913;stroke-width:3.5px;stroke-linejoin:round">↙ 目标区：能耗与成本都低于区间下限</text>';
   }
   return s;
 }
@@ -1301,19 +1320,19 @@ function scatterSVG(){
   var plot={x0:G.L,x1:G.L+PW,y0:G.T,y1:G.T+PH};
   var s='<svg viewBox="0 0 '+G.W+' '+G.H+'" role="img" aria-label="17条路线统一模型物料与能源成本与能耗散点图（不含人工维护），可缩放平移">';
   s+='<defs><clipPath id="costClip"><rect x="'+plot.x0+'" y="'+plot.y0+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
-  s+='<rect x="'+plot.x0+'" y="'+plot.y0+'" width="'+PW+'" height="'+PH+'" fill="#fbfcfd" stroke="#d9e0e7"/>';
+  s+='<rect x="'+plot.x0+'" y="'+plot.y0+'" width="'+PW+'" height="'+PH+'" fill="#0B1122" stroke="#26355E"/>';
   [500,1000,2000,5000,10000,20000,50000,100000,200000,500000].forEach(function(v){
     var major=(v===1000||v===10000||v===100000);
     if(Math.log10(v)>=xd[0]&&Math.log10(v)<=xd[1])
-      s+='<line x1="'+X(v)+'" y1="'+plot.y0+'" x2="'+X(v)+'" y2="'+plot.y1+'" stroke="'+(major?"#dbe3ea":"#eef2f5")+'"/><text x="'+X(v)+'" y="'+(plot.y1+22)+'" text-anchor="middle" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>';
+      s+='<line x1="'+X(v)+'" y1="'+plot.y0+'" x2="'+X(v)+'" y2="'+plot.y1+'" stroke="'+(major?"#dbe3ea":"#eef2f5")+'"/><text x="'+X(v)+'" y="'+(plot.y1+22)+'" text-anchor="middle" font-size="13" fill="#AAB6CF">'+tickFmt(v)+'</text>';
     if(Math.log10(v)>=yd[0]&&Math.log10(v)<=yd[1])
-      s+='<line x1="'+plot.x0+'" y1="'+Y(v)+'" x2="'+plot.x1+'" y2="'+Y(v)+'" stroke="'+(major?"#dbe3ea":"#eef2f5")+'"/><text x="'+(plot.x0-10)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#45525f">'+tickFmt(v)+'</text>';
+      s+='<line x1="'+plot.x0+'" y1="'+Y(v)+'" x2="'+plot.x1+'" y2="'+Y(v)+'" stroke="'+(major?"#dbe3ea":"#eef2f5")+'"/><text x="'+(plot.x0-10)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#AAB6CF">'+tickFmt(v)+'</text>';
   });
   s+='<g clip-path="url(#costClip)">';
   s+=elvdZoneSVG(X,Y,plot,true);
   if(9121>=Math.pow(10,xd[0])&&9121<=Math.pow(10,xd[1])){
-    s+='<line x1="'+X(9121)+'" y1="'+plot.y0+'" x2="'+X(9121)+'" y2="'+plot.y1+'" stroke="#087a5b" stroke-width="1.4" stroke-dasharray="6 5" opacity=".55"/>';
-    s+='<text x="'+(X(9121)+6)+'" y="'+(plot.y0+15)+'" font-size="12" font-weight="700" fill="#065f46" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">CO₂电解理论地板 9,121度/吨</text>';
+    s+='<line x1="'+X(9121)+'" y1="'+plot.y0+'" x2="'+X(9121)+'" y2="'+plot.y1+'" stroke="#9DFF2E" stroke-width="1.4" stroke-dasharray="6 5" opacity=".55"/>';
+    s+='<text x="'+(X(9121)+6)+'" y="'+(plot.y0+15)+'" font-size="12" font-weight="700" fill="#9DFF2E" style="paint-order:stroke;stroke:#060913;stroke-width:3px;stroke-linejoin:round">CO₂电解理论地板 9,121度/吨</text>';
   }
   var pts=costPoints(X,Y,12.5);
   var em=MODEL["molten-carbonate"];
@@ -1324,12 +1343,12 @@ function scatterSVG(){
   var labels=placeLabels(pts,plot,reserved);
   s+=pointsSVG(pts,labels,X,Y);
   s+='</g>';
-  s+='<text x="'+(plot.x0+14)+'" y="'+(plot.y1-12)+'" font-size="13" font-weight="700" fill="#065f46">← 省电又省钱</text>';
+  s+='<text x="'+(plot.x0+14)+'" y="'+(plot.y1-12)+'" font-size="13" font-weight="700" fill="#9DFF2E">← 省电又省钱</text>';
   s+='<text x="'+(plot.x1-10)+'" y="'+(plot.y0+16)+'" text-anchor="end" font-size="13" font-weight="700" fill="#8f1d13">贵且耗电 →</text>';
   s+='<text x="'+(G.L+PW/2)+'" y="'+(G.H-14)+'" text-anchor="middle" font-size="14" font-weight="700">实际能耗△ 电+热（度/吨，对数轴）→ 越左越省电</text>';
   s+='<text x="'+G.L+'" y="'+(G.T-14)+'" font-size="13.5" font-weight="700">物料与能源成本△（元/吨，不含人工维护）↑</text>';
   var zoomed=Math.abs((xd[1]-xd[0])-(COST_HOME.x[1]-COST_HOME.x[0]))>0.01;
-  s+='<text x="'+plot.x1+'" y="'+(G.T-14)+'" text-anchor="end" font-size="12.5" fill="#5a6a77">'+(zoomed?"已放大 · 点「重置」回全图":"全图")+'</text>';
+  s+='<text x="'+plot.x1+'" y="'+(G.T-14)+'" text-anchor="end" font-size="12.5" fill="#AAB6CF">'+(zoomed?"已放大 · 点「重置」回全图":"全图")+'</text>';
   return s+'</svg>';
 }
 function facetSVG(prod){
@@ -1340,14 +1359,14 @@ function facetSVG(prod){
   var plot={x0:L,x1:L+PW,y0:T,y1:T+PH};
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(prod)+'路线成本与能耗分面图">';
   s+='<defs><clipPath id="facetClip-'+esc(prod)+'"><rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
-  s+='<rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'" fill="#fbfcfd" stroke="#d9e0e7"/>';
+  s+='<rect x="'+L+'" y="'+T+'" width="'+PW+'" height="'+PH+'" fill="#0B1122" stroke="#26355E"/>';
   [1000,10000,100000].forEach(function(v){
-    s+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(T+PH)+'" stroke="#e3e9ef"/><text x="'+X(v)+'" y="'+(T+PH+20)+'" text-anchor="middle" font-size="12" fill="#45525f">'+tickFmt(v)+'</text>';
-    s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+PW)+'" y2="'+Y(v)+'" stroke="#e3e9ef"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#45525f">'+tickFmt(v)+'</text>';
+    s+='<line x1="'+X(v)+'" y1="'+T+'" x2="'+X(v)+'" y2="'+(T+PH)+'" stroke="#1A2447"/><text x="'+X(v)+'" y="'+(T+PH+20)+'" text-anchor="middle" font-size="12" fill="#AAB6CF">'+tickFmt(v)+'</text>';
+    s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(L+PW)+'" y2="'+Y(v)+'" stroke="#1A2447"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#AAB6CF">'+tickFmt(v)+'</text>';
   });
   s+='<g clip-path="url(#facetClip-'+esc(prod)+')">';
   if(prod==="碳纳米管")s+=elvdZoneSVG(X,Y,plot,true);
-  s+='<line x1="'+X(9121)+'" y1="'+T+'" x2="'+X(9121)+'" y2="'+(T+PH)+'" stroke="#087a5b" stroke-width="1.2" stroke-dasharray="5 4" opacity=".5"/>';
+  s+='<line x1="'+X(9121)+'" y1="'+T+'" x2="'+X(9121)+'" y2="'+(T+PH)+'" stroke="#9DFF2E" stroke-width="1.2" stroke-dasharray="5 4" opacity=".5"/>';
   var pts=costPoints(X,Y,12).filter(function(p){return p.m.prodCat===prod});
   var em2=MODEL["molten-carbonate"];
   var res2=prod==="碳纳米管"?[

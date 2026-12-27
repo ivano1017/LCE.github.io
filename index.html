@@ -625,6 +625,46 @@ button[data-goto-derived]{background:linear-gradient(90deg,#7C4DFF,#5E35D6);colo
 button[data-goto-derived]:hover{color:#9DFF2E}
 .toc{flex-wrap:wrap;height:auto;min-height:var(--toc-h);overflow-x:visible;row-gap:6px}
 .toc a{flex:0 1 auto}
+
+/* ===== 对齐知识图谱设计系统（2026-12-27 用户反馈：深紫贴底） =====
+   与 kg 同变量：底#060913 面板#0E1428 次面板#131B36 边框#4A5AA8 柔边#2A3560
+   正文#E8ECF6 次级#AAB6CF；紫只作强调，正文/链接不用深紫。 */
+:root{--accent-2:#C4B5FD;--line:#2A3560;--line-2:#4A5AA8;--mut:#AAB6CF;--mut-2:#AAB6CF;
+  --soft:#0E1428;--soft-2:#131B36;--soft-3:#0B1122;--slate:#00E5FF;--accent-tint:#1B1440}
+body{background:radial-gradient(900px 480px at 85% -80px,rgba(124,77,255,.18),transparent 60%),radial-gradient(760px 420px at -120px 220px,rgba(0,229,255,.10),transparent 60%),#060913;color:#E8ECF6}
+p,li,td,dd,dt{color:#E8ECF6}
+small,.muted,.sub,.hint,.facet-sub,.rank-sub,.sort-hint{color:#AAB6CF}
+a{color:#00E5FF}a:hover{color:#7DEFFF}
+h1,h2,h3,h4{color:#fff}
+.card,.stat,.chart-box,details,.lib-item,.facet,.modal,.search-box,.callout,.detail-box,.model-card,.ev-box,.scatter-detail{
+  background:linear-gradient(180deg,#0E1428,rgba(10,15,34,.92))!important;border:1.5px solid #4A5AA8!important;color:#E8ECF6!important;
+  box-shadow:0 0 0 1px rgba(124,77,255,.25),0 6px 24px rgba(0,0,0,.55),0 0 18px rgba(124,77,255,.18)}
+.ev-sig,.matrix button.cell,.flow .node,.chip.stage{background:#131B36!important;border-color:#2A3560!important;color:#E8ECF6!important}
+.head-conclusion,.callout.hero{background:linear-gradient(120deg,#241457,#0E2E42)!important;border:1.5px solid #7C4DFF!important;color:#fff!important;
+  box-shadow:0 0 0 1px rgba(0,229,255,.35),0 0 34px rgba(124,77,255,.55),0 18px 44px rgba(0,0,0,.6)}
+.head-conclusion p,.callout.hero p{color:#E8ECF6}
+nav.top{background:rgba(14,20,40,.96);border-bottom:2px solid #4A5AA8;box-shadow:0 1px 0 rgba(0,229,255,.55),0 6px 22px rgba(124,77,255,.35)}
+nav.top .tabs button{color:#E8ECF6;border:1.5px solid #4A5AA8;background:#0E1428}
+nav.top .tabs button:hover{border-color:#00E5FF;box-shadow:0 0 12px rgba(0,229,255,.4)}
+nav.top .tabs button[aria-selected="true"]{background:#7C4DFF;color:#fff;border-color:#00E5FF;box-shadow:0 0 16px rgba(124,77,255,.75),inset 0 -3px 0 #9DFF2E}
+.toc{background:rgba(6,9,19,.96)}
+.toc a{color:#E8ECF6;background:#131B36;border-color:#2A3560}
+.toc a:hover{border-color:#00E5FF;color:#7DEFFF}
+table th{background:#131B36;color:#7DEFFF;border-color:#2A3560}
+table td{color:#E8ECF6;border-color:#2A3560}
+tbody tr:hover td{background:#1A2450}
+.chip{background:#182242;color:#E8ECF6;border-color:#4A5AA8}
+.chip.gra,.chip.tag-judge{background:#1B1440;color:#C4B5FD;border-color:#7C4DFF}
+.jump-row button,.head-grid b,.stat b{color:#C4B5FD}
+.jump-row button{background:#0E1428;border-color:#4A5AA8}
+.jump-row button:hover{border-color:#00E5FF;color:#7DEFFF}
+button{color:#E8ECF6}
+.seg button,.zoom-ctl button,.chart-legend button,.pager button,.clear-btn,.icon-btn{background:#0E1428;border:1.5px solid #4A5AA8;color:#E8ECF6}
+.seg button:hover,.zoom-ctl button:hover,.chart-legend button:hover{border-color:#00E5FF;box-shadow:0 0 12px rgba(0,229,255,.4)}
+input,select,textarea{background:#0E1428!important;border:1.5px solid #4A5AA8!important;color:#E8ECF6!important}
+footer{color:#AAB6CF;border-top:1px solid #2A3560}
+code{background:#131B36;color:#7DEFFF}
+svg text{fill:#E8ECF6}
 </style>
 </head>
 <body>

@@ -730,6 +730,97 @@ code{background:#f5f5f7;color:#0f6e3f}
 svg text{fill:#515154}
 .chart-tip{background:#1d1d1f;color:#fff;border-radius:12px}
 @media(max-width:640px){.page-head{padding:36px 0 24px}.kg-box{padding:24px!important}}
+
+/* ===== 2027-01-01 UI修复：路线全表详情抽屉 + 17条统一模型表防溢出 =====
+   根因：.tbl-wrap 无横滚、table 自动布局 + th nowrap，多列被压进容器宽，
+   overflow-wrap:anywhere 把数字/长文本逐字堆叠；详情挤在末列窄格。
+   修法：两表固定列宽+横滚（桌面够宽不滚、窄屏/手机横滚），首列冻结，
+   数字不拆行；路线详情改为整行展开的分组卡片。数据与口径不变。 */
+.tbl-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;scrollbar-gutter:stable;border-radius:inherit}
+.tbl-scroll:focus-visible{outline:3px solid #14804a;outline-offset:-3px}
+table.route-table,table.unified-table,table.derived-table{table-layout:fixed;border-collapse:separate;border-spacing:0}
+table.route-table{min-width:1070px}
+table.unified-table{min-width:1180px}
+table.derived-table{min-width:1080px}
+table.route-table th,table.route-table td,
+table.unified-table th,table.unified-table td,
+table.derived-table th,table.derived-table td{overflow-wrap:break-word;word-break:normal}
+table.route-table th,table.unified-table th,table.derived-table th{white-space:normal;line-height:1.45;top:0}
+/* 固定列宽（合计=表宽） */
+table.route-table th:nth-child(1){width:190px} table.route-table th:nth-child(2){width:132px}
+table.route-table th:nth-child(3){width:104px} table.route-table th:nth-child(4){width:212px}
+table.route-table th:nth-child(5){width:186px} table.route-table th:nth-child(6){width:186px}
+table.route-table th:nth-child(7){width:60px}
+table.unified-table th:nth-child(1){width:172px} table.unified-table th:nth-child(2){width:80px}
+table.unified-table th:nth-child(3){width:156px} table.unified-table th:nth-child(4){width:120px}
+table.unified-table th:nth-child(5){width:156px} table.unified-table th:nth-child(6){width:144px}
+table.unified-table th:nth-child(7){width:128px} table.unified-table th:nth-child(8){width:144px}
+table.unified-table th:nth-child(9){width:100px} /* 合计1200，桌面窄时横滚+首列冻结 */
+table.unified-table{min-width:1200px}
+table.derived-table th:nth-child(1){width:172px} table.derived-table th:nth-child(2){width:132px}
+table.derived-table th:nth-child(3){width:196px} table.derived-table th:nth-child(4){width:124px}
+table.derived-table th:nth-child(5){width:196px} table.derived-table th:nth-child(6){width:160px}
+table.derived-table th:nth-child(7){width:100px} /* 合计1080 */
+table.derived-table{min-width:1080px}
+/* 数字主数不拆行、右对齐可比；注释行正常换行 */
+table.unified-table .num-main,table.derived-table .num-main,
+table.route-table td.num .num-main{white-space:nowrap}
+table.unified-table td.num,table.derived-table td.num{font-variant-numeric:tabular-nums}
+table.unified-table th,table.unified-table td,table.derived-table th,table.derived-table td{padding:10px}
+table.unified-table .num-main,table.derived-table .num-main{font-size:13.5px;letter-spacing:-.02em}
+table.unified-table .anchor-line,table.derived-table .anchor-line{overflow-wrap:break-word}
+table.unified-table .rangebar{min-width:0}
+table.route-table td.num .num-main{font-size:13.5px;letter-spacing:-.02em}
+table.route-table td.num .num-note{font-size:13px;color:#6e6e73;line-height:1.6}
+/* 首列冻结（横滚时路线名常驻）；背景须不透明，斑马/高亮同步 */
+table.route-table th:first-child,table.route-table td:first-child,
+table.unified-table th:first-child,table.unified-table td:first-child,
+table.derived-table th:first-child,table.derived-table td:first-child{
+  position:sticky;left:0;z-index:3;background:#ffffff;box-shadow:1px 0 0 #e8e8ed}
+table.route-table thead th:first-child,table.unified-table thead th:first-child,
+table.derived-table thead th:first-child{z-index:6;background:#f5f5f7!important}
+table.route-table tbody tr:nth-child(even) td:first-child,
+table.unified-table tbody tr:nth-child(even) td:first-child,
+table.derived-table tbody tr:nth-child(even) td:first-child{background:#fbfbfd}
+table.route-table tbody tr:hover td:first-child,
+table.unified-table tbody tr:hover td:first-child,
+table.derived-table tbody tr:hover td:first-child{background:#f5f5f7!important}
+table.route-table tr.hl td:first-child,table.unified-table tr.hl td:first-child,
+table.derived-table tr.hl td:first-child{background:#dcebe1!important}
+/* 路线详情：展开按钮 + 整行抽屉卡片 */
+.route-expand{width:44px;height:44px;border-radius:999px;border:1px solid #c7c7cc;
+  background:#ffffff;color:#0f6e3f;font-size:18px;font-weight:700;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center}
+.route-expand:hover{border-color:#14804a;background:#e6f2ea}
+.route-expand[aria-expanded="true"]{background:#14804a;border-color:#14804a;color:#ffffff}
+tr.route-detail-row>td{padding:0!important;background:#fbfbfd!important}
+.route-detail{position:sticky;left:0;width:min(1055px,calc(100vw - 80px));
+  padding:20px 24px 22px;box-sizing:border-box}
+.route-detail h4{margin:0 0 14px;font-size:16px;color:#1d1d1f}
+.route-detail h4 .rd-sub{font-weight:400;color:#6e6e73;font-size:13.5px;margin-left:8px}
+.rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rd-card{background:#ffffff;border:1px solid #e8e8ed;border-radius:16px;padding:16px 18px;min-width:0}
+.rd-card.wide{grid-column:1/-1}
+.rd-card h5{margin:0 0 8px;font-size:13px;letter-spacing:.04em;color:#0f6e3f}
+.rd-card p{margin:0;font-size:14.5px;line-height:1.85;color:#1d1d1f;overflow-wrap:break-word}
+.rd-src{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:900px){
+  /* 手机：两表保留表格+横滚+冻结首列，不再逐格堆叠成卡片流 */
+  table.route-table.resp thead,table.unified-table.resp thead,table.derived-table.resp thead{display:table-header-group}
+  table.route-table.resp tr,table.unified-table.resp tr,table.derived-table.resp tr{display:table-row;padding:0}
+  table.route-table.resp td,table.unified-table.resp td,table.derived-table.resp td{
+    display:table-cell;border-bottom:1px solid #e8e8ed;padding:10px 12px}
+  table.route-table.resp td::before,table.unified-table.resp td::before,
+  table.derived-table.resp td::before{content:none}
+  table.route-table.resp td.num,table.unified-table.resp td.num,
+  table.derived-table.resp td.num{text-align:right}
+  .route-detail{width:calc(100vw - 34px);padding:16px}
+  .rd-grid{grid-template-columns:1fr}
+  .rd-card{padding:14px 16px}
+}
+@media print{.tbl-scroll{overflow:visible}.route-expand{display:none}
+  tr.route-detail-row{display:table-row!important}}
 </style>
 </head>
 <body>
@@ -940,7 +1031,7 @@ function anchorSrcHTML(v){
 }
 function derivedTableHTML(){
   var h='<div class="callout"><p style="margin:0"><b>派生指标关键判断（△模型推演；ELVD为2026-12-24 v5可信度重校准，其余路线沿用2026-12-21 v4锚点核实；物料与能源成本口径）：</b>成本 = 电费+热费+原料+耗材，<b>不含人工维护/折旧</b>，人工维护单列参考；<b>边际空间未扣人工维护，不是毛利、非盈利预测</b>。① <b>ELVD 边际空间的前提是规格认证</b>——以天奈2025年粉体成交均价126,200元/吨（年报复算，外销仅占产量7%、为外销混合价）为成交锚主数，边际 △83,996–107,200 元/吨（角点上下界 △37,796–107,200）、盈亏平衡电价 △1.63–4.54 元/度，前提是产品达到工业多壁碳纳米管规格并通过认证；规格未证时售价下限 8 万元/吨即风险线（人工维护参考 △5,000–15,000 元/吨尚未扣除）。烃类CVD锚点已改国内带80,000–300,000元/吨（旧15–40美元/公斤国际带无出处已弃用）、成交锚主数边际 △42,825–104,150 元/吨（角点 △−3,375–277,950，低端转负）。② <b>炭黑类 CO2 路线卖普通炭黑（N330）价仍亏</b>：光电化学以黑猫2025年全部炭黑混合均价6,461元/吨（非导电/特种价）计边际 △−21,464–−359 元/吨全负（角点 △−22,068–−195，剔除其 △10,000–40,000 元/吨人工维护参考后仍负），甲烷化—热解无规格匹配成交锚、角点 △−30,243–4,420 仅乐观角点为正，必须对标导电级价带或碳移除价值；油炉法炭黑物料能源 △5,412–9,080 元/吨、以黑猫成交锚计边际主数 △−2,619–1,049 跨零（角点 △−3,223–1,213），仍是炭黑成本地板。③ <b>石墨烯先定规格再谈边际</b>——无工业级可信价格锚（只有2018年40–50万元/吨量级，招股书对比表石墨烯导电剂，不可当现价；售价带 143,000–715,000 元/吨为未验证二手带），售价带极宽、边际只标角点上下界。注意剔除人工对人工密集路线相对有利，排名须连同人工维护参考项看；行业报告与锚点多源对照在第5页。</p></div>'
-   +'<div class="tbl-wrap"><table class="resp model-table"><thead><tr>'
+   +'<div class="tbl-wrap"><div class="tbl-scroll" tabindex="0" role="region" aria-label="17条派生指标表，可横向滚动，首列冻结"><table class="resp model-table derived-table"><thead><tr>'
    +'<th>路线（产品档）</th><th class="num">售价锚点<br>（元/吨）</th>'
    +'<th class="num">边际空间△<br>（元/吨，未扣人工维护；成交锚为主数）</th><th class="num">盈亏平衡电价△<br>（元/度）</th>'
    +'<th class="num">减排成本△ 绿电 / 市电<br>（元/吨CO₂）</th>'
@@ -959,7 +1050,7 @@ function derivedTableHTML(){
      +'<span class="anchor-line">爬坡 △'+dRange(v.ramp)+' 个月（投决→满产）</span></td>'
      +'<td data-label="置信度">'+confChip(v.conf)+'</td></tr>';
   });
-  return h+'</tbody></table></div>';
+  return h+'</tbody></table></div></div>';
 }
 function derivedCardHTML(slug){
   var v=MODEL_V3[slug],m=MODEL[slug];if(!v||!m)return "";
@@ -1006,7 +1097,7 @@ function derivedCardHTML(slug){
 function unifiedTableHTML(sortCost){
   var slugs=MODEL_ORDER.slice();
   if(sortCost)slugs.sort(function(a,b){return logMid(MODEL[a].costYuanPerT)-logMid(MODEL[b].costYuanPerT)});
-  var h='<div class="tbl-wrap"><table class="resp model-table"><thead><tr>'
+  var h='<div class="tbl-wrap"><div class="tbl-scroll" tabindex="0" role="region" aria-label="17条统一模型表，可横向滚动，首列冻结"><table class="resp model-table unified-table"><thead><tr>'
    +'<th>路线（产品档）</th><th class="num">理论最低<br>（度/吨）</th><th class="num">实际能耗△ 电+热<br>（度/吨）</th>'
    +'<th class="num">投入产出比<br>（kg原料/kg产品）</th><th class="num">物料与能源成本△<br>（元/吨，不含人工维护）</th><th class="num">人工维护参考△<br>（元/吨，不计入）</th>'
    +'<th class="num">碳足迹净△ 绿电<br>（kgCO₂e/吨）</th><th class="num">碳足迹净△ 市电<br>（kgCO₂e/吨）</th><th>置信度</th></tr></thead><tbody>';
@@ -1027,7 +1118,7 @@ function unifiedTableHTML(sortCost){
      +'<td data-label="碳足迹净△ 市电" class="num"><span class="num-main">△ '+mRange(net["市电"])+'</span></td>'
      +'<td data-label="置信度">'+confChip(m.conf)+'</td></tr>';
   });
-  return h+'</tbody></table></div>';
+  return h+'</tbody></table></div></div>';
 }
 var BD_COLOR={"电费":"#c26d1b","热费":"#b85c7a","原料":"#357a8c","耗材":"#14804a","人工维护":"#2f8f5b"};
 function breakdownHTML(m){
@@ -1296,7 +1387,7 @@ function renderOverview(){
 }
 function evalTableHTML(){
   var prod=D.evalP.filter(function(p){return p.product===ovState.prod})[0];
-  var h='<div class="tbl-wrap"><table class="resp"><thead><tr><th>路线（统一名）</th><th>层</th><th>阶段</th><th>产能：已核实 / 自述</th><th class="num">能耗（度/吨）</th><th class="num">成本（元/吨）</th><th>详情</th></tr></thead><tbody>';
+  var h='<div class="tbl-wrap"><div class="tbl-scroll" tabindex="0" role="region" aria-label="每种产品10条路线全表，可横向滚动，首列冻结"><table class="resp route-table"><thead><tr><th>路线（统一名）</th><th>层</th><th>阶段</th><th>产能：已核实 / 自述</th><th class="num">能耗（度/吨）</th><th class="num">成本（元/吨）</th><th>详情</th></tr></thead><tbody>';
   prod.routes.forEach(function(r,i){
     var en=r.energy||{}, co=r.cost||{};
     var mSlug2={"tire-pyrolysis-rcb":"pyrolysis-waste","molten-carbonate-electrolysis":"molten-carbonate",
@@ -1308,19 +1399,26 @@ function evalTableHTML(){
     var coTxt=(co.rmbLow!=null)?fmtN(co.rmbLow)+"–"+fmtN(co.rmbHigh)
       :(mm2?mTag+mRange(mm2.costYuanPerT):"—不在17条模型内，无模型区间");
     var srcs=(r.sources||[]).map(function(s){return srcBtn(r.displayName+" · 来源",s.note||"",s.grade||"","来源",s.url||"")}).join(" ");
-    h+='<tr'+(r.layer==="A"?' class="hl"':"")+'><td data-label="路线"><b>'+esc(r.displayName)+'</b><div class="tiny">'+esc(r.name)+'</div><div class="tiny">代表：'+esc((r.representatives||[]).join("；"))+'</div></td>'
+    var rid="rd-"+esc(prod.product)+"-"+i;
+    var enHtml=enTxt.replace(/^(△模型(?:（电弧\/激光合并口径）)?) /,'<span class="anchor-line">$1</span>');
+    var coHtml=coTxt.replace(/^(△模型(?:（电弧\/激光合并口径）)?) /,'<span class="anchor-line">$1</span>');
+    h+='<tr'+(r.layer==="A"?' class="hl"':"")+'><td data-label="路线"><b>'+esc(r.displayName)+'</b><div class="tiny">'+esc(r.name)+'</div><div class="tiny">代表：'+esc(Array.isArray(r.representatives)?r.representatives.join("；"):(r.representatives||""))+'</div></td>'
       +'<td data-label="层">'+layerChip(r.layer)+'</td>'
       +'<td data-label="阶段">'+esc(r.stage||"—")+'</td>'
       +'<td data-label="产能"><div><b>已核实：</b>'+esc(r.capacityVerified||"—缺失")+'</div><div style="margin-top:6px"><b>自述：</b>'+esc(r.capacityClaim||"—缺失")+'</div></td>'
-      +'<td data-label="能耗" class="num">'+enTxt+' '+srcBtn(r.displayName+" · 能耗口径",en.basis||"","","模型/自述（见说明）","")+'</td>'
-      +'<td data-label="成本" class="num">'+coTxt+' '+srcBtn(r.displayName+" · 成本口径",co.basis||"","","模型/自述（见说明）","")+'</td>'
-      +'<td data-label="详情"><details><summary>环境/品质/来源</summary>'
-      +'<p class="small"><b>原料：</b>'+esc((r.environment||{}).feedstock||"—")+'</p>'
-      +'<p class="small"><b>碳足迹：</b>'+esc((r.environment||{}).lca||"—")+'</p>'
-      +'<p class="small"><b>品质：</b>'+esc(Object.keys(r.quality||{}).map(function(k){return r.quality[k]}).join("；"))+'</p>'
-      +'<p>'+srcs+'</p></details></td></tr>';
+      +'<td data-label="能耗" class="num"><span class="'+((en.kwhLow!=null||mm2)?"num-main":"num-note")+'">'+enHtml+'</span> '+srcBtn(r.displayName+" · 能耗口径",en.basis||"","","模型/自述（见说明）","")+'</td>'
+      +'<td data-label="成本" class="num"><span class="'+((co.rmbLow!=null||mm2)?"num-main":"num-note")+'">'+coHtml+'</span> '+srcBtn(r.displayName+" · 成本口径",co.basis||"","","模型/自述（见说明）","")+'</td>'
+      +'<td data-label="详情"><button type="button" class="route-expand" data-route-expand="'+rid+'" aria-expanded="false" aria-controls="'+rid+'" aria-label="展开 '+esc(r.displayName)+' 环境品质和来源">＋</button></td></tr>'
+      +'<tr class="route-detail-row" id="'+rid+'" hidden><td colspan="7"><div class="route-detail">'
+      +'<h4>'+esc(r.displayName)+'<span class="rd-sub">环境品质和来源</span></h4>'
+      +'<div class="rd-grid">'
+      +'<section class="rd-card"><h5>原料</h5><p>'+esc((r.environment||{}).feedstock||"—")+'</p></section>'
+      +'<section class="rd-card"><h5>碳足迹</h5><p>'+esc((r.environment||{}).lca||"—")+'</p></section>'
+      +'<section class="rd-card wide"><h5>品质</h5><p>'+esc(Object.keys(r.quality||{}).map(function(k){return r.quality[k]}).join("；"))+'</p></section>'
+      +'<section class="rd-card wide"><h5>来源</h5><div class="rd-src">'+srcs+'</div></section>'
+      +'</div></div></td></tr>';
   });
-  return h+'</tbody></table></div>';
+  return h+'</tbody></table></div></div>';
 }
 /* ===== 成本×能耗：可缩放散点 + 产品分面 + 双排序条形（数据不变，仅展示） ===== */
 var COST_HOME={x:[2.85,5.65],y:[2.3,5.75]};
@@ -2958,7 +3056,7 @@ function cellSortValue(td,header){
 function columnIsNumeric(table,col,header,th){
   if(th.classList.contains("num"))return true;
   if(/置信度|层级|^层$|^等级$|阶段/.test(header))return true;
-  var rows=table.querySelectorAll("tbody tr"),hit=0,tot=0;
+  var rows=table.querySelectorAll("tbody tr:not(.route-detail-row)"),hit=0,tot=0;
   Array.prototype.forEach.call(rows,function(tr){
     var td=tr.children[col]; if(!td)return;
     var text=td.textContent.replace(/\s+/g," ").trim();
@@ -2976,7 +3074,7 @@ function parseCellInterval(text){
 }
 function markIntervalOverlap(table,col){
   var tbody=table.querySelector("tbody"); if(!tbody)return;
-  var rows=Array.prototype.slice.call(tbody.querySelectorAll(":scope > tr"));
+  var rows=Array.prototype.slice.call(tbody.querySelectorAll(":scope > tr:not(.route-detail-row)"));
   var ivs=rows.map(function(tr){
     var td=tr.children[col];
     return td?parseCellInterval(td.textContent):null;
@@ -3022,8 +3120,13 @@ function applyTableSort(table){
   var header=headerText(ths[st.col]);
   var numeric=columnIsNumeric(table,st.col,header,ths[st.col]);
   var rows=Array.prototype.slice.call(tbody.querySelectorAll(":scope > tr"));
-  var decorated=rows.map(function(tr,i){
-    return {tr:tr,i:i,v:cellSortValue(tr.children[st.col]||{textContent:""},header)};
+  var units=[];
+  rows.forEach(function(tr){
+    if(tr.classList.contains("route-detail-row")&&units.length)units[units.length-1].extra.push(tr);
+    else units.push({tr:tr,extra:[]});
+  });
+  var decorated=units.map(function(u,i){
+    return {tr:u.tr,extra:u.extra,i:i,v:cellSortValue(u.tr.children[st.col]||{textContent:""},header)};
   });
   decorated.sort(function(a,b){
     if(a.v.missing&&b.v.missing)return a.i-b.i;
@@ -3036,7 +3139,7 @@ function applyTableSort(table){
     else c=sortTextCmp(a.v.text,b.v.text);
     return c!==0?c*st.dir:a.i-b.i;
   });
-  decorated.forEach(function(d){tbody.appendChild(d.tr)});
+  decorated.forEach(function(d){tbody.appendChild(d.tr);d.extra.forEach(function(x){tbody.appendChild(x)})});
   if(numeric)markIntervalOverlap(table,st.col);
 }
 var sortApplying=false;
@@ -3070,6 +3173,18 @@ function decorateTables(){
   }finally{sortApplying=false}
 }
 document.addEventListener("click",function(e){
+  var xb=e.target.closest?e.target.closest("[data-route-expand]"):null;
+  if(xb){
+    var row=document.getElementById(xb.getAttribute("data-route-expand"));
+    if(row){
+      var open=row.hidden;
+      row.hidden=!open;
+      xb.setAttribute("aria-expanded",open?"true":"false");
+      xb.textContent=open?"−":"＋";
+      xb.setAttribute("aria-label",(open?"收起 ":"展开 ")+xb.getAttribute("aria-label").replace(/^(展开|收起) /,""));
+    }
+    return;
+  }
   var th=e.target.closest?e.target.closest("#main table thead th.sortable"):null;
   if(!th)return;
   var table=th.closest("table");

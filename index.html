@@ -831,6 +831,30 @@ tr.route-detail-row>td{padding:0!important;background:#fbfbfd!important}
 @media(max-width:1020px){.logout-btn .acct{display:none}}
 @media(max-width:900px){.logout-btn{padding:8px 12px}}
 @media print{.logout-btn{display:none!important}}
+/* ===== 2027-01-01 全站溢出排查小修（只改CSS，不改数据/统计/口径/文案） =====
+   实测问题：①手机本页目录长链接 nowrap 不断行，页面被撑宽
+   （我们的位置+94px、竞对+7px、数据口径+380px，连带溯源弹窗/回顶部按钮越界）；
+   ②桌面1280导航总宽超容器，搜索按钮被压到42px、登出探出38px（已由586e9b3双行重排修复）；
+   ③全球参与者卡片长文本不换行（段落scrollWidth474>宽286/446），
+   卡片被min-content撑宽10px；④概览条形图标签溢出8px。 */
+/* ① 目录长链接限宽断行（桌面短链接不受影响） */
+.toc a{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+/* ② 桌面导航挤压已由并发提交586e9b3双行重排修复（搜索弹性占宽560px），
+   本块不重复改导航，避免与新导航冲突；复测见排查记录。 */
+/* ③④ 长文本断行 + 网格子项可收缩，卡片不再被内容撑宽 */
+p,li,h1,h2,h3,h4,summary{overflow-wrap:break-word}
+.grid2>*,.grid3>*,.grid4>*,.head-grid>*,.bar-row>*,.kv>*{min-width:0}
+.bar-row>*{overflow-wrap:anywhere}
+.card,.lib-item,.detail-box,.model-card,.ev-box,details{max-width:100%;min-width:0}
+details .chip,.modal .chip,.search-results .chip,.bar-row .chip{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+/* 同类防溢出兜底：按钮/筛选/弹窗/媒体不超容器 */
+.seg button,.jump-row button,.pager button,footer .foot-nav button{max-width:100%;overflow-wrap:anywhere}
+.filters label{min-width:0}
+.filters select,.filters input{max-width:100%}
+.modal{max-width:min(740px,100vw)}
+.search-box{max-width:min(680px,100%)}
+img,svg,video,canvas{max-width:100%}
+
 
 /* 2027-01-01 导航重排：桌面双行（品牌+展开式搜索+登出 / 六分页），搜索弹性占宽不再被压缩 */
 nav.top .wrap{flex-wrap:wrap;column-gap:12px;row-gap:6px}

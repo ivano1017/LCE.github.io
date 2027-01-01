@@ -2909,20 +2909,17 @@ function mountRefs(){
 
 /* ================= 6 知识图谱（前端/交互端，图谱JSON与问答后端待接入） ================= */
 function renderGraph(){
-  return pageHead("6 内部研究","内部研究：知识图谱（需登录）",
+  return pageHead("6 内部研究","内部研究：知识图谱",
     "团队内部知识图谱：查公司、路线、产品、参数之间的关系，并向知识库提问，答案带出处。",
-    "本页只放入口。图谱数据与问答在内部系统里，登录后使用，不在本公开页面展示。",
-    "前 5 页公开；第 6 页内部研究需要账号登录，只给团队使用。",
-    "没有账号请联系管理员开通。")
-  +'<h2 class="sec">进入知识图谱</h2>'
-  +'<div class="kg-box"><p><b>知识图谱已上线（内部研究，需登录）。</b></p>'
-  +'<p>资料来源为内部文献、专利、报告库。登录后可搜索实体、查看关系图谱、向知识库提问并核对出处。</p>'
-  +'<p><a href="https://kg.lingtan.dpdns.org" target="_blank" rel="noopener" style="display:inline-block;padding:14px 28px;background:#1d1d1f;color:#fff;border-radius:10px;font-weight:700;text-decoration:none;min-height:44px">打开知识图谱（需登录）</a></p>'
-  +'<p>地址：kg.lingtan.dpdns.org</p></div>'
+    "资料来源为内部文献、专利、报告库。可搜索实体、查看关系图谱、向知识库提问并核对出处。",
+    "把散在文献、专利、报告里的关系连成网，查证时一处入口、回原文核对。",
+    "点击下方按钮直接进入知识图谱。")
+  +'<div class="kg-box" style="text-align:center;padding:36px 24px">'
+  +'<p style="margin:0 0 20px"><b>知识图谱</b></p>'
+  +'<p style="margin:0"><a href="https://kg.lingtan.dpdns.org" target="_blank" rel="noopener" style="display:inline-block;padding:14px 36px;background:#14804a;color:#fff;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px">进入知识图谱</a></p></div>'
   +'<h2 class="sec">使用说明</h2>'
   +'<p>知识图谱就是把资料拆成「实体」（公司、路线、产品、人物等东西）和「关系」（谁做哪条路线、谁有什么参数），连成一张网来查。图谱抽取结果是线索不是证据，关键数字必须回原文复核。</p>';
 }
-
 function mountGraph(){
   var btn=document.getElementById("kgSearchBtn"),input=document.getElementById("kgQ"),out=document.getElementById("kgResults");
   if(!btn||!input||!out)return;

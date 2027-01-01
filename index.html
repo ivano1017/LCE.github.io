@@ -821,6 +821,16 @@ tr.route-detail-row>td{padding:0!important;background:#fbfbfd!important}
 }
 @media print{.tbl-scroll{overflow:visible}.route-expand{display:none}
   tr.route-detail-row{display:table-row!important}}
+
+/* 2027-01-01 登出入口 */
+.logout-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #d2d2d7;background:#f5f5f7;
+  border-radius:999px;min-height:42px;padding:8px 14px;font-size:14.5px;color:#515154;
+  text-decoration:none;white-space:nowrap}
+.logout-btn:hover{border-color:#14804a;color:#0f6e3f;background:#e6f2ea}
+.logout-btn .acct{color:#0f6e3f;font-weight:700}
+@media(max-width:1020px){.logout-btn .acct{display:none}}
+@media(max-width:900px){.logout-btn{padding:8px 12px}}
+@media print{.logout-btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -836,6 +846,7 @@ tr.route-detail-row>td{padding:0!important;background:#fbfbfd!important}
     <button role="tab" data-page="graph" aria-selected="false">6 内部研究</button>
   </div>
   <button type="button" class="icon-btn" id="searchBtn" aria-label="全站搜索（单位、竞对、路线、论文、专利、行业报告）">⌕<span class="btn-txt"> 搜索</span></button>
+  <a class="logout-btn" href="/logout" title="登出团队账号"><span class="acct">lingtan 已登录</span>登出</a>
   <button type="button" class="icon-btn" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="tabs">☰</button>
 </div></nav>
 <main class="wrap" id="main" tabindex="-1"></main>
